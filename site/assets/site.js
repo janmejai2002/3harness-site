@@ -119,7 +119,7 @@
       operatingSystem: "Windows 10, Windows 11",
       softwareVersion: "1.3.4",
       license: "MIT (planned)",
-      sameAs: "https://github.com/janmejai2002/3harness",
+      sameAs: "https://github.com/janmejai2002/3harness-site",
       offers: {
         "@type": "Offer",
         price: "0",
