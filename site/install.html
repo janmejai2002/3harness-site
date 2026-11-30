@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install 3harness on Windows — six-minute setup</title>
+  <meta name="description" content="Install 3harness on Windows in about six minutes. Prerequisites, setup steps, verification commands, and troubleshooting.">
+  <meta name="theme-color" content="#0f1117">
+  <meta property="og:title" content="Install 3harness on Windows — six-minute setup">
+  <meta property="og:description" content="Install 3harness on Windows in about six minutes. Prerequisites, setup steps, verification commands, and troubleshooting.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="install">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">3H</span>
+        <span>3harness</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="install.html" aria-current="page">Install</a>
+        <a href="install.html#safety">Security</a>
+        <a href="https://github.com/janmejai2002/3harness/blob/main/README.md" target="_blank" rel="noopener noreferrer">Docs</a>
+        <a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary" href="install.html">Install on Windows</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-head" aria-labelledby="install-title">
+      <div class="container install-body">
+        <p class="eyebrow">WINDOWS SETUP</p>
+        <h1 id="install-title" class="h1-page">Install 3harness on Windows</h1>
+        <p class="lead">About six minutes. One UAC prompt. Nothing is uploaded.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="prereq-title">
+      <div class="container install-body">
+        <h2 id="prereq-title">Before you start</h2>
+        <ul class="prereq-list">
+          <li><span class="check-box" aria-hidden="true"></span><span>Windows 10 or Windows 11 host</span></li>
+          <li><span class="check-box" aria-hidden="true"></span><span>Node 20+ installed (check with <code>node -v</code>)</span></li>
+          <li><span class="check-box" aria-hidden="true"></span><span>Antigravity CLI installed and signed in once (<code>agy models</code>)</span></li>
+          <li><span class="check-box" aria-hidden="true"></span><span>Two or three Google accounts you own</span></li>
+          <li><span class="check-box" aria-hidden="true"></span><span>A git repo with a test command (<code>npm test</code>, <code>pytest</code>, or <code>node --test</code>)</span></li>
+        </ul>
+        <p class="small">Workers must be accounts you control.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <div class="container install-body">
+        <h2 id="steps-title">Three steps to your first verified job</h2>
+
+        <div class="step-block">
+          <div class="step-tag">STEP 1 · INSTALL</div>
+          <h3>Install the CLI</h3>
+          <div class="code-block" data-copy-root>
+            <div class="code-head">
+              <span class="code-label">powershell</span>
+              <button type="button" class="copy-btn" data-copy="npm i -g 3harness" hidden>Copy</button>
+            </div>
+            <pre><code>npm i -g 3harness</code></pre>
+          </div>
+          <p class="micro mt-2">Not on npm yet? Install from source:</p>
+          <div class="source-snippet"><code>git clone https://github.com/janmejai2002/3harness.git<br />cd 3harness<br />npm link</code></div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-tag">STEP 2 · SETUP</div>
+          <h3>Run the guided setup</h3>
+          <div class="code-block" data-copy-root>
+            <div class="code-head">
+              <span class="code-label">powershell</span>
+              <button type="button" class="copy-btn" data-copy="3harness setup" hidden>Copy</button>
+            </div>
+            <pre><code>3harness setup</code></pre>
+          </div>
+          <div class="terminal mt-3" aria-label="Expected output from 3harness setup">
+            <div class="terminal-head">
+              <span class="terminal-title">Expected output</span>
+            </div>
+<pre><code>[1/6] Check this machine…              <span class="t-ok">✓ Windows, Node found</span>
+[2/6] Create the worker accounts…      <span class="t-muted">· already exist</span>
+[3/6] Hide from the sign-in screen…    <span class="t-ok">✓ 3 account(s) hidden</span>
+[4/6] Connect a Google account…        <span class="t-warn">→ waiting on one browser tab per worker</span>
+[5/6] Read each worker's model list…   agy-a:27, agy-b:10, agy-d:10
+[6/6] Final health check…              <span class="t-ok">✓ checks green</span></code></pre>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-tag">STEP 3 · PROVE IT</div>
+          <h3>Dispatch one test-gated job</h3>
+          <div class="code-block" data-copy-root>
+            <div class="code-head">
+              <span class="code-label">powershell</span>
+              <button type="button" class="copy-btn" hidden data-copy='3harness dispatch --repo C:\work\myrepo --prompt "add tests for the parser" --verify-cmd "npm test" --role qa --max-retries 1'>Copy</button>
+            </div>
+<pre><code>3harness dispatch --repo C:\work\myrepo `
+  --prompt "add tests for the parser" `
+  --verify-cmd "npm test" --role qa --max-retries 1
+
+3harness wait &lt;jobId&gt;
+3harness diff &lt;jobId&gt;</code></pre>
+          </div>
+          <p class="small mt-3">You should see <code>gate: verified</code> and a branch named <code>agy/&lt;jobId&gt;</code>. Nothing is merged until you run <code>3harness merge</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="troubleshooting" class="section" aria-labelledby="trouble-title">
+      <div class="container install-body">
+        <h2 id="trouble-title">If something breaks</h2>
+        <dl class="trouble-list">
+          <div class="trouble-row">
+            <dt><code>not elevated</code></dt>
+            <dd>Paste the elevated command setup prints into an administrator PowerShell, then re-run <code>3harness setup</code>.</dd>
+          </div>
+          <div class="trouble-row">
+            <dt><code>agy is not installed</code></dt>
+            <dd>Install the Antigravity CLI, then run <code>agy models</code> once on your main account.</dd>
+          </div>
+          <div class="trouble-row">
+            <dt>Workers visible on sign-in</dt>
+            <dd>Run <code>3harness setup</code> again to re-apply the hidden account flag after Windows updates.</dd>
+          </div>
+          <div class="trouble-row">
+            <dt><code>no worker returned a model list</code></dt>
+            <dd>Sign that worker in directly: <code>3harness signin agy-b you@example.com</code>.</dd>
+          </div>
+          <div class="trouble-row">
+            <dt>Dashboard port busy</dt>
+            <dd>Pass an alternate local port: <code>3harness dashboard --port 8811</code>.</dd>
+          </div>
+          <div class="trouble-row">
+            <dt>A worker's saved login lapsed</dt>
+            <dd>Sign in that worker once; other workers in the pool are unaffected.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="safety" class="section" aria-labelledby="safety-title">
+      <div class="container install-body">
+        <h2 id="safety-title">Safety and undo</h2>
+        <ul class="safety-list">
+          <li><strong>Workers are ordinary local users.</strong> Deleting the local Windows users removes the workers cleanly.</li>
+          <li><strong>Credentials stay on your machine.</strong> OAuth is per worker, and the Windows password is DPAPI-encrypted for your user.</li>
+          <li><strong>Clones stay separate.</strong> Jobs live in <code>C:\agy-work</code>; your repo is untouched until merge.</li>
+          <li><strong>No 3harness server.</strong> The dashboard binds only to <code>127.0.0.1</code>.</li>
+          <li><strong>Accounts must be yours.</strong> 3harness does not create accounts or move quotas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="install-cta-title">
+      <div class="container install-body final-cta-stack">
+        <h2 id="install-cta-title">Ready to run setup.</h2>
+        <div class="code-block inline-cmd" data-copy-root>
+          <div class="code-head">
+            <span class="code-label">powershell</span>
+            <button type="button" class="copy-btn" data-copy="npm i -g 3harness" hidden>Copy</button>
+          </div>
+          <pre><code>npm i -g 3harness</code></pre>
+        </div>
+        <p class="small">Not on npm yet? Install from source:</p>
+        <div class="source-snippet"><code>git clone https://github.com/janmejai2002/3harness.git<br />cd 3harness<br />npm link</code></div>
+        <p class="small mt-2"><a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">Browse the repository →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="index.html#how-it-works">How it works</a></li>
+            <li><a href="install.html">Install</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Docs</h2>
+          <ul>
+            <li><a href="https://github.com/janmejai2002/3harness/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a></li>
+            <li><a href="https://github.com/janmejai2002/3harness/blob/main/docs/ADAPTERS.md" target="_blank" rel="noopener noreferrer">Adapters</a></li>
+            <li><a href="https://github.com/janmejai2002/3harness/blob/main/docs/HOMES.md" target="_blank" rel="noopener noreferrer">Homes</a></li>
+            <li><a href="https://github.com/janmejai2002/3harness/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li>License: MIT planned</li>
+            <li><a href="https://github.com/janmejai2002/3harness/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Trust</h2>
+          <ul>
+            <li>No analytics.</li>
+            <li>No cookies.</li>
+            <li>No hosted service.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-meta">3harness · Windows only for workers · no hosted service</div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

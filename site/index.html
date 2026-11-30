@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3harness — parallel coding jobs on your own Windows machine</title>
+  <meta name="description" content="Run coding jobs in parallel on your own Windows machine. Isolated local users, git clones, test gates, and cross-account diffs.">
+  <meta name="theme-color" content="#0f1117">
+  <meta property="og:title" content="3harness — parallel coding jobs on your own Windows machine">
+  <meta property="og:description" content="Run coding jobs in parallel on your own Windows machine. Isolated local users, git clones, test gates, and cross-account diffs.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">3H</span>
+        <span>3harness</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="install.html">Install</a>
+        <a href="install.html#safety">Security</a>
+        <a href="https://github.com/janmejai2002/3harness/blob/main/README.md" target="_blank" rel="noopener noreferrer">Docs</a>
+        <a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary" href="install.html">Install on Windows</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">WINDOWS · LOCAL-ONLY · OPEN SOURCE</p>
+          <h1 id="hero-title" class="h1-hero">Run coding jobs in parallel, on your own machine.</h1>
+          <p class="lead">3harness gives each coding job its own Windows user, its own login and its own clone. Three jobs at once, your tests as the gate, a different account reviewing the diff. No hosted service.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="install.html">Install on Windows</a>
+            <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
+          </div>
+          <p class="micro">Node 20+ · ~6 minutes · one UAC prompt · hidden local users</p>
+        </div>
+
+        <div class="terminal" aria-label="Example output from 3harness status">
+          <div class="terminal-head">
+            <span class="terminal-title">PowerShell — 3harness status</span>
+          </div>
+          <div class="status-table">
+            <div class="status-row"><span class="s-worker">agy-a</span><span class="s-tier">premium</span><span class="s-state">free</span><span class="s-detail">27 models</span><span class="s-turns"></span></div>
+            <div class="status-row"><span class="s-worker">agy-b</span><span class="s-tier">standard</span><span class="s-state t-accent">running</span><span class="s-detail">editing code</span><span class="s-turns">9 turns</span></div>
+            <div class="status-row"><span class="s-worker">agy-c</span><span class="s-tier">standard</span><span class="s-state t-accent">running</span><span class="s-detail">running commands</span><span class="s-turns">14 turns</span></div>
+            <div class="status-row"><span class="s-worker">agy-d</span><span class="s-tier">standard</span><span class="s-state">free</span><span class="s-detail">10 models</span><span class="s-turns"></span></div>
+          </div>
+          <div class="status-summary"><span class="t-ok">gate</span> 51/54 verified · 0 ungated</div>
+          <div class="status-summary t-muted">queue none · 12.0M tokens off the main account</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section" aria-labelledby="walls-title">
+      <div class="container">
+        <div class="walls-layout">
+          <div>
+            <p class="eyebrow">THE PROBLEM</p>
+            <h2 id="walls-title">One agent is a queue.</h2>
+            <p class="lead">Most coding agents run one task in one workspace on one login. Work piles up behind the slowest edit.</p>
+          </div>
+
+          <ol class="walls-list">
+            <li>
+              <span class="wall-num">01</span>
+              <span><span class="wall-lead">One conversation at a time.</span> A refactor waits while the agent writes a changelog.</span>
+            </li>
+            <li>
+              <span class="wall-num">02</span>
+              <span><span class="wall-lead">Your working tree is shared.</span> Every experiment lands in the repo you are trying to ship.</span>
+            </li>
+            <li>
+              <span class="wall-num">03</span>
+              <span><span class="wall-lead">"Done" is not proof.</span> The agent says it passed; the test suite disagrees.</span>
+            </li>
+          </ol>
+        </div>
+
+        <p class="walls-close">3harness gives each job a separate user, a separate clone and a mandatory verify command.</p>
+
+        <div class="cap-grid">
+          <article class="cap-card">
+            <p class="eyebrow">01</p>
+            <h3>Isolated by construction</h3>
+            <p>Workers are ordinary local Windows users. Jobs run in <code>C:\agy-work\3h-&lt;id&gt;</code> on branch <code>agy/&lt;id&gt;</code>; your repo is untouched until you merge.</p>
+            <div class="artifact-line">3harness status → agy-b · running · agy/j_…4f25</div>
+          </article>
+
+          <article class="cap-card">
+            <p class="eyebrow">02</p>
+            <h3>Your tests decide</h3>
+            <p>A job without a passing <code>verify_cmd</code> is <code>ungated</code> and cannot merge. The gate is the merge button's precondition, not a suggestion.</p>
+            <div class="artifact-line">merge → blocked_by: ungated (exit 3)</div>
+          </article>
+
+          <article class="cap-card">
+            <p class="eyebrow">03</p>
+            <h3>Reviewed by a different account</h3>
+            <p>The reviewer can never be the author. The verdict is <code>APPROVE</code> or <code>REQUEST_CHANGES</code> with file:line findings.</p>
+            <div class="artifact-line">3harness review j_…4f25 → REQUEST_CHANGES · 1 finding</div>
+          </article>
+
+          <article class="cap-card">
+            <p class="eyebrow">04</p>
+            <h3>One pool, any orchestrator</h3>
+            <p>Claude Code, Codex, OpenCode, Cursor, VS Code and Antigravity drive the same 16 MCP tools.</p>
+            <div class="artifact-line">3harness adapter install claude → .mcp.json</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="dashboard-title">
+      <div class="container">
+        <p class="eyebrow">THE DASHBOARD</p>
+        <h2 id="dashboard-title">What the pool sees.</h2>
+        <figure class="shot-frame">
+          <img
+            src="assets/img/dashboard-agent.png"
+            width="1440"
+            height="1190"
+            loading="lazy"
+            alt="3harness Agent view displaying tokens offloaded, cache hit ratio, verify pass rate, four worker accounts, and daily token share charts">
+          <figcaption class="shot-caption">
+            <span>The Agent view: quota saved, cache hit ratio, verify rate, per-worker token share, role durations and the live job list.</span>
+            <a href="install.html#safety">Safety →</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="proof-title">
+      <div class="container">
+        <p class="eyebrow">MEASURED OUTPUT</p>
+        <h2 id="proof-title">Real numbers from one machine.</h2>
+        <div class="proof-grid">
+          <div>
+            <div class="proof-value">12.0M</div>
+            <div class="proof-label">tokens kept off the main account</div>
+          </div>
+          <div>
+            <div class="proof-value">92.8%</div>
+            <div class="proof-label">prompt tokens served from cache</div>
+          </div>
+          <div>
+            <div class="proof-value">94.4%</div>
+            <div class="proof-label">gated jobs verified (51/54)</div>
+          </div>
+          <div>
+            <div class="proof-value">5m 19s</div>
+            <div class="proof-label">average job duration</div>
+          </div>
+        </div>
+        <p class="method-line">Measured 2026-11-30 on one Windows 11 machine · 87 jobs ·</p>
+        <details class="method-details">
+          <summary>Method</summary>
+          <div class="method-box">
+            <p class="small">Commands: <code>3harness stats --days 7 --pretty</code> and <code>node bin/3harness.mjs stats --days 7 --pretty</code>.</p>
+            <p class="small">Numbers are from real jobs in this repo's telemetry; they are not targets.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="setup-title">
+      <div class="container">
+        <p class="eyebrow">ONBOARDING</p>
+        <h2 id="setup-title">Six steps, about six minutes.</h2>
+        <div class="split-grid">
+          <div>
+            <ol class="steps-list">
+              <li><span class="step-num">01</span><span class="step-name">Check this machine</span></li>
+              <li><span class="step-num">02</span><span class="step-name">Create the worker accounts</span></li>
+              <li><span class="step-num">03</span><span class="step-name">Hide the workers from the sign-in screen</span></li>
+              <li><span class="step-num">04</span><span class="step-name">Connect a Google account to each worker</span></li>
+              <li><span class="step-num">05</span><span class="step-name">Read each worker's model list</span></li>
+              <li><span class="step-num">06</span><span class="step-name">Final health check</span></li>
+            </ol>
+            <p class="small">You approve one UAC prompt. Setup is idempotent; re-running it fixes what Windows updates break.</p>
+          </div>
+
+          <div class="terminal setup-terminal" aria-label="Example 3harness setup output">
+            <div class="terminal-head">
+              <span class="terminal-title">PowerShell — 3harness setup</span>
+            </div>
+            <div class="setup-output">
+              <div class="setup-row"><span>[1/6] Check this machine…</span><span class="t-ok">✓ Windows, Node found</span></div>
+              <div class="setup-row"><span>[2/6] Create the worker accounts…</span><span>· already exist</span></div>
+              <div class="setup-row"><span>[3/6] Hide the workers from the sign-in screen…</span><span class="t-ok">✓ 4 account(s) hidden</span></div>
+              <div class="setup-row"><span>[4/6] Connect a Google account…</span><span class="t-accent">→ waiting on one browser tab per worker</span></div>
+              <div class="setup-row"><span>[5/6] Read each worker's model list…</span><span>agy-a:27, agy-b:10, agy-c:10, agy-d:10</span></div>
+              <div class="setup-row"><span>[6/6] Final health check…</span><span class="t-ok">✓ checks green</span></div>
+            </div>
+            <p class="setup-caption">The wizard output, condensed. It stops with a paste-ready elevated command if Windows needs admin, and with the exact signin command if a worker is signed out.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="orchestrators-title">
+      <div class="container" data-tabs>
+        <p class="eyebrow">MCP ADAPTERS</p>
+        <h2 id="orchestrators-title">Pick the agent you already use.</h2>
+
+        <div class="tablist" role="tablist" aria-label="Orchestrator integrations" hidden>
+          <button type="button" class="tab-btn" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true" tabindex="0">Claude Code</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1">Codex</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-opencode" aria-controls="panel-opencode" aria-selected="false" tabindex="-1">OpenCode</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-vscode" aria-controls="panel-vscode" aria-selected="false" tabindex="-1">Cursor / VS Code</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-antigravity" aria-controls="panel-antigravity" aria-selected="false" tabindex="-1">Antigravity</button>
+        </div>
+
+        <div class="tab-panels">
+          <div class="tab-panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
+            <div class="tab-panel-head">
+              <span class="tab-panel-title">Claude Code</span>
+              <span class="tab-panel-target">Writes <code>.mcp.json</code></span>
+            </div>
+            <div class="code-block" data-copy-root>
+              <div class="code-head">
+                <span class="code-label">powershell</span>
+                <button type="button" class="copy-btn" data-copy="3harness adapter install claude" hidden>Copy</button>
+              </div>
+              <pre><code>3harness adapter install claude</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex">
+            <div class="tab-panel-head">
+              <span class="tab-panel-title">Codex</span>
+              <span class="tab-panel-target">Writes <code>.codex/config.toml</code></span>
+            </div>
+            <div class="code-block" data-copy-root>
+              <div class="code-head">
+                <span class="code-label">powershell</span>
+                <button type="button" class="copy-btn" data-copy="3harness adapter install codex" hidden>Copy</button>
+              </div>
+              <pre><code>3harness adapter install codex</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-opencode" aria-labelledby="tab-opencode">
+            <div class="tab-panel-head">
+              <span class="tab-panel-title">OpenCode</span>
+              <span class="tab-panel-target">Writes <code>opencode.json</code></span>
+            </div>
+            <div class="code-block" data-copy-root>
+              <div class="code-head">
+                <span class="code-label">powershell</span>
+                <button type="button" class="copy-btn" data-copy="3harness adapter install opencode" hidden>Copy</button>
+              </div>
+              <pre><code>3harness adapter install opencode</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-vscode" aria-labelledby="tab-vscode">
+            <div class="tab-panel-head">
+              <span class="tab-panel-title">Cursor / VS Code</span>
+              <span class="tab-panel-target">Writes <code>.vscode/mcp.json</code> (or <code>cursor</code> → <code>.cursor/mcp.json</code>)</span>
+            </div>
+            <div class="code-block" data-copy-root>
+              <div class="code-head">
+                <span class="code-label">powershell</span>
+                <button type="button" class="copy-btn" data-copy="3harness adapter install vscode" hidden>Copy</button>
+              </div>
+              <pre><code>3harness adapter install vscode</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-antigravity" aria-labelledby="tab-antigravity">
+            <div class="tab-panel-head">
+              <span class="tab-panel-title">Antigravity</span>
+              <span class="tab-panel-target">Already shipped as the plugin bundle</span>
+            </div>
+            <div class="code-block" data-copy-root>
+              <div class="code-head">
+                <span class="code-label">powershell</span>
+                <button type="button" class="copy-btn" data-copy="3harness adapter install antigravity" hidden>Copy</button>
+              </div>
+              <pre><code>3harness adapter install antigravity</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="limits-title">
+      <div class="container">
+        <p class="eyebrow">BOUNDARIES</p>
+        <h2 id="limits-title">Limits and guarantees.</h2>
+        <div class="limits-box">
+          <p>Windows host. Accounts you own. No account creation, no quota transfer, no proxy. Workers are standard local users you can delete at any time. Merges are explicit.</p>
+          <a href="install.html#safety">Read safety and undo details →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="final-cta-title">
+      <div class="container">
+        <div class="final-cta-panel">
+          <div class="final-cta-copy">
+            <p class="eyebrow">START</p>
+            <h2 id="final-cta-title">Your next refactor should not wait for a changelog.</h2>
+            <p class="lead">Six minutes, one UAC prompt, and a job that has to pass your tests before it can merge.</p>
+            <p class="small">Windows 10/11 host. Accounts you own. Source is private during beta.</p>
+          </div>
+          <div class="final-cta-actions">
+            <a class="btn btn-primary" href="install.html">Install on Windows</a>
+            <div class="code-block inline-cmd" data-copy-root>
+              <div class="code-head">
+                <span class="code-label">powershell</span>
+                <button type="button" class="copy-btn" data-copy="npm i -g 3harness" hidden>Copy</button>
+              </div>
+              <pre><code>npm i -g 3harness</code></pre>
+            </div>
+            <details class="source-details">
+              <summary>Not on npm yet? Install from source</summary>
+              <div class="source-snippet"><code>git clone https://github.com/janmejai2002/3harness.git<br />cd 3harness<br />npm link</code></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="install.html">Install</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Docs</h2>
+          <ul>
+            <li><a href="https://github.com/janmejai2002/3harness/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a></li>
+            <li><a href="https://github.com/janmejai2002/3harness/blob/main/docs/ADAPTERS.md" target="_blank" rel="noopener noreferrer">Adapters</a></li>
+            <li><a href="https://github.com/janmejai2002/3harness/blob/main/docs/HOMES.md" target="_blank" rel="noopener noreferrer">Homes</a></li>
+            <li><a href="https://github.com/janmejai2002/3harness/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li>License: MIT planned</li>
+            <li><a href="https://github.com/janmejai2002/3harness/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Trust</h2>
+          <ul>
+            <li>No analytics.</li>
+            <li>No cookies.</li>
+            <li>No hosted service.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-meta">3harness · Windows only for workers · no hosted service</div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
