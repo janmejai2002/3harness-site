@@ -24,8 +24,9 @@
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#how-it-works">How it works</a>
+        <a href="#tour">Product</a>
         <a href="install.html">Install</a>
-        <a href="install.html#safety">Security</a>
+        <a href="#security">Security</a>
         <a href="https://github.com/janmejai2002/3harness-site" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
       <div class="header-cta">
@@ -61,6 +62,20 @@
           <div class="status-summary"><span class="t-ok">gate</span> 51/54 verified · 0 ungated</div>
           <div class="status-summary t-muted">queue none · 12.0M tokens off the main account</div>
         </div>
+      </div>
+    </section>
+
+    <section class="works-strip" aria-label="Works with the agent you already use">
+      <div class="container works-inner">
+        <span class="works-label">DRIVES THE AGENT YOU ALREADY USE</span>
+        <ul class="works-list">
+          <li>Claude Code</li>
+          <li>Codex</li>
+          <li>OpenCode</li>
+          <li>Cursor</li>
+          <li>VS Code</li>
+          <li>Antigravity</li>
+        </ul>
       </div>
     </section>
 
@@ -123,22 +138,90 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="dashboard-title">
+    <section class="section" aria-labelledby="flow-title">
       <div class="container">
-        <p class="eyebrow">THE DASHBOARD</p>
-        <h2 id="dashboard-title">What the pool sees.</h2>
-        <figure class="shot-frame">
-          <img
-            src="assets/img/dashboard-agent.png"
-            width="1440"
-            height="1190"
-            loading="lazy"
-            alt="3harness Agent view displaying tokens offloaded, cache hit ratio, verify pass rate, four worker accounts, and daily token share charts">
-          <figcaption class="shot-caption">
-            <span>The Agent view: quota saved, cache hit ratio, verify rate, per-worker token share, role durations and the live job list.</span>
-            <a href="install.html#safety">Safety →</a>
-          </figcaption>
+        <p class="eyebrow">LIFECYCLE</p>
+        <h2 id="flow-title">One job, six checkpoints.</h2>
+        <p class="lead">Every dispatch follows the same path. Nothing merges without passing the gate, and the reviewer is never the author.</p>
+
+        <figure class="diagram">
+          <svg class="diagram-wide" viewBox="0 0 1120 190" role="img" aria-label="Lifecycle: dispatch, isolate, run, verify, review, merge. Merge is only reached after verification and an independent review.">
+            <defs>
+              <marker id="d-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="var(--line)"></path>
+              </marker>
+            </defs>
+            <line x1="88" y1="60" x2="248" y2="60" class="d-line" marker-end="url(#d-arrow)"></line>
+            <line x1="284" y1="60" x2="444" y2="60" class="d-line" marker-end="url(#d-arrow)"></line>
+            <line x1="480" y1="60" x2="640" y2="60" class="d-line" marker-end="url(#d-arrow)"></line>
+            <line x1="676" y1="60" x2="836" y2="60" class="d-line" marker-end="url(#d-arrow)"></line>
+            <line x1="872" y1="60" x2="1032" y2="60" class="d-line" marker-end="url(#d-arrow)"></line>
+
+            <g><circle cx="70" cy="60" r="18" class="d-node"></circle><text x="70" y="64" text-anchor="middle" class="d-num">1</text><text x="70" y="110" text-anchor="middle" class="d-label">Dispatch</text><text x="70" y="130" text-anchor="middle" class="d-sub">prompt + files</text></g>
+            <g><circle cx="266" cy="60" r="18" class="d-node"></circle><text x="266" y="64" text-anchor="middle" class="d-num">2</text><text x="266" y="110" text-anchor="middle" class="d-label">Isolate</text><text x="266" y="130" text-anchor="middle" class="d-sub">clone + branch</text></g>
+            <g><circle cx="462" cy="60" r="18" class="d-node"></circle><text x="462" y="64" text-anchor="middle" class="d-num">3</text><text x="462" y="110" text-anchor="middle" class="d-label">Run</text><text x="462" y="130" text-anchor="middle" class="d-sub">worker account</text></g>
+            <g><circle cx="658" cy="60" r="18" class="d-node d-node-ok"></circle><text x="658" y="64" text-anchor="middle" class="d-num">4</text><text x="658" y="110" text-anchor="middle" class="d-label">Verify</text><text x="658" y="130" text-anchor="middle" class="d-sub">your command</text></g>
+            <g><circle cx="854" cy="60" r="18" class="d-node"></circle><text x="854" y="64" text-anchor="middle" class="d-num">5</text><text x="854" y="110" text-anchor="middle" class="d-label">Review</text><text x="854" y="130" text-anchor="middle" class="d-sub">different account</text></g>
+            <g><circle cx="1050" cy="60" r="18" class="d-node d-node-accent"></circle><text x="1050" y="64" text-anchor="middle" class="d-num">6</text><text x="1050" y="110" text-anchor="middle" class="d-label">Merge</text><text x="1050" y="130" text-anchor="middle" class="d-sub">you decide</text></g>
+
+            <path d="M658 78 C658 138, 658 158, 620 158 L500 158 C472 158, 462 138, 462 82" class="d-line d-line-warn" marker-end="url(#d-arrow)"></path>
+            <text x="560" y="178" text-anchor="middle" class="d-sub">failed or ungated → fix and re-run</text>
+          </svg>
+          <ol class="flow-mobile">
+            <li><b>1 · Dispatch</b><span>prompt + claimed files</span></li>
+            <li><b>2 · Isolate</b><span>clone + <code>agy/&lt;id&gt;</code> branch</span></li>
+            <li><b>3 · Run</b><span>the assigned worker account</span></li>
+            <li><b>4 · Verify</b><span>your command must exit 0</span></li>
+            <li><b>5 · Review</b><span>a different account, structured verdict</span></li>
+            <li><b>6 · Merge</b><span>only when you run merge</span></li>
+            <li class="flow-fail"><b>Failed or ungated</b><span>fix, re-verify, then merge</span></li>
+          </ol>
         </figure>
+
+        <div class="gate-grid" role="table" aria-label="Gate states">
+          <div class="gate-row gate-head" role="row"><span role="columnheader">gate</span><span role="columnheader">meaning</span><span role="columnheader">merge</span></div>
+          <div class="gate-row" role="row"><span role="cell"><code>verified</code></span><span role="cell">your verify command exited 0</span><span role="cell" class="g-ok">allowed</span></div>
+          <div class="gate-row" role="row"><span role="cell"><code>failed</code></span><span role="cell">verify command exited non-zero</span><span role="cell" class="g-bad">blocked</span></div>
+          <div class="gate-row" role="row"><span role="cell"><code>ungated</code></span><span role="cell">no verify command was given</span><span role="cell" class="g-warn">blocked unless forced</span></div>
+          <div class="gate-row" role="row"><span role="cell"><code>pending</code></span><span role="cell">the job is still running</span><span role="cell" class="g-bad">blocked</span></div>
+          <div class="gate-row" role="row"><span role="cell"><code>not-applicable</code></span><span role="cell">research or review work, no code</span><span role="cell" class="g-ok">allowed</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tour" class="section" aria-labelledby="tour-title">
+      <div class="container" data-tabs>
+        <p class="eyebrow">PRODUCT TOUR</p>
+        <div class="section-row">
+          <h2 id="tour-title">Three views of the same pool.</h2>
+          <div class="tablist tablist-sm" role="tablist" aria-label="Dashboard views" hidden>
+            <button type="button" class="tab-btn" role="tab" id="tab-tour-agent" aria-controls="panel-tour-agent" aria-selected="true" tabindex="0">Agent</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-tour-office" aria-controls="panel-tour-office" aria-selected="false" tabindex="-1">Office</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-tour-viz" aria-controls="panel-tour-viz" aria-selected="false" tabindex="-1">Visualize</button>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-tour-agent" aria-labelledby="tab-tour-agent" class="tour-panel">
+          <figure class="tour-figure">
+            <img src="assets/img/product-agent.png" width="1440" height="1180" loading="lazy" alt="Agent view with quota saved, cache hit ratio, verify rate, per-worker token share, role durations and charts">
+            <figcaption class="tour-caption"><b>Agent</b><span>Quota saved, cache hit ratio, verify rate, per-worker token share, role p50/p90 and the live job list. The view you check between tasks.</span> <a class="tour-open" href="assets/img/product-agent.png" target="_blank" rel="noopener noreferrer">Open full size ↗</a></figcaption>
+          </figure>
+        </div>
+
+        <div role="tabpanel" id="panel-tour-office" aria-labelledby="tab-tour-office" class="tour-panel" hidden>
+          <figure class="tour-figure">
+            <img src="assets/img/product-office.png" width="1440" height="1080" loading="lazy" alt="Office view with one desk per worker, a summary sentence, a waiting queue and verified deliveries">
+            <figcaption class="tour-caption"><b>Office</b><span>One desk per worker in plain language: who is working, what is cooling, what is waiting for capacity, what was delivered and what needs attention.</span> <a class="tour-open" href="assets/img/product-office.png" target="_blank" rel="noopener noreferrer">Open full size ↗</a></figcaption>
+          </figure>
+        </div>
+
+        <div role="tabpanel" id="panel-tour-viz" aria-labelledby="tab-tour-viz" class="tour-panel" hidden>
+          <figure class="tour-figure">
+            <img src="assets/img/product-visualize.png" width="1440" height="720" loading="lazy" alt="3D operations map with an orchestrator hub, four worker nodes, travelling job packets and a queued dispatch">
+            <figcaption class="tour-caption"><b>Visualize</b><span>The whole pool as a map: an orchestrator hub, one node per worker, packets for running jobs and a waiting lane for queued dispatches. Keyboard and screen-reader accessible.</span> <a class="tour-open" href="assets/img/product-visualize.png" target="_blank" rel="noopener noreferrer">Open full size ↗</a></figcaption>
+          </figure>
+        </div>
+        <p class="tour-note">Screenshots use synthetic demo data: fictional repositories, <code>@example.com</code> accounts, no real machine paths.</p>
       </div>
     </section>
 
@@ -172,6 +255,55 @@
             <p class="small">Numbers are from real jobs in this repo's telemetry; they are not targets.</p>
           </div>
         </details>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="roles-title">
+      <div class="container">
+        <p class="eyebrow">SPECIALISTS</p>
+        <h2 id="roles-title">Not one generic worker.</h2>
+        <p class="lead">A role changes the checklist, the turn budget and what counts as done. The reviewer is always a different account from the author.</p>
+        <div class="matrix" role="table" aria-label="Worker roles">
+          <div class="matrix-row matrix-head" role="row"><span role="columnheader">role</span><span role="columnheader">the worker does</span><span role="columnheader">proof it must leave</span></div>
+          <div class="matrix-row" role="row"><span role="cell"><code>researcher</code></span><span role="cell">Read-only survey of the codebase, dependencies and prior art, with file:line evidence.</span><span role="cell">Findings, no code claims</span></div>
+          <div class="matrix-row" role="row"><span role="cell"><code>builder</code></span><span role="cell">Minimal diff on the claimed files, commits on a branch, runs the repository command.</span><span role="cell"><code>verify_cmd</code> exit 0</span></div>
+          <div class="matrix-row" role="row"><span role="cell"><code>qa</code></span><span role="cell">Reproduces the bug, adds the edge-case test, proves the test fails before the fix.</span><span role="cell">The new test passes</span></div>
+          <div class="matrix-row" role="row"><span role="cell"><code>security</code></span><span role="cell">Audits secrets, authz, injection, unsafe defaults and file handling in the diff.</span><span role="cell">File:line findings</span></div>
+          <div class="matrix-row" role="row"><span role="cell"><code>reviewer</code></span><span role="cell">Adversarial review from another account against the spec and the verified diff.</span><span role="cell">APPROVE or REQUEST_CHANGES</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ops-title">
+      <div class="container">
+        <p class="eyebrow">OPERATIONS</p>
+        <h2 id="ops-title">Built for a machine, not a demo.</h2>
+        <div class="ops-grid">
+          <article class="ops-card">
+            <p class="eyebrow">01</p>
+            <h3>Machine-wide capacity</h3>
+            <p>Account leases, quota cooldowns and a fair queue live outside any project, so two isolated homes can never double-book a worker.</p>
+            <div class="artifact-line">queue · priority → arrival → head-of-line</div>
+          </article>
+          <article class="ops-card">
+            <p class="eyebrow">02</p>
+            <h3>Per-project homes</h3>
+            <p>A repo can keep its own job history without polluting the global list. Capacity stays shared; <code>homes clean</code> refuses the global home and live jobs.</p>
+            <div class="artifact-line">3harness homes list · clean</div>
+          </article>
+          <article class="ops-card">
+            <p class="eyebrow">03</p>
+            <h3>Audit without payloads</h3>
+            <p>Every job carries a gate, a compact activity log and an independent verdict. Metrics survive pruning because they are written before metadata is removed.</p>
+            <div class="artifact-line">3harness log &lt;jobId&gt; · stats --pretty</div>
+          </article>
+          <article class="ops-card">
+            <p class="eyebrow">04</p>
+            <h3>One pool, any orchestrator</h3>
+            <p>Claude Code, Codex, OpenCode, Cursor, VS Code and Antigravity drive the same 16 MCP tools. The orchestrator seat is a setting, not an assumption.</p>
+            <div class="artifact-line">3harness adapter install &lt;host&gt;</div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -293,6 +425,80 @@
               <pre><code>3harness adapter install antigravity</code></pre>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="section" aria-labelledby="security-title">
+      <div class="container">
+        <p class="eyebrow">SECURITY</p>
+        <h2 id="security-title">Your accounts, your machine, no middleman.</h2>
+        <div class="security-grid">
+          <figure class="diagram security-diagram">
+            <svg viewBox="0 0 520 320" role="img" aria-label="Trust boundary: the CLI, workers, clones and dashboard run on your machine; only the agent's own model traffic leaves it. There is no 3harness server.">
+              <rect x="8" y="16" width="330" height="288" rx="12" class="s-boundary"></rect>
+              <text x="24" y="42" class="s-eyebrow">YOUR WINDOWS MACHINE</text>
+              <rect x="24" y="64" width="298" height="40" rx="7" class="s-node"></rect>
+              <text x="40" y="89" class="s-text">3harness CLI · orchestrator</text>
+              <rect x="24" y="118" width="140" height="40" rx="7" class="s-node"></rect>
+              <text x="40" y="143" class="s-text">workers ×4</text>
+              <rect x="182" y="118" width="140" height="40" rx="7" class="s-node"></rect>
+              <text x="198" y="143" class="s-text">clones</text>
+              <rect x="24" y="172" width="298" height="40" rx="7" class="s-node"></rect>
+              <text x="40" y="197" class="s-text">dashboard · 127.0.0.1</text>
+              <rect x="24" y="226" width="298" height="40" rx="7" class="s-node"></rect>
+              <text x="40" y="251" class="s-text">DPAPI credential store</text>
+
+              <line x1="338" y1="138" x2="404" y2="138" class="s-line" marker-end="url(#s-arrow)"></line>
+              <defs><marker id="s-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--line)"></path></marker></defs>
+              <rect x="404" y="118" width="108" height="40" rx="7" class="s-node s-node-ext"></rect>
+              <text x="420" y="143" class="s-text">model API</text>
+
+              <g class="s-denied">
+                <rect x="404" y="214" width="108" height="44" rx="7" class="s-node s-node-denied"></rect>
+                <text x="414" y="232" class="s-text">no 3harness</text>
+                <text x="414" y="246" class="s-text">server</text>
+              </g>
+            </svg>
+          </figure>
+
+          <div class="security-copy">
+            <div class="security-item">
+              <h3>Local by architecture</h3>
+              <p>There is no hosted service and no account on this site. The dashboard binds to <code>127.0.0.1</code>; the pool is files and processes on your PC.</p>
+            </div>
+            <div class="security-item">
+              <h3>Credentials stay put</h3>
+              <p>Each worker signs in through its own browser OAuth flow. The Windows password is DPAPI-encrypted for your user; the agent token stays in the worker profile.</p>
+            </div>
+            <div class="security-item">
+              <h3>Standard users, hidden</h3>
+              <p>Workers are ordinary local users, not administrators. Setup hides them from the sign-in screen; deleting the user removes the worker.</p>
+            </div>
+            <div class="security-item">
+              <h3>Explicit by default</h3>
+              <p>Jobs run in isolated clones on an <code>agy/&lt;id&gt;</code> branch. Nothing reaches your working tree until you run <code>merge</code>, and the gate can refuse.</p>
+            </div>
+            <p class="security-note">Threat model: a local single-user tool, not a multi-tenant sandbox. Read the <a href="install.html#safety">safety and undo</a> details.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions a senior engineer asks.</h2>
+        <div class="faq">
+          <details class="faq-item"><summary>Does 3harness need my Google password?</summary><p>No. Each worker completes the normal Google OAuth flow in its own browser session. 3harness never sees the password or the agent token.</p></details>
+          <details class="faq-item"><summary>Is this account sharing or quota bypassing?</summary><p>No. Use accounts you control, under their own plans. 3harness does not create accounts, move quota between them, or resell access.</p></details>
+          <details class="faq-item"><summary>Is it Windows only?</summary><p>The worker pool is Windows today: it needs local users, ConPTY and DPAPI. The orchestrator can be any MCP-capable agent on that machine.</p></details>
+          <details class="faq-item"><summary>Does my code leave the machine?</summary><p>Only through the agent's own model traffic, exactly as when you run it yourself. There is no 3harness server, telemetry upload or analytics on this site.</p></details>
+          <details class="faq-item"><summary>Will it touch my working tree?</summary><p>No. Each job clones the repository into <code>C:\agy-work</code>, works on its own branch, and is fetched back only when you merge. Dirty trees can be included explicitly.</p></details>
+          <details class="faq-item"><summary>What happens when my tests fail?</summary><p>The job ends <code>failed</code> and cannot merge. With <code>max_retries</code>, the worker gets the failing assertions and tries once more; otherwise you inspect the log and decide.</p></details>
+          <details class="faq-item"><summary>Can I use just one account?</summary><p>Yes. You get isolation and the gate, but not parallelism. The pool is most useful with two or three accounts you already have.</p></details>
+          <details class="faq-item"><summary>What if a worker gets logged out?</summary><p>Auto-pick skips accounts with no model list, and <code>setup</code> marks them as needing a sign-in with the exact command. Other workers keep running.</p></details>
+          <details class="faq-item"><summary>What does it cost?</summary><p>3harness is free and open source (MIT planned). You still pay your agent provider for the accounts you use.</p></details>
         </div>
       </div>
     </section>
