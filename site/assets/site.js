@@ -117,7 +117,7 @@
       name: "3harness",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Windows 10, Windows 11",
-      softwareVersion: "1.3.4",
+      softwareVersion: "1.4.0",
       license: "MIT (planned)",
       sameAs: "https://github.com/janmejai2002/3harness-site",
       offers: {
