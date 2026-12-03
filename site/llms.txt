@@ -43,7 +43,7 @@ _Updated 2026-12-03: 411/411 tests, 11/11 doctor checks, 0 npm dependencies, v2.
 ## Documentation & Comparison Routes
 - `/`: Product overview, interactive 3-desk pool simulator, architecture, 2026-12-03 telemetry snapshot (411/411 tests, 11/11 doctor, 0 npm deps), and quickstart.
 - `/install.html`: Guided Windows 10/11 installation, prerequisites, setup, and troubleshooting.
-- `/architecture/`: Security model, `SpecialAccounts\UserList` OS isolation, DPAPI custody, ConPTY (`ptyrun.exe`), `O_EXCL` locks, `pool_ledger`, exit code `3` merge gate, and all 17 MCP tools.
+- `/architecture/`: Security model, `SpecialAccounts\UserList` OS isolation, DPAPI custody, ConPTY (`ptyrun.exe`), `O_EXCL` locks, `pool_ledger`, exit code `3` merge gate, and all 20 MCP tools.
 - `/self-driving/`: Wave-based dispatch (`pool_dispatch`, `pool_fanout`), deterministic `verify_cmd` gating, cross-account `pool_review`, `pool_journal`, reward-hacking mitigations, and local `telemetry.jsonl` schema.
 - `/vs/cursor-background-agents/`: Factual comparison of 3harness local Windows custody vs Cursor-managed cloud VMs.
 - `/vs/claude-squad/`: Factual comparison of 3harness OS-user/DPAPI isolation and merge gates vs Claude Squad tmux git worktrees.

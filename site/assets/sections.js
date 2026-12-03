@@ -90,7 +90,7 @@
 
   const DOCTOR_CHECKS = [
     ["01", "Node.js runtime", "v24.0.0 ESM built-ins (0 npm deps)", "PASS"],
-    ["02", "Worker OS accounts", "agy-a, agy-b, agy-d + SpecialAccounts hidden", "PASS"],
+    ["02", "Worker OS accounts", "desk-1, desk-2, claude-1 + SpecialAccounts hidden", "PASS"],
     ["03", "DPAPI credential vault", "Local machine user scope unlocked", "PASS"],
     ["04", "Provider binaries", "agy, claude, codex + Ollama reachable", "PASS"],
     ["05", "ConPTY runner", "C:\\agy\\bin\\ptyrun.exe verified", "PASS"],
@@ -367,8 +367,8 @@
     parallel: {
       tone: "harness",
       badge: "BEST FIT · 3HARNESS",
-      title: "One login → 6 parallel workers on your Windows host",
-      body: "Local OS-user accounts (agy-a, agy-b, agy-d) + DPAPI credentials let one subscription drive parallel waves without cloud seat sprawl.",
+      title: "One login → N parallel workers on your Windows host",
+      body: "Local OS-user accounts (desk-1, desk-2, claude-1) + DPAPI credentials let one subscription drive parallel waves without cloud seat sprawl.",
       target: "Focus: 3harness",
       focusCol: "harness",
     },

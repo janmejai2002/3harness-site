@@ -136,20 +136,20 @@
         ledger: "pool_ledger: 0 active claims. Click Run 3-Desk Wave to dispatch j_88c2, j_88c3, j_88c4.",
         caps: [0, 0, 0],
         desks: [
-          { id: "agy-a", cls: "st-idle", st: "IDLE", job: "—", files: "unclaimed", gate: "—" },
-          { id: "claude-a", cls: "st-idle", st: "IDLE", job: "—", files: "unclaimed", gate: "—" },
-          { id: "codex-a", cls: "st-idle", st: "IDLE", job: "—", files: "unclaimed", gate: "—" },
+          { id: "desk-1", cls: "st-idle", st: "IDLE", job: "—", files: "unclaimed", gate: "—" },
+          { id: "claude-1", cls: "st-idle", st: "IDLE", job: "—", files: "unclaimed", gate: "—" },
+          { id: "codex-1", cls: "st-idle", st: "IDLE", job: "—", files: "unclaimed", gate: "—" },
         ],
       },
       {
         at: 800,
         stage: "DISPATCH & CLAIM · O_EXCL lock + ledger check",
-        ledger: "pool_ledger: locked src/auth.mjs (agy-a) & test/auth.test.mjs (claude-a). Overlap on src/auth.mjs rejected.",
+        ledger: "pool_ledger: locked src/auth.mjs (desk-1) & test/auth.test.mjs (claude-1). Overlap on src/auth.mjs rejected.",
         caps: [28, 24, 15],
         desks: [
-          { id: "agy-a", cls: "st-running", st: "CLAIMED", job: "j_88c2", files: "src/auth.mjs", gate: "pending" },
-          { id: "claude-a", cls: "st-running", st: "CLAIMED", job: "j_88c3", files: "test/auth.test.mjs", gate: "pending" },
-          { id: "codex-a", cls: "st-cooling", st: "STANDBY", job: "j_88c4", files: "awaiting diff", gate: "—" },
+          { id: "desk-1", cls: "st-running", st: "CLAIMED", job: "j_88c2", files: "src/auth.mjs", gate: "pending" },
+          { id: "claude-1", cls: "st-running", st: "CLAIMED", job: "j_88c3", files: "test/auth.test.mjs", gate: "pending" },
+          { id: "codex-1", cls: "st-cooling", st: "STANDBY", job: "j_88c4", files: "awaiting diff", gate: "—" },
         ],
       },
       {
@@ -158,9 +158,9 @@
         ledger: "pool_ledger: 2 active clones (--no-hardlinks). Main working tree untouched.",
         caps: [74, 68, 20],
         desks: [
-          { id: "agy-a", cls: "st-running", st: "BUILDING", job: "j_88c2", files: "src/auth.mjs", gate: "running" },
-          { id: "claude-a", cls: "st-running", st: "TESTING", job: "j_88c3", files: "test/auth.test.mjs", gate: "running" },
-          { id: "codex-a", cls: "st-idle", st: "QUEUED", job: "j_88c4", files: "review slot", gate: "—" },
+          { id: "desk-1", cls: "st-running", st: "BUILDING", job: "j_88c2", files: "src/auth.mjs", gate: "running" },
+          { id: "claude-1", cls: "st-running", st: "TESTING", job: "j_88c3", files: "test/auth.test.mjs", gate: "running" },
+          { id: "codex-1", cls: "st-idle", st: "QUEUED", job: "j_88c4", files: "review slot", gate: "—" },
         ],
       },
       {
@@ -169,20 +169,20 @@
         ledger: "verify_cmd: npm test passed (exit 0) on agy/j_88c2 and agy/j_88c3.",
         caps: [92, 90, 35],
         desks: [
-          { id: "agy-a", cls: "st-verified", st: "VERIFIED", job: "j_88c2", files: "src/auth.mjs", gate: "exit 0" },
-          { id: "claude-a", cls: "st-verified", st: "VERIFIED", job: "j_88c3", files: "test/auth.test.mjs", gate: "exit 0" },
-          { id: "codex-a", cls: "st-reviewing", st: "REVIEWING", job: "j_88c4", files: "codex-a !== agy-a", gate: "inspecting" },
+          { id: "desk-1", cls: "st-verified", st: "VERIFIED", job: "j_88c2", files: "src/auth.mjs", gate: "exit 0" },
+          { id: "claude-1", cls: "st-verified", st: "VERIFIED", job: "j_88c3", files: "test/auth.test.mjs", gate: "exit 0" },
+          { id: "codex-1", cls: "st-reviewing", st: "REVIEWING", job: "j_88c4", files: "codex-1 !== desk-1", gate: "inspecting" },
         ],
       },
       {
         at: 6600,
-        stage: "CROSS-REVIEW · codex-a !== agy-a",
-        ledger: "pool_review: codex-a inspecting diff of j_88c2 (separate account invariant enforced).",
+        stage: "CROSS-REVIEW · codex-1 !== desk-1",
+        ledger: "pool_review: codex-1 inspecting diff of j_88c2 (separate account invariant enforced).",
         caps: [100, 100, 82],
         desks: [
-          { id: "agy-a", cls: "st-verified", st: "VERIFIED", job: "j_88c2", files: "src/auth.mjs", gate: "exit 0" },
-          { id: "claude-a", cls: "st-verified", st: "VERIFIED", job: "j_88c3", files: "test/auth.test.mjs", gate: "exit 0" },
-          { id: "codex-a", cls: "st-reviewing", st: "REVIEWING", job: "j_88c4", files: "diff j_88c2", gate: "checking" },
+          { id: "desk-1", cls: "st-verified", st: "VERIFIED", job: "j_88c2", files: "src/auth.mjs", gate: "exit 0" },
+          { id: "claude-1", cls: "st-verified", st: "VERIFIED", job: "j_88c3", files: "test/auth.test.mjs", gate: "exit 0" },
+          { id: "codex-1", cls: "st-reviewing", st: "REVIEWING", job: "j_88c4", files: "diff j_88c2", gate: "checking" },
         ],
       },
       {
@@ -191,9 +191,9 @@
         ledger: "pool_merge: j_88c2 gate=verified, review=APPROVE. Safe to merge into main.",
         caps: [100, 100, 100],
         desks: [
-          { id: "agy-a", cls: "st-verified", st: "VERIFIED", job: "j_88c2", files: "src/auth.mjs", gate: "exit 0" },
-          { id: "claude-a", cls: "st-verified", st: "VERIFIED", job: "j_88c3", files: "test/auth.test.mjs", gate: "exit 0" },
-          { id: "codex-a", cls: "st-verified", st: "APPROVE", job: "j_88c4", files: "codex-a !== agy-a", gate: "APPROVE" },
+          { id: "desk-1", cls: "st-verified", st: "VERIFIED", job: "j_88c2", files: "src/auth.mjs", gate: "exit 0" },
+          { id: "claude-1", cls: "st-verified", st: "VERIFIED", job: "j_88c3", files: "test/auth.test.mjs", gate: "exit 0" },
+          { id: "codex-1", cls: "st-verified", st: "APPROVE", job: "j_88c4", files: "codex-1 !== desk-1", gate: "APPROVE" },
         ],
       },
     ];
@@ -481,8 +481,8 @@
   }
 
   const proofData = {
-    verify: ["verification · 2026-12-03", "› npm run verify\n✓ 411 tests passed\n✓ 11 doctor checks passed\n✓ 0 external npm dependencies\n✓ 6 isolated desks · 3 providers\ncompleted in 18.42s"],
-    doctor: ["3harness doctor · 2026-12-03", "✓ node v24 · supported\n✓ 6 local worker accounts\n✓ DPAPI vault unlocked\n✓ 3 provider families ready\n✓ no stale jobs or slots\n11/11 checks passed"],
+    verify: ["verification · 2026-12-03", "› npm run verify\n✓ 411 tests passed\n✓ 11 doctor checks passed\n✓ 0 external npm dependencies\n✓ N isolated desks · 3 providers\ncompleted in 18.42s"],
+    doctor: ["3harness doctor · 2026-12-03", "✓ node v24 · supported\n✓ N local worker accounts\n✓ DPAPI vault unlocked\n✓ 3 provider families ready\n✓ no stale jobs or slots\n11/11 checks passed"],
     sha: ["proof-receipt.json · SHA-256", '{\n  "snapshot": "2026-12-03",\n  "tests": "411/411",\n  "doctor": "11/11",\n  "receipt_sha256": "9c72c7e104ad5d1c…3fd0b822"\n}'],
   };
   const artifactTitle = document.getElementById("artifact-title");
@@ -522,9 +522,9 @@
   }
 
   const agentCopy = {
-    "agy-c": ["stream-json · assistant.started", "Read task contract and site checks", "Updated 3 claimed files · 0 outside scope", "npm run verify · exit 0", "3 files changed", "+284 −96 · clean worktree", "EXIT 0"],
-    "claude-a": ["stream-json · tool_use: test", "Ran node --test test/*.test.mjs", "411 assertions passed · no retries", "Doctor checks · 11/11 green", "2 files changed", "+46 −12 · clean worktree", "EXIT 0"],
-    "codex-a": ["stream-json · review.started", "Compared diff against file claims", "No credentials or out-of-scope edits", "Cross-review result · APPROVE", "Review complete", "builder account differs · verified", "APPROVED"],
+    "desk-1": ["stream-json · assistant.started", "Read task contract and site checks", "Updated 3 claimed files · 0 outside scope", "npm run verify · exit 0", "3 files changed", "+284 −96 · clean worktree", "EXIT 0"],
+    "claude-1": ["stream-json · tool_use: test", "Ran node --test test/*.test.mjs", "411 assertions passed · no retries", "Doctor checks · 11/11 green", "2 files changed", "+46 −12 · clean worktree", "EXIT 0"],
+    "codex-1": ["stream-json · review.started", "Compared diff against file claims", "No credentials or out-of-scope edits", "Cross-review result · APPROVE", "Review complete", "builder account differs · verified", "APPROVED"],
   };
   for (const row of document.querySelectorAll("[data-agent]")) {
     row.addEventListener("click", () => {
@@ -556,7 +556,7 @@
       name: "3harness",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Windows 10, Windows 11",
-      softwareVersion: "1.5.0",
+      softwareVersion: "2.5.0",
       license: "https://opensource.org/license/mit",
       sameAs: "https://github.com/janmejai2002/3harness",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },

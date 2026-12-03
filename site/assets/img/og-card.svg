@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-label="3harness — Run 6 AI coding agents in parallel. One subscription.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-label="3harness — Run N AI coding agents in parallel. One subscription.">
   <defs>
     <radialGradient id="amber-glow" cx="82%" cy="20%" r="48%">
       <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.14"/>
@@ -40,7 +40,7 @@
   <text x="154" y="138" fill="#94a3b8" font-family="JetBrains Mono, ui-monospace, Consolas, monospace" font-size="13" letter-spacing="0.14em">WINDOWS LOCAL HARNESS</text>
 
   <!-- Headline -->
-  <text x="84" y="254" fill="#f8fafc" font-family="Space Grotesk, Inter, system-ui, -apple-system, sans-serif" font-size="54" font-weight="700" letter-spacing="-0.025em">Run 6 AI coding agents in parallel.</text>
+  <text x="84" y="254" fill="#f8fafc" font-family="Space Grotesk, Inter, system-ui, -apple-system, sans-serif" font-size="54" font-weight="700" letter-spacing="-0.025em">Run N AI coding agents in parallel.</text>
   <text x="84" y="322" fill="#f59e0b" font-family="Space Grotesk, Inter, system-ui, -apple-system, sans-serif" font-size="54" font-weight="700" letter-spacing="-0.025em">One subscription.</text>
 
   <!-- Sub-line -->

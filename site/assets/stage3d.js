@@ -10,10 +10,10 @@ const DESKS = ['Agy', 'Claude', 'Codex'];
 const PICKABLE = ['Core_Anchor', 'Desk_Agy', 'Desk_Claude', 'Desk_Codex', 'Isolation_Glass'];
 const NODE_META = {
   Core_Anchor: { id: 'Core_Anchor', title: 'Core Anchor', layer: 'Orchestrator (any provider)', boundary: 'Trusted host account; holds the single login/API key', metric: '3harness dispatch --workers 3' },
-  Desk_Agy: { id: 'Desk_Agy', title: 'Desk · agy-a', layer: 'Worker: Antigravity agy', boundary: 'Local standard OS user, DPAPI password, hidden from sign-in', metric: 'agy-a · isolated clone · branch agy/*' },
-  Desk_Claude: { id: 'Desk_Claude', title: 'Desk · agy-b', layer: 'Worker: Claude Code', boundary: 'Local standard OS user, no shared credentials', metric: 'agy-b · isolated clone · branch agy/*' },
-  Desk_Codex: { id: 'Desk_Codex', title: 'Desk · agy-d', layer: 'Worker: Codex CLI', boundary: 'Local standard OS user, no network broker', metric: 'agy-d · isolated clone · branch agy/*' },
-  Isolation_Glass: { id: 'Isolation_Glass', title: 'Isolation Glass', layer: 'Trust boundary', boundary: 'Nothing leaves the machine; workers never see the orchestrator account', metric: 'verify_cmd + pool_review gate every merge' },
+  Desk_Agy: { id: 'Desk_Agy', title: 'Desk · desk-1', layer: 'Worker: Antigravity agy', boundary: 'Local standard OS user, DPAPI password, hidden from sign-in', metric: 'desk-1 · isolated clone · branch 3h/*' },
+  Desk_Claude: { id: 'Desk_Claude', title: 'Desk · claude-1', layer: 'Worker: Claude Code', boundary: 'Local standard OS user, no shared credentials', metric: 'claude-1 · isolated clone · branch 3h/*' },
+  Desk_Codex: { id: 'Desk_Codex', title: 'Desk · codex-1', layer: 'Worker: Codex CLI', boundary: 'Local standard OS user, no network broker', metric: 'codex-1 · isolated clone · branch 3h/*' },
+  Isolation_Glass: { id: 'Isolation_Glass', title: 'Isolation Glass', layer: 'Trust boundary', boundary: 'No 3harness-hosted service; model calls go direct to your providers; workers never see the orchestrator account', metric: 'verify_cmd + pool_review gate every merge' },
 };
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));

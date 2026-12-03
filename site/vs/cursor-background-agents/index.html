@@ -43,12 +43,12 @@
       <div class="container">
         <p class="eyebrow">COMPARISON · LOCAL CUSTODY VS CLOUD VMS</p>
         <h1 id="vs-cursor-title" class="h1-page">3harness vs Cursor Background Agents</h1>
-        <p class="lead">Both run parallel coding tasks off your main working tree. 3harness executes on your local Windows 10/11 machine across 6 isolated desks (agy, Claude, Codex, plus local Ollama) and a loopback NLM broker; Cursor Background Agents run on Cursor-managed cloud VMs.</p>
+        <p class="lead">Both run parallel coding tasks off your main working tree. 3harness executes on your local Windows 10/11 machine across N isolated desks (agy, Claude, Codex, plus local Ollama) and a loopback NLM broker; Cursor Background Agents run on Cursor-managed cloud VMs.</p>
         <ul class="proof-strip mt-3" aria-label="Verified 2026-12-03 baseline">
           <li><strong>411/411</strong><span>tests (2026-12-03)</span></li>
           <li><strong>11/11</strong><span>doctor checks</span></li>
           <li><strong>0</strong><span>npm deps</span></li>
-          <li><strong>6 · 3+1</strong><span>desks · CLIs + Ollama</span></li>
+          <li><strong>N · 4</strong><span>desks · CLIs + Ollama</span></li>
         </ul>
       </div>
     </section>
@@ -89,7 +89,7 @@
               </tr>
               <tr>
                 <th scope="row">Supported CLIs</th>
-                <td class="col-ours">6 isolated desks across <code>agy</code>, Claude Code, Codex, and local Ollama, driven via CLI or stdio MCP (including from Cursor itself).</td>
+                <td class="col-ours">N isolated desks across <code>agy</code>, Claude Code, Codex, and local Ollama, driven via CLI or stdio MCP (including from Cursor itself).</td>
                 <td>Cursor's built-in agent runtime and model routing inside Cursor cloud VMs.</td>
               </tr>
               <tr>
@@ -137,7 +137,7 @@
             <h2>Why Teams Switch to 3harness</h2>
             <ul class="safety-list mt-3">
               <li><strong>Zero code or token egress.</strong> Source stays on disk; credentials stay DPAPI-sealed; the NLM broker binds to <code>127.0.0.1</code> only.</li>
-              <li><strong>Mix providers in one wave.</strong> Dispatch <code>agy</code>, Claude Code, Codex, and offline Ollama fallback across 6 isolated desks.</li>
+              <li><strong>Mix providers in one wave.</strong> Dispatch <code>agy</code>, Claude Code, Codex, and offline Ollama fallback across N isolated desks.</li>
               <li><strong>Stop collisions before dispatch.</strong> The Wave Board and <code>pool_ledger</code> reject overlapping file claims up front.</li>
               <li><strong>Cryptographic merge proof.</strong> Every landed branch carries <code>verify_clean_tests</code> and a SHA-256 Proof Receipt (<code>411/411 tests</code>, <code>11/11 doctor</code>, <code>0 npm deps</code>).</li>
             </ul>

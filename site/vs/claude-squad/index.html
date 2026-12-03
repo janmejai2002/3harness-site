@@ -48,7 +48,7 @@
           <li><strong>411/411</strong><span>tests (2026-12-03)</span></li>
           <li><strong>11/11</strong><span>doctor checks</span></li>
           <li><strong>0</strong><span>npm deps</span></li>
-          <li><strong>6 · 3+1</strong><span>desks · CLIs + Ollama</span></li>
+          <li><strong>N · 4</strong><span>desks · CLIs + Ollama</span></li>
         </ul>
       </div>
     </section>
@@ -84,12 +84,12 @@
             <tbody>
               <tr>
                 <th scope="row">Credential &amp; OS Isolation</th>
-                <td class="col-ours">6 hidden standard Windows users (<code>SpecialAccounts\UserList</code>), DPAPI-encrypted <code>~/.3harness/desks.json</code>, and a loopback NLM broker on <code>127.0.0.1</code>.</td>
+                <td class="col-ours">N hidden standard Windows users (<code>SpecialAccounts\UserList</code>), DPAPI-encrypted <code>~/.3harness/desks.json</code>, and a loopback NLM broker on <code>127.0.0.1</code>.</td>
                 <td>Runs sessions under your current OS user and shared shell profile.</td>
               </tr>
               <tr>
                 <th scope="row">Providers &amp; Fallback</th>
-                <td class="col-ours">Mix <code>agy</code>, Claude Code, Codex, and local Ollama fallback across 6 desks in one pool.</td>
+                <td class="col-ours">Mix <code>agy</code>, Claude Code, Codex, and local Ollama fallback across N desks in one pool.</td>
                 <td>Claude Code and compatible terminal agent sessions.</td>
               </tr>
               <tr>
@@ -136,7 +136,7 @@
             <h2>Why Teams Switch to 3harness</h2>
             <ul class="safety-list mt-3">
               <li><strong>Isolated logins and rate-limit buckets.</strong> Separate Windows users + DPAPI desks prevent sessions from clobbering one shared profile.</li>
-              <li><strong>Multi-provider + offline Ollama.</strong> Route across 6 desks (<code>agy</code>, Claude, Codex, plus local Ollama) with per-account cooldown tracking.</li>
+              <li><strong>Multi-provider + offline Ollama.</strong> Route across N desks (<code>agy</code>, Claude, Codex, plus local Ollama) with per-account cooldown tracking.</li>
               <li><strong>Wave Board &amp; file-claim locks.</strong> Overlapping <code>files:</code> claims are rejected before workers launch.</li>
               <li><strong>Deterministic proof on every merge.</strong> <code>verify_clean_tests</code> + SHA-256 Proof Receipts backed by <code>411/411 tests</code>, <code>11/11 doctor</code>, and <code>0 npm deps</code>.</li>
             </ul>
@@ -159,7 +159,7 @@
           </details>
           <details class="trouble-row">
             <summary>Does 3harness support Claude Code alongside Antigravity, Codex, and Ollama?</summary>
-            <p class="small mt-3">Yes. You can register Claude Code and Codex desks via <code>--token-stdin</code> alongside <code>agy</code> worker accounts and local Ollama fallback in the same 6-desk pool.</p>
+            <p class="small mt-3">Yes. You can register Claude Code and Codex desks via <code>--token-stdin</code> alongside <code>agy</code> worker accounts and local Ollama fallback in the same N-desk pool.</p>
           </details>
         </div>
       </div>
