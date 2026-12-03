@@ -1,0 +1,327 @@
+/* ==========================================================================
+   3harness — Studio Micro-Interaction & Cursor Craft Layer
+   Zero dependencies · GPU-composited · Reduced-motion & coarse-pointer safe
+   ========================================================================== */
+
+/* 1. Top Scroll-Progress Reading Bar */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 9998;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(
+    90deg,
+    var(--act-accent, var(--accent, #5b9cf6)),
+    color-mix(in srgb, var(--act-glow, var(--accent-hover, #7cb2ff)) 80%, #ffffff)
+  );
+  box-shadow: 0 0 12px color-mix(in srgb, var(--act-accent, var(--accent, #5b9cf6)) 55%, transparent);
+  will-change: transform;
+}
+
+/* 2. Custom Interactive Studio Cursor (Desktop fine pointers + motion allowed) */
+.mc-cursor-dot,
+.mc-cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform, opacity;
+  opacity: 0;
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  display: none;
+}
+
+@media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mc-cursor-dot,
+  .mc-cursor-ring {
+    display: block;
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor [role="tab"],
+  html.has-custom-cursor [data-cursor],
+  html.has-custom-cursor summary,
+  html.has-custom-cursor label[for] {
+    cursor: none;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select,
+  html.has-custom-cursor pre,
+  html.has-custom-cursor code,
+  html.has-custom-cursor [contenteditable="true"] {
+    cursor: text;
+  }
+
+  html.has-custom-cursor button code,
+  html.has-custom-cursor a code,
+  html.has-custom-cursor [data-cursor] code {
+    cursor: none;
+  }
+
+  html.has-custom-cursor.is-cursor-visible .mc-cursor-dot,
+  html.has-custom-cursor.is-cursor-visible .mc-cursor-ring {
+    opacity: 1;
+  }
+}
+
+.mc-cursor-dot-inner {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 999px;
+  background: var(--act-accent, var(--accent, #5b9cf6));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--act-accent, var(--accent, #5b9cf6)) 65%, transparent);
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.16s ease,
+    background-color 0.2s ease;
+}
+
+.mc-cursor-ring-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink-1, #f2f4f8) 28%, transparent);
+  background: color-mix(in srgb, var(--bg-canvas, #0d0f14) 36%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--ink-1, #f2f4f8);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.mc-cursor-label {
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.16s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Context-aware morph states */
+.mc-cursor-ring[data-mode="go"] .mc-cursor-ring-inner {
+  transform: scale(1.45);
+  border-color: color-mix(in srgb, var(--act-accent, var(--accent, #5b9cf6)) 72%, transparent);
+  background: color-mix(in srgb, var(--act-accent, var(--accent, #5b9cf6)) 12%, transparent);
+}
+
+.mc-cursor-ring[data-mode="copy"] .mc-cursor-ring-inner,
+.mc-cursor-ring[data-mode="run"] .mc-cursor-ring-inner,
+.mc-cursor-ring[data-mode="inspect"] .mc-cursor-ring-inner {
+  width: 68px;
+  height: 26px;
+  margin-left: -34px;
+  margin-top: -13px;
+  border-color: color-mix(in srgb, var(--act-accent, var(--accent, #5b9cf6)) 75%, transparent);
+  background: color-mix(in srgb, var(--bg-canvas, #0d0f14) 84%, var(--act-accent, #5b9cf6) 16%);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+.mc-cursor-ring[data-mode="inspect"] .mc-cursor-ring-inner {
+  width: 78px;
+  margin-left: -39px;
+}
+
+.mc-cursor-ring[data-mode="copy"] .mc-cursor-label,
+.mc-cursor-ring[data-mode="run"] .mc-cursor-label,
+.mc-cursor-ring[data-mode="inspect"] .mc-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mc-cursor-dot[data-mode="copy"] .mc-cursor-dot-inner,
+.mc-cursor-dot[data-mode="run"] .mc-cursor-dot-inner,
+.mc-cursor-dot[data-mode="inspect"] .mc-cursor-dot-inner {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+/* Micro-press pulse on click */
+.mc-cursor-ring.is-pressed .mc-cursor-ring-inner {
+  transform: scale(0.86);
+}
+
+.mc-cursor-ring[data-mode="go"].is-pressed .mc-cursor-ring-inner {
+  transform: scale(1.25);
+}
+
+.mc-cursor-dot.is-pressed .mc-cursor-dot-inner {
+  transform: scale(0.86);
+}
+
+/* 3. Magnetic Primary CTAs ([data-magnetic]) */
+[data-magnetic] {
+  transform: translate3d(var(--mc-mag-x, 0px), var(--mc-mag-y, 0px), 0);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+[data-magnetic].is-magnetic-active {
+  transition: transform 0.08s linear;
+}
+
+/* 4. Linear / Vercel Radial Spotlight Cards ([data-spotlight]) */
+[data-spotlight],
+.proof-tile,
+.scenario-card,
+.control-room,
+.host-workbench,
+.cta-builder {
+  position: relative;
+}
+
+[data-spotlight]::before,
+.proof-tile::before,
+.scenario-card::before,
+.control-room::before,
+.host-workbench::before,
+.cta-builder::before,
+[data-spotlight]::after,
+.proof-tile::after,
+.scenario-card::after,
+.control-room::after,
+.host-workbench::after,
+.cta-builder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+/* Surface specular sheen */
+[data-spotlight]::before,
+.proof-tile::before,
+.scenario-card::before,
+.control-room::before,
+.host-workbench::before,
+.cta-builder::before {
+  z-index: 1;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--act-accent, var(--accent, #5b9cf6)) 11%, transparent),
+    transparent 65%
+  );
+}
+
+/* Razor-thin radial border illumination */
+[data-spotlight]::after,
+.proof-tile::after,
+.scenario-card::after,
+.control-room::after,
+.host-workbench::after,
+.cta-builder::after {
+  z-index: 2;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--act-accent, var(--accent, #5b9cf6)) 52%, transparent),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+[data-spotlight].is-spotlight::before,
+.proof-tile.is-spotlight::before,
+.scenario-card.is-spotlight::before,
+.control-room.is-spotlight::before,
+.host-workbench.is-spotlight::before,
+.cta-builder.is-spotlight::before,
+[data-spotlight].is-spotlight::after,
+.proof-tile.is-spotlight::after,
+.scenario-card.is-spotlight::after,
+.control-room.is-spotlight::after,
+.host-workbench.is-spotlight::after,
+.cta-builder.is-spotlight::after {
+  opacity: 1;
+}
+
+/* 5. Editorial Scroll-Linked Reveals & Tabular Count-Up */
+html.mc-reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+html.mc-reveal-ready [data-reveal][data-reveal-delay="1"] {
+  transition-delay: 0.08s;
+}
+
+html.mc-reveal-ready [data-reveal][data-reveal-delay="2"] {
+  transition-delay: 0.16s;
+}
+
+html.mc-reveal-ready [data-reveal][data-reveal-delay="3"] {
+  transition-delay: 0.24s;
+}
+
+html.mc-reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-countup] {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Reduced-motion & coarse-pointer guarantees */
+@media (prefers-reduced-motion: reduce) {
+  .mc-cursor-dot,
+  .mc-cursor-ring {
+    display: none;
+  }
+
+  [data-magnetic] {
+    transform: none;
+    transition: none;
+  }
+
+  html.mc-reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  #scroll-progress-bar {
+    box-shadow: none;
+  }
+}

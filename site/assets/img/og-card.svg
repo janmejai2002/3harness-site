@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-label="3harness — Run 6 AI coding agents in parallel. One subscription.">
+  <defs>
+    <radialGradient id="amber-glow" cx="82%" cy="20%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#070a10" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="arch-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#151d2b" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Obsidian canvas -->
+  <rect width="1200" height="630" fill="#070a10"/>
+  <rect width="1200" height="630" fill="url(#arch-grid)"/>
+  <rect width="1200" height="630" fill="url(#amber-glow)"/>
+
+  <!-- Chamfered studio frame -->
+  <path d="M 56 32 H 1144 L 1168 56 V 574 L 1144 598 H 56 L 32 574 V 56 Z" fill="#0c1018" fill-opacity="0.88" stroke="#263042" stroke-width="1.5"/>
+  <path d="M 56 40 H 1144 M 56 590 H 1144" stroke="#1a2233" stroke-width="1"/>
+
+  <!-- Subtle architectural triad accent (top-right) -->
+  <g opacity="0.45">
+    <path d="M 960 96 L 1032 156 M 1060 64 V 152 M 1160 96 L 1088 156" stroke="#263042" stroke-width="2" stroke-linecap="square"/>
+    <path d="M 1032 156 H 1088 L 1110 178 L 1060 228 L 1010 178 Z" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.5"/>
+    <path d="M 1010 206 L 1060 256 V 300 M 1110 206 L 1060 256" stroke="#263042" stroke-width="2" stroke-linecap="square"/>
+    <circle cx="960" cy="96" r="3" fill="#f59e0b"/>
+    <circle cx="1060" cy="64" r="3" fill="#f8fafc"/>
+    <circle cx="1160" cy="96" r="3" fill="#f59e0b"/>
+  </g>
+
+  <!-- Top-left brand mark + wordmark -->
+  <g transform="translate(84, 78) scale(1.625)">
+    <path d="M8 1.5h16l6.5 6.5v16L24 30.5H8L1.5 24V8L8 1.5Z" fill="#0c1018" stroke="#263042"/>
+    <path d="M7 8.5 13.5 14M16 5.5v8.2M25 8.5 18.5 14" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="square"/>
+    <path d="M13.5 14h5l2 2-4.5 4.5L11.5 16l2-2Z" fill="#f59e0b"/>
+    <path d="m11.5 18.5 4.5 4.5v4M20.5 18.5 16 23" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="square"/>
+  </g>
+  <text x="154" y="114" fill="#f8fafc" font-family="Space Grotesk, Inter, system-ui, -apple-system, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.02em">3harness</text>
+  <text x="154" y="138" fill="#94a3b8" font-family="JetBrains Mono, ui-monospace, Consolas, monospace" font-size="13" letter-spacing="0.14em">WINDOWS LOCAL HARNESS</text>
+
+  <!-- Headline -->
+  <text x="84" y="254" fill="#f8fafc" font-family="Space Grotesk, Inter, system-ui, -apple-system, sans-serif" font-size="54" font-weight="700" letter-spacing="-0.025em">Run 6 AI coding agents in parallel.</text>
+  <text x="84" y="322" fill="#f59e0b" font-family="Space Grotesk, Inter, system-ui, -apple-system, sans-serif" font-size="54" font-weight="700" letter-spacing="-0.025em">One subscription.</text>
+
+  <!-- Sub-line -->
+  <text x="84" y="388" fill="#cbd5e1" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="400">100% local OS-user isolation · Verify gates before merge · Zero cloud servers</text>
+
+  <!-- Telemetry strip -->
+  <rect x="84" y="468" width="1032" height="68" rx="8" fill="#090d14" stroke="#263042" stroke-width="1.5"/>
+  <rect x="102" y="484" width="136" height="36" rx="5" fill="#171e2b" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="122" cy="502" r="4" fill="#f59e0b"/>
+  <text x="136" y="508" fill="#f8fafc" font-family="JetBrains Mono, ui-monospace, Consolas, monospace" font-size="15" font-weight="600">2026-12-03</text>
+  <text x="262" y="509" fill="#e2e8f0" font-family="JetBrains Mono, ui-monospace, Consolas, monospace" font-size="20" font-weight="500">411/411 tests · 11/11 doctor · 0 npm deps · MIT</text>
+</svg>

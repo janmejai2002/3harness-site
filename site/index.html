@@ -3,581 +3,545 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3harness — parallel coding jobs on your own Windows machine</title>
-  <meta name="description" content="Run coding jobs in parallel on your own Windows machine. Isolated local users, git clones, test gates, and cross-account diffs.">
-  <meta name="theme-color" content="#0f1117">
-  <meta property="og:title" content="3harness — parallel coding jobs on your own Windows machine">
-  <meta property="og:description" content="Run coding jobs in parallel on your own Windows machine. Isolated local users, git clones, test gates, and cross-account diffs.">
+  <title>3harness — Local Agent Orchestration for Windows</title>
+  <meta name="description" content="Run 6 AI coding agents in parallel from one subscription. Isolated local Windows users, git clones, and test gates before anything merges.">
+  <meta name="theme-color" content="#080a0e">
+  <meta property="og:title" content="3harness — Run 6 AI coding agents in parallel. One subscription.">
+  <meta property="og:description" content="A local control plane for parallel coding agents, isolated Windows desks, and test-gated merges.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og-card.svg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/sections.css">
+  <link rel="stylesheet" href="assets/microcraft.css">
 </head>
-<body data-page="home">
+<body class="page-home" data-page="home">
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div id="live-region" class="sr-only" aria-live="polite"></div>
 
+  <div class="stage3d-fallback-bg" aria-hidden="true">
+    <img src="assets/hero-cluster.png" width="1600" height="1000" loading="lazy" alt="Isolated agent workstations around a local control plane">
+  </div>
+  <canvas id="stage3d-canvas" class="stage3d-canvas" role="img" data-cursor="inspect" aria-label="Three dimensional view of the 3harness control plane and isolated worker desks"></canvas>
+
+  <div id="stage3d-pins" class="stage3d-pins" aria-hidden="true">
+    <span id="pin-core" class="stage3d-pin" data-visible="false">01 · ONE LOCAL LOGIN</span>
+    <span id="pin-agy" class="stage3d-pin" data-visible="false">agy-c · GEMINI</span>
+    <span id="pin-claude" class="stage3d-pin" data-visible="false">claude-a · SONNET</span>
+    <span id="pin-codex" class="stage3d-pin" data-visible="false">codex-a · GPT-5</span>
+    <span id="pin-barrier" class="stage3d-pin" data-visible="false">OS-USER + DPAPI BOUNDARY</span>
+    <span id="pin-gate" class="stage3d-pin" data-visible="false">VERIFY GATE · EXIT 0</span>
+  </div>
+  <div class="rail-progress" aria-hidden="true"><span class="rail-fill"></span></div>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-badge" aria-hidden="true">3H</span>
+      <a class="brand" href="index.html" data-cursor="go">
+        <img src="assets/logo.svg" width="28" height="28" alt="3harness">
         <span>3harness</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#how-it-works">How it works</a>
-        <a href="#tour">Product</a>
-        <a href="install.html">Install</a>
-        <a href="#security">Security</a>
-        <a href="https://github.com/janmejai2002/3harness-site" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#architecture" data-cursor="go">Control room</a>
+        <a href="#proof" data-cursor="go">Proof</a>
+        <a href="#compare" data-cursor="go">Compare</a>
+        <a href="install.html" data-cursor="go">Install</a>
+        <a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer" data-cursor="go">GitHub</a>
       </nav>
-      <div class="header-cta">
-        <a class="btn btn-primary" href="install.html">Install on Windows</a>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Light studio</button>
+        <a class="btn btn-primary" href="#connect" data-cursor="go" data-magnetic>Get started</a>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">WINDOWS · LOCAL-ONLY · OPEN SOURCE</p>
-          <h1 id="hero-title" class="h1-hero">Run coding jobs in parallel, on your own machine.</h1>
-          <p class="lead">3harness gives each coding job its own Windows user, its own login and its own clone. Three jobs at once, your tests as the gate, a different account reviewing the diff. No hosted service.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="install.html">Install on Windows</a>
-            <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
+    <div class="chapters" id="chapters">
+      <section id="act-0" class="chapter chapter-0" data-act="0" aria-labelledby="hero-title">
+        <div class="chapter-card card-hero">
+          <p class="eyebrow">LOCAL MULTI-AGENT CODING POOL · FREE &amp; OPEN SOURCE</p>
+          <h1 id="hero-title" class="hero-h1">Run 6 AI coding agents in parallel. One subscription.</h1>
+          <p class="hero-kicker">3harness turns one Claude, Gemini, or Codex login into an isolated local engineering team on your PC — each agent gets its own hidden OS user, git clone, and test gate before anything merges.</p>
+          <div class="hero-meta">
+            <span>1 Login → 6 Agents</span>
+            <span>100% On Your PC</span>
+            <span>Tests Pass Before Merge</span>
           </div>
-          <p class="micro">Node 20+ · ~6 minutes · one UAC prompt · hidden local users</p>
+          <div class="install-pill" data-copy-root>
+            <code>npx 3harness init</code>
+            <button type="button" class="copy-btn" data-copy="npx 3harness init" data-cursor="copy" data-magnetic aria-label="Copy install command" hidden>Copy</button>
+          </div>
+          <p class="cta-row">
+            <a class="link-arrow" href="#architecture" data-cursor="go" data-magnetic>See Live Control Room ↓</a>
+            <a class="text-link" href="install.html" data-cursor="go">60-Second Install Guide →</a>
+          </p>
+        </div>
+      </section>
+
+      <section id="act-1" class="chapter chapter-1" data-act="1" aria-labelledby="act1-title">
+        <div class="chapter-card glass">
+          <p class="eyebrow"><span class="chap-no">02</span> PROVIDER-AGNOSTIC POOL</p>
+          <h2 id="act1-title">One control plane. Three provider families.</h2>
+          <p class="lead">Each desk runs as a separate local Windows user, with its own credentials, checkout and verification trail.</p>
+          <div class="desk-picker" role="group" aria-label="Select a desk in the 3D scene">
+            <button type="button" class="desk-btn" data-node="Desk_Agy" data-cursor="inspect" aria-pressed="false"><strong>agy-c</strong><span class="mono">Gemini · builder</span></button>
+            <button type="button" class="desk-btn" data-node="Desk_Claude" data-cursor="inspect" aria-pressed="false"><strong>claude-a</strong><span class="mono">Sonnet · QA</span></button>
+            <button type="button" class="desk-btn" data-node="Desk_Codex" data-cursor="inspect" aria-pressed="false"><strong>codex-a</strong><span class="mono">GPT-5 · review</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="act-2" class="chapter chapter-2" data-act="2" aria-labelledby="act2-title">
+        <div class="chapter-card glass">
+          <p class="eyebrow"><span class="chap-no">03</span> LOCAL TRUST BOUNDARY</p>
+          <h2 id="act2-title">The machine stays in charge.</h2>
+          <ol class="layer-list">
+            <li><strong>Hidden OS users + DPAPI</strong> Standard accounts. Locally sealed credentials.</li>
+            <li><strong>Isolated Git clones + file ledger</strong> Overlapping claims rejected before dispatch.</li>
+            <li><strong>Loopback broker</strong> Bound to 127.0.0.1. No hosted control plane.</li>
+            <li><strong>Clean verification + cross-review</strong> Review and test gates must pass before merge.</li>
+          </ol>
+          <button type="button" class="btn btn-secondary btn-sm" data-explode aria-pressed="false">Explode</button>
+        </div>
+      </section>
+
+      <section id="act-3" class="chapter chapter-3" data-act="3" aria-labelledby="act3-title">
+        <div class="chapter-card glass">
+          <p class="eyebrow"><span class="chap-no">04</span> PROOF BEFORE MERGE</p>
+          <h2 id="act3-title">Every change earns its way in.</h2>
+          <ol class="lock-steps">
+            <li><span class="badge st-verified">VERIFY</span> <code>verify_cmd</code> exits 0 in the clone</li>
+            <li><span class="badge st-verified">REVIEW</span> Second account inspects the diff</li>
+            <li><span class="badge st-verified">MERGE</span> Ungated merges are refused</li>
+          </ol>
+          <a class="btn btn-primary btn-sm" href="#architecture" data-cursor="go" data-magnetic>Explore the control room ↓</a>
+        </div>
+      </section>
+    </div>
+
+    <nav class="hud" role="toolbar" aria-label="3D scene chapters">
+      <div class="hud-acts">
+        <button type="button" class="hud-act" data-jump="0" aria-current="true">01 Key</button>
+        <button type="button" class="hud-act" data-jump="1">02 Desks</button>
+        <button type="button" class="hud-act" data-jump="2">03 Isolation</button>
+        <button type="button" class="hud-act" data-jump="3">04 Verify</button>
+      </div>
+      <span class="hud-sep" aria-hidden="true"></span>
+      <button type="button" class="hud-btn" data-explode aria-pressed="false">Explode</button>
+    </nav>
+
+    <aside id="node-inspector" class="inspector" aria-label="3D node inspector" hidden>
+      <button type="button" class="inspector-close" id="inspector-close" aria-label="Close inspector">×</button>
+      <p class="eyebrow" id="insp-layer">Layer</p>
+      <h2 id="insp-title">Node</h2>
+      <p id="insp-boundary" class="small">Isolation</p>
+      <code id="insp-metric" class="insp-metric">metric</code>
+    </aside>
+
+    <section id="architecture" class="section control-section" aria-labelledby="room-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">CONTROL ROOM / LIVE MODEL</p>
+          <h2 id="room-title">See the work move, desk by desk.</h2>
+          <p class="lead">A product-level view of dispatch, capacity and proof. The model is illustrative; receipts are deterministic examples.</p>
         </div>
 
-        <div class="terminal" aria-label="Example output from 3harness status">
-          <div class="terminal-head">
-            <span class="terminal-title">PowerShell — 3harness status</span>
+        <div id="sim-root" class="studio-card" data-tabs data-spotlight data-reveal aria-label="Interactive pool control room">
+          <div class="window-chrome">
+            <div class="window-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="window-title">3harness <b>/</b> pool-control</span>
+            <span class="repo-pill">◈ 3harness · main</span>
+            <span class="verified-pill">✓ 411/411 verified</span>
+            <span class="studio-timer tnum"><span>WAVE</span><strong id="sim-timer">00:00</strong></span>
           </div>
-          <div class="status-table">
-            <div class="status-row"><span class="s-worker">agy-a</span><span class="s-tier">premium</span><span class="s-state">free</span><span class="s-detail">27 models</span><span class="s-turns"></span></div>
-            <div class="status-row"><span class="s-worker">agy-b</span><span class="s-tier">standard</span><span class="s-state t-accent">running</span><span class="s-detail">editing code</span><span class="s-turns">9 turns</span></div>
-            <div class="status-row"><span class="s-worker">agy-c</span><span class="s-tier">standard</span><span class="s-state t-accent">running</span><span class="s-detail">running commands</span><span class="s-turns">14 turns</span></div>
-            <div class="status-row"><span class="s-worker">agy-d</span><span class="s-tier">standard</span><span class="s-state">free</span><span class="s-detail">10 models</span><span class="s-turns"></span></div>
+          <div class="studio-topbar">
+            <div role="tablist" class="tablist" aria-label="Pool views">
+              <button type="button" role="tab" id="sim-tab-agent" class="tab-btn" aria-controls="sim-panel-agent" aria-selected="true">Agent</button>
+              <button type="button" role="tab" id="sim-tab-office" class="tab-btn" aria-controls="sim-panel-office" aria-selected="false">Office</button>
+              <button type="button" role="tab" id="sim-tab-capacity" class="tab-btn" aria-controls="sim-panel-capacity" aria-selected="false">Capacity</button>
+              <button type="button" role="tab" id="sim-tab-plan" class="tab-btn" aria-controls="sim-panel-plan" aria-selected="false">Plan</button>
+            </div>
+            <div class="studio-actions">
+              <button type="button" id="sim-run" class="btn btn-primary btn-sm" data-cursor="run" data-magnetic>Run wave</button>
+              <button type="button" id="sim-reset" class="btn btn-secondary btn-sm">Reset</button>
+              <button type="button" id="sim-ungated" class="btn btn-warn btn-sm">Test merge gate</button>
+            </div>
           </div>
-          <div class="status-summary"><span class="t-ok">gate</span> 51/54 verified · 0 ungated</div>
-          <div class="status-summary t-muted">queue none · 12.0M tokens off the main account</div>
+          <div class="studio-controls">
+            <span id="sim-stage" class="sim-stage tnum">READY · 3 desks available</span>
+            <span class="run-context mono">repo: 3harness · branch: agy/w6-flagship</span>
+          </div>
+          <div class="studio-body">
+            <div id="sim-panel-agent" role="tabpanel" aria-labelledby="sim-tab-agent">
+              <div class="agent-layout">
+                <div class="agent-list" role="group" aria-label="Select an agent">
+                  <button type="button" class="agent-row is-active" data-agent="agy-c" aria-pressed="true">
+                    <span class="agent-avatar">G</span>
+                    <span><strong>agy-c</strong><small>Gemini · builder</small></span>
+                    <span class="agent-state"><i></i> VERIFIED</span>
+                  </button>
+                  <button type="button" class="agent-row" data-agent="claude-a" aria-pressed="false">
+                    <span class="agent-avatar avatar-violet">C</span>
+                    <span><strong>claude-a</strong><small>Sonnet · QA</small></span>
+                    <span class="agent-state"><i></i> VERIFIED</span>
+                  </button>
+                  <button type="button" class="agent-row" data-agent="codex-a" aria-pressed="false">
+                    <span class="agent-avatar avatar-blue">O</span>
+                    <span><strong>codex-a</strong><small>GPT-5 · reviewer</small></span>
+                    <span class="agent-state"><i></i> APPROVED</span>
+                  </button>
+                  <div class="claims-card">
+                    <span class="micro-label">FILE CLAIMS</span>
+                    <code>site/index.html</code>
+                    <code>site/assets/site.css</code>
+                    <span class="claim-foot">2 paths locked · no overlap</span>
+                  </div>
+                </div>
+                <div class="beat-pane">
+                  <div class="pane-heading">
+                    <span><b id="beat-agent">agy-c</b> <span class="muted">/ live stream</span></span>
+                    <span class="badge st-verified" id="beat-status">EXIT 0</span>
+                  </div>
+                  <div class="beat-log" aria-live="polite">
+                    <p><time>09:41:02</time><span>›</span><span id="beat-line-1">stream-json · assistant.started</span></p>
+                    <p><time>09:41:08</time><span>›</span><span id="beat-line-2">Read task contract and site checks</span></p>
+                    <p><time>09:42:31</time><span>›</span><span id="beat-line-3">Updated 3 claimed files · 0 outside scope</span></p>
+                    <p><time>09:42:44</time><span class="beat-ok">✓</span><span id="beat-line-4">npm run verify · exit 0</span></p>
+                  </div>
+                  <div class="diff-summary">
+                    <span class="diff-icon">±</span>
+                    <span><strong id="diff-title">3 files changed</strong><small id="diff-detail">+284 −96 · clean worktree</small></span>
+                    <span class="diff-open">Inspect diff ↗</span>
+                  </div>
+                </div>
+              </div>
+              <div id="sim-ledger" class="ledger-note">pool_ledger: isolated claims active · verify gate passed · cross-review approved.</div>
+              <div id="sim-refusal" class="refusal-banner" hidden></div>
+            </div>
+
+            <div id="sim-panel-office" role="tabpanel" aria-labelledby="sim-tab-office" hidden>
+              <div class="office-header">
+                <div><span class="micro-label">LOCAL DESK FLOOR</span><h3>6 seats · 3 providers</h3></div>
+                <span class="floor-util"><b>3</b> / 6 occupied</span>
+              </div>
+              <div class="office-grid office-refined">
+                <article class="desk-card">
+                  <div class="desk-card-head"><strong class="mono">agy-c</strong><span class="badge st-verified">READY</span></div>
+                  <div class="desk-provider">Gemini · Windows user</div>
+                  <div class="slot-track"><i class="slot-on"></i><i class="slot-on"></i><i></i></div>
+                  <div class="desk-meta"><span>2 / 3 slots</span><span class="cooldown-ok">● No cooldown</span></div>
+                </article>
+                <article class="desk-card">
+                  <div class="desk-card-head"><strong class="mono">claude-a</strong><span class="badge st-running">ACTIVE</span></div>
+                  <div class="desk-provider">Sonnet · Windows user</div>
+                  <div class="slot-track"><i class="slot-on"></i><i></i><i></i></div>
+                  <div class="desk-meta"><span>1 / 3 slots</span><span class="cooldown-ok">● No cooldown</span></div>
+                </article>
+                <article class="desk-card">
+                  <div class="desk-card-head"><strong class="mono">codex-a</strong><span class="badge st-idle">STANDBY</span></div>
+                  <div class="desk-provider">GPT-5 · Windows user</div>
+                  <div class="slot-track"><i></i><i></i><i></i></div>
+                  <div class="desk-meta"><span>0 / 3 slots</span><span class="cooldown-wait">◷ 04:12 cooldown</span></div>
+                </article>
+              </div>
+            </div>
+
+            <div id="sim-panel-capacity" role="tabpanel" aria-labelledby="sim-tab-capacity" hidden>
+              <div class="capacity-head">
+                <div><span class="micro-label">ROUTING / HEADROOM</span><h3>Route to available capacity.</h3></div>
+                <span class="capacity-note">Standard → premium → local fallback</span>
+              </div>
+              <div class="capacity-list">
+                <div class="capacity-row"><span class="provider-name">Gemini / agy-c</span><span class="capacity-bar"><i class="bar-gemini"></i></span><b>32%</b><small>headroom · standard</small></div>
+                <div class="capacity-row"><span class="provider-name">Claude / claude-a</span><span class="capacity-bar"><i class="bar-claude"></i></span><b>59%</b><small>headroom · premium</small></div>
+                <div class="capacity-row"><span class="provider-name">OpenAI / codex-a</span><span class="capacity-bar"><i class="bar-openai"></i></span><b>78%</b><small>headroom · review tier</small></div>
+                <div class="capacity-row"><span class="provider-name">Ollama / local</span><span class="capacity-bar"><i class="bar-ollama"></i></span><b>88%</b><small>headroom · offline fallback</small></div>
+              </div>
+              <p class="capacity-foot">Quota cooldowns are per account. Routing stays on this machine.</p>
+            </div>
+
+            <div id="sim-panel-plan" role="tabpanel" aria-labelledby="sim-tab-plan" hidden>
+              <div class="plan-head">
+                <div><span class="micro-label">DEPENDENCY PLAN</span><h3>Four waves. Each one gated.</h3></div>
+                <span class="plan-label">main ← verified work</span>
+              </div>
+              <ol class="wave-lanes">
+                <li class="wave-lane"><span class="wave-id">w1-nlm</span><span class="wave-track"><i></i></span><span class="lock mono">lib/nlm*.mjs</span><span class="badge st-verified">MERGED</span></li>
+                <li class="wave-lane"><span class="wave-id">w2-gates</span><span class="wave-track"><i></i></span><span class="lock mono">lib/gates.mjs</span><span class="badge st-verified">MERGED</span></li>
+                <li class="wave-lane"><span class="wave-id">w3-v25</span><span class="wave-track"><i></i></span><span class="lock mono">lib/templates.mjs</span><span class="badge st-verified">MERGED</span></li>
+                <li class="wave-lane"><span class="wave-id">w4-site3d</span><span class="wave-track active"><i></i></span><span class="lock mono">site/*</span><span class="badge st-reviewing">IN REVIEW</span></li>
+              </ol>
+              <button type="button" id="sim-receipt-toggle" class="receipt-toggle" aria-expanded="false" aria-controls="sim-receipt">Open proof receipt +</button>
+              <pre id="sim-receipt" class="receipt" hidden><code>{"job":"w3-v25","verify":{"command":"npm run verify","exit":0},"review":{"account":"claude-a","result":"APPROVE"},"sha256":"9c72c7e104ad5d1c…3fd0b822","merged":true}</code></pre>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="works-strip" aria-label="Works with the agent you already use">
-      <div class="container works-inner">
-        <span class="works-label">DRIVES THE AGENT YOU ALREADY USE</span>
-        <ul class="works-list">
-          <li>Claude Code</li>
-          <li>Codex</li>
-          <li>OpenCode</li>
-          <li>Cursor</li>
-          <li>VS Code</li>
-          <li>Antigravity</li>
+    <section id="connect" class="section connect-section" aria-labelledby="connect-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">MEET YOUR ORCHESTRATOR WHERE IT WORKS</p>
+          <h2 id="connect-title">Drive any pool from the host you already use.</h2>
+          <p class="lead">Keep your current agent UI. Add 3harness as its local coordination layer.</p>
+        </div>
+
+        <div class="host-workbench" data-spotlight data-reveal>
+          <div class="host-rail" role="tablist" aria-label="Choose your host">
+            <button type="button" role="tab" class="host-tab is-current" aria-selected="true" data-host="antigravity">Antigravity</button>
+            <button type="button" role="tab" class="host-tab" aria-selected="false" data-host="claude">Claude Code</button>
+            <button type="button" role="tab" class="host-tab" aria-selected="false" data-host="codex">Codex CLI</button>
+            <button type="button" role="tab" class="host-tab" aria-selected="false" data-host="opencode">OpenCode</button>
+            <button type="button" role="tab" class="host-tab" aria-selected="false" data-host="vscode">VS Code</button>
+            <button type="button" role="tab" class="host-tab" aria-selected="false" data-host="terminal">Terminal CLI</button>
+          </div>
+          <div class="host-grid">
+            <div class="host-install">
+              <span class="micro-label">01 / INSTALL &amp; PREFLIGHT</span>
+              <h3>One local setup command.</h3>
+              <div class="install-pill" data-copy-root>
+                <code>npm i -g 3harness</code>
+                <button type="button" class="copy-btn" data-copy="npm i -g 3harness" data-cursor="copy" aria-label="Copy install command" hidden>Copy</button>
+              </div>
+              <button type="button" class="btn btn-primary preflight-btn" id="preflight-run" data-cursor="run" data-magnetic>Run live preflight →</button>
+              <div class="preflight-list" id="preflight-results" aria-live="polite">
+                <p data-check="node"><i>○</i> node v24 detected</p>
+                <p data-check="workers"><i>○</i> hidden OS workers</p>
+                <p data-check="vault"><i>○</i> DPAPI vault unlocked</p>
+                <p data-check="providers"><i>○</i> 3 providers ready</p>
+              </div>
+            </div>
+            <div class="host-config">
+              <div class="config-head">
+                <span class="micro-label">02 / NATIVE MCP CONFIG</span>
+                <span id="host-config-label">Antigravity · mcp_config.json</span>
+              </div>
+              <pre class="config-snippet"><code id="host-config-code">{"mcpServers":{"3harness":{"command":"3harness","args":["mcp"]}}}</code></pre>
+              <p class="config-foot">Local stdio · no hosted service · config stays on this machine</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" class="section proof-section" aria-labelledby="proof-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">VERIFIED SNAPSHOT · 2026-12-03</p>
+          <h2 id="proof-title">Evidence you can inspect.</h2>
+          <p class="lead">Every release runs local syntax, secret-scan, unit-test, site-gate, and doctor checks on your machine with zero npm dependencies.</p>
+        </div>
+
+        <ul class="proof-bento">
+          <li class="proof-bento-cell" data-spotlight data-reveal>
+            <span class="proof-bento-label">UNIT &amp; GATE TESTS</span>
+            <strong class="proof-bento-value"><span data-countup="411">411</span>/411</strong>
+            <span class="proof-bento-sub">node --test · 0 skipped</span>
+          </li>
+          <li class="proof-bento-cell" data-spotlight data-reveal data-reveal-delay="1">
+            <span class="proof-bento-label">DOCTOR HEALTH</span>
+            <strong class="proof-bento-value"><span data-countup="11">11</span>/11</strong>
+            <span class="proof-bento-sub">OS users · DPAPI · ConPTY</span>
+          </li>
+          <li class="proof-bento-cell" data-spotlight data-reveal data-reveal-delay="2">
+            <span class="proof-bento-label">DESKS · PROVIDERS</span>
+            <strong class="proof-bento-value"><span data-countup="6">6</span> · 3</strong>
+            <span class="proof-bento-sub">agy · Claude · Codex + Ollama</span>
+          </li>
+          <li class="proof-bento-cell" data-spotlight data-reveal data-reveal-delay="3">
+            <span class="proof-bento-label">NPM DEPENDENCIES</span>
+            <strong class="proof-bento-value">0</strong>
+            <span class="proof-bento-sub">Node 20+/24 ESM built-ins</span>
+          </li>
         </ul>
+
+        <div class="verify-console" data-reveal>
+          <div class="verify-console-head">
+            <span class="verify-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="verify-cmd-pill">npm run verify</span>
+            <div class="verify-head-meta">
+              <span class="verify-timer" data-verify-timer>18.42s</span>
+              <span class="verify-status" data-verify-status data-state="pass">VERIFY OK</span>
+              <button type="button" class="verify-replay-btn" data-replay-verify data-cursor="run">▶ Replay run</button>
+              <button type="button" class="verify-copy-btn" data-copy-proof data-cursor="copy">Copy Proof</button>
+            </div>
+          </div>
+          <div class="verify-tabs">
+            <div class="verify-tablist" role="tablist" aria-label="Proof artifacts">
+              <button type="button" role="tab" class="verify-tab" data-proof-tab="verify" aria-selected="true">npm run verify</button>
+              <button type="button" role="tab" class="verify-tab" data-proof-tab="doctor" aria-selected="false">3harness doctor</button>
+              <button type="button" role="tab" class="verify-tab" data-proof-tab="receipt" aria-selected="false">SHA-256 Receipt</button>
+              <button type="button" role="tab" class="verify-tab" data-proof-tab="invariants" aria-selected="false">Trust Invariants</button>
+            </div>
+          </div>
+          <div class="verify-body" data-verify-output>
+            <div class="verify-lines">
+              <div class="verify-line"><span class="verify-pass">PASS</span><span class="verify-step-text">syntax: 100 JS</span><span class="verify-time">142ms</span></div>
+              <div class="verify-line"><span class="verify-pass">PASS</span><span class="verify-step-text">syntax: 8 JSON</span><span class="verify-time">38ms</span></div>
+              <div class="verify-line"><span class="verify-pass">PASS</span><span class="verify-step-text">secrets: clean</span><span class="verify-time">94ms</span></div>
+              <div class="verify-line"><span class="verify-pass">PASS</span><span class="verify-step-text">tests: 411/411 pass</span><span class="verify-time">12.84s</span></div>
+              <div class="verify-line"><span class="verify-pass">PASS</span><span class="verify-step-text">site: SITE OK</span><span class="verify-time">410ms</span></div>
+              <div class="verify-line"><span class="verify-pass">PASS</span><span class="verify-step-text">doctor: 11/11 green</span><span class="verify-time">4.89s</span></div>
+              <div class="verify-line verify-line-summary"><span class="verify-pass">VERIFY OK</span><span class="verify-step-text">6/6 stages passed · 0 warnings</span><span class="verify-time">18.42s</span></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="how-it-works" class="section" aria-labelledby="walls-title">
+    <section id="compare" class="section compare-section" aria-labelledby="compare-title">
       <div class="container">
-        <div class="walls-layout">
-          <div>
-            <p class="eyebrow">THE PROBLEM</p>
-            <h2 id="walls-title">One agent is a queue.</h2>
-            <p class="lead">Most coding agents run one task in one workspace on one login. Work piles up behind the slowest edit.</p>
+        <div class="section-head">
+          <p class="eyebrow">CHOOSE THE RIGHT TOOL</p>
+          <h2 id="compare-title">Different tools, different operating models.</h2>
+          <p class="lead">Pick a workload scenario or filter by tool to see where 3harness wins—and where a cloud or macOS rival fits better.</p>
+        </div>
+
+        <div class="compare-engine">
+          <div class="scenario-grid" role="group" aria-label="Choose a workload scenario">
+            <button type="button" class="scenario-card is-active" data-scenario="parallel" data-spotlight data-reveal aria-pressed="true">
+              <span class="scenario-kicker">SCENARIO 01</span>
+              <strong class="scenario-title">One login → 6 parallel workers</strong>
+              <span class="scenario-meta">Scale one subscription across isolated Windows desks without seat sprawl.</span>
+            </button>
+            <button type="button" class="scenario-card" data-scenario="custody" data-spotlight data-reveal data-reveal-delay="1" aria-pressed="false">
+              <span class="scenario-kicker">SCENARIO 02</span>
+              <strong class="scenario-title">Zero-trust local code &amp; key custody</strong>
+              <span class="scenario-meta">Keep repos, DPAPI secrets, and verify gates strictly on your machine.</span>
+            </button>
+            <button type="button" class="scenario-card" data-scenario="cloud" data-spotlight data-reveal data-reveal-delay="2" aria-pressed="false">
+              <span class="scenario-kicker">SCENARIO 03</span>
+              <strong class="scenario-title">Cloud / macOS / mobile PR bots</strong>
+              <span class="scenario-meta">Honest check when your team needs hosted Linux sandboxes instead.</span>
+            </button>
           </div>
 
-          <ol class="walls-list">
-            <li>
-              <span class="wall-num">01</span>
-              <span><span class="wall-lead">One conversation at a time.</span> A refactor waits while the agent writes a changelog.</span>
-            </li>
-            <li>
-              <span class="wall-num">02</span>
-              <span><span class="wall-lead">Your working tree is shared.</span> Every experiment lands in the repo you are trying to ship.</span>
-            </li>
-            <li>
-              <span class="wall-num">03</span>
-              <span><span class="wall-lead">"Done" is not proof.</span> The agent says it passed; the test suite disagrees.</span>
-            </li>
-          </ol>
-        </div>
-
-        <p class="walls-close">3harness gives each job a separate user, a separate clone and a mandatory verify command.</p>
-
-        <div class="cap-grid">
-          <article class="cap-card">
-            <p class="eyebrow">01</p>
-            <h3>Isolated by construction</h3>
-            <p>Workers are ordinary local Windows users. Jobs run in <code>C:\agy-work\3h-&lt;id&gt;</code> on branch <code>agy/&lt;id&gt;</code>; your repo is untouched until you merge.</p>
-            <div class="artifact-line">3harness status → agy-b · running · agy/j_…4f25</div>
-          </article>
-
-          <article class="cap-card">
-            <p class="eyebrow">02</p>
-            <h3>Your tests decide</h3>
-            <p>A job without a passing <code>verify_cmd</code> is <code>ungated</code> and cannot merge. The gate is the merge button's precondition, not a suggestion.</p>
-            <div class="artifact-line">merge → blocked_by: ungated (exit 3)</div>
-          </article>
-
-          <article class="cap-card">
-            <p class="eyebrow">03</p>
-            <h3>Reviewed by a different account</h3>
-            <p>The reviewer can never be the author. The verdict is <code>APPROVE</code> or <code>REQUEST_CHANGES</code> with file:line findings.</p>
-            <div class="artifact-line">3harness review j_…4f25 → REQUEST_CHANGES · 1 finding</div>
-          </article>
-
-          <article class="cap-card">
-            <p class="eyebrow">04</p>
-            <h3>One pool, any orchestrator</h3>
-            <p>Claude Code, Codex, OpenCode, Cursor, VS Code and Antigravity drive the same 17 MCP tools.</p>
-            <div class="artifact-line">3harness adapter install claude → .mcp.json</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="flow-title">
-      <div class="container">
-        <p class="eyebrow">LIFECYCLE</p>
-        <h2 id="flow-title">One job, six checkpoints.</h2>
-        <p class="lead">Every dispatch follows the same path. Nothing merges without passing the gate, and the reviewer is never the author.</p>
-
-        <figure class="diagram">
-          <svg class="diagram-wide" viewBox="0 0 1120 190" role="img" aria-label="Lifecycle: dispatch, isolate, run, verify, review, merge. Merge is only reached after verification and an independent review.">
-            <defs>
-              <marker id="d-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-                <path d="M0,0 L8,4 L0,8 z" fill="var(--line)"></path>
-              </marker>
-            </defs>
-            <line x1="88" y1="60" x2="248" y2="60" class="d-line" marker-end="url(#d-arrow)"></line>
-            <line x1="284" y1="60" x2="444" y2="60" class="d-line" marker-end="url(#d-arrow)"></line>
-            <line x1="480" y1="60" x2="640" y2="60" class="d-line" marker-end="url(#d-arrow)"></line>
-            <line x1="676" y1="60" x2="836" y2="60" class="d-line" marker-end="url(#d-arrow)"></line>
-            <line x1="872" y1="60" x2="1032" y2="60" class="d-line" marker-end="url(#d-arrow)"></line>
-
-            <g><circle cx="70" cy="60" r="18" class="d-node"></circle><text x="70" y="64" text-anchor="middle" class="d-num">1</text><text x="70" y="110" text-anchor="middle" class="d-label">Dispatch</text><text x="70" y="130" text-anchor="middle" class="d-sub">prompt + files</text></g>
-            <g><circle cx="266" cy="60" r="18" class="d-node"></circle><text x="266" y="64" text-anchor="middle" class="d-num">2</text><text x="266" y="110" text-anchor="middle" class="d-label">Isolate</text><text x="266" y="130" text-anchor="middle" class="d-sub">clone + branch</text></g>
-            <g><circle cx="462" cy="60" r="18" class="d-node"></circle><text x="462" y="64" text-anchor="middle" class="d-num">3</text><text x="462" y="110" text-anchor="middle" class="d-label">Run</text><text x="462" y="130" text-anchor="middle" class="d-sub">worker account</text></g>
-            <g><circle cx="658" cy="60" r="18" class="d-node d-node-ok"></circle><text x="658" y="64" text-anchor="middle" class="d-num">4</text><text x="658" y="110" text-anchor="middle" class="d-label">Verify</text><text x="658" y="130" text-anchor="middle" class="d-sub">your command</text></g>
-            <g><circle cx="854" cy="60" r="18" class="d-node"></circle><text x="854" y="64" text-anchor="middle" class="d-num">5</text><text x="854" y="110" text-anchor="middle" class="d-label">Review</text><text x="854" y="130" text-anchor="middle" class="d-sub">different account</text></g>
-            <g><circle cx="1050" cy="60" r="18" class="d-node d-node-accent"></circle><text x="1050" y="64" text-anchor="middle" class="d-num">6</text><text x="1050" y="110" text-anchor="middle" class="d-label">Merge</text><text x="1050" y="130" text-anchor="middle" class="d-sub">you decide</text></g>
-
-            <path d="M658 78 C658 138, 658 158, 620 158 L500 158 C472 158, 462 138, 462 82" class="d-line d-line-warn" marker-end="url(#d-arrow)"></path>
-            <text x="560" y="178" text-anchor="middle" class="d-sub">failed or ungated → fix and re-run</text>
-          </svg>
-          <ol class="flow-mobile">
-            <li><b>1 · Dispatch</b><span>prompt + claimed files</span></li>
-            <li><b>2 · Isolate</b><span>clone + <code>agy/&lt;id&gt;</code> branch</span></li>
-            <li><b>3 · Run</b><span>the assigned worker account</span></li>
-            <li><b>4 · Verify</b><span>your command must exit 0</span></li>
-            <li><b>5 · Review</b><span>a different account, structured verdict</span></li>
-            <li><b>6 · Merge</b><span>only when you run merge</span></li>
-            <li class="flow-fail"><b>Failed or ungated</b><span>fix, re-verify, then merge</span></li>
-          </ol>
-        </figure>
-
-        <div class="gate-grid" role="table" aria-label="Gate states">
-          <div class="gate-row gate-head" role="row"><span role="columnheader">gate</span><span role="columnheader">meaning</span><span role="columnheader">merge</span></div>
-          <div class="gate-row" role="row"><span role="cell"><code>verified</code></span><span role="cell">your verify command exited 0</span><span role="cell" class="g-ok">allowed</span></div>
-          <div class="gate-row" role="row"><span role="cell"><code>failed</code></span><span role="cell">verify command exited non-zero</span><span role="cell" class="g-bad">blocked</span></div>
-          <div class="gate-row" role="row"><span role="cell"><code>ungated</code></span><span role="cell">no verify command was given</span><span role="cell" class="g-warn">blocked unless forced</span></div>
-          <div class="gate-row" role="row"><span role="cell"><code>pending</code></span><span role="cell">the job is still running</span><span role="cell" class="g-bad">blocked</span></div>
-          <div class="gate-row" role="row"><span role="cell"><code>not-applicable</code></span><span role="cell">research or review work, no code</span><span role="cell" class="g-ok">allowed</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="tour" class="section" aria-labelledby="tour-title">
-      <div class="container" data-tabs>
-        <p class="eyebrow">PRODUCT TOUR</p>
-        <div class="section-row">
-          <h2 id="tour-title">Three views of the same pool.</h2>
-          <div class="tablist tablist-sm" role="tablist" aria-label="Dashboard views" hidden>
-            <button type="button" class="tab-btn" role="tab" id="tab-tour-agent" aria-controls="panel-tour-agent" aria-selected="true" tabindex="0">Agent</button>
-            <button type="button" class="tab-btn" role="tab" id="tab-tour-office" aria-controls="panel-tour-office" aria-selected="false" tabindex="-1">Office</button>
-            <button type="button" class="tab-btn" role="tab" id="tab-tour-capacity" aria-controls="panel-tour-capacity" aria-selected="false" tabindex="-1">Capacity</button>
-          </div>
-        </div>
-
-        <div role="tabpanel" id="panel-tour-agent" aria-labelledby="tab-tour-agent" class="tour-panel">
-          <figure class="tour-figure">
-            <img src="assets/img/product-agent.jpg" width="1632" height="1412" loading="lazy" alt="Agent view with a Pulse strip (completion, verified, stall/runner/auth, cache, tokens per verified job, review split), quota saved, cache hit ratio, verify rate and per-worker token share">
-            <figcaption class="tour-caption"><b>Agent</b><span>The Pulse strip first — completion, verified rate, failures by cause, cache, tokens per verified job and the review split, with the change versus the previous window. Below it: quota saved, per-worker token share and role p50/p90.</span> <a class="tour-open" href="assets/img/product-agent.jpg" target="_blank" rel="noopener noreferrer">Open full size ↗</a></figcaption>
-          </figure>
-        </div>
-
-        <div role="tabpanel" id="panel-tour-office" aria-labelledby="tab-tour-office" class="tour-panel" hidden>
-          <figure class="tour-figure">
-            <img src="assets/img/product-office.jpg" width="1632" height="1412" loading="lazy" alt="Office view with one desk per worker, a summary sentence, a cooling countdown, the claimed files of a running job and verified deliveries">
-            <figcaption class="tour-caption"><b>Office</b><span>One desk per worker in plain language: who is working, what is cooling and for how long, what files a job owns, what was delivered and what needs attention.</span> <a class="tour-open" href="assets/img/product-office.jpg" target="_blank" rel="noopener noreferrer">Open full size ↗</a></figcaption>
-          </figure>
-        </div>
-
-        <div role="tabpanel" id="panel-tour-capacity" aria-labelledby="tab-tour-capacity" class="tour-panel" hidden>
-          <figure class="tour-figure">
-            <img src="assets/img/product-capacity.jpg" width="1632" height="1412" loading="lazy" alt="Capacity view with slots busy, queued jobs, the Pulse strip and a topology map of the orchestrator and four worker desks">
-            <figcaption class="tour-caption"><b>Capacity</b><span>Where the slots are: busy, free, cooling and queued, the same Pulse numbers, and a topology map from the orchestrator to each desk. Click a desk to inspect it.</span> <a class="tour-open" href="assets/img/product-capacity.jpg" target="_blank" rel="noopener noreferrer">Open full size ↗</a></figcaption>
-          </figure>
-        </div>
-        <p class="tour-note">Screenshots use synthetic demo data: fictional repositories, <code>@example.com</code> accounts, no real machine paths. Captured 2026-12-01 at 1632×1412 from <code>3harness dashboard --demo</code>.</p>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="proof-title">
-      <div class="container">
-        <p class="eyebrow">MEASURED OUTPUT</p>
-        <h2 id="proof-title">Real numbers from one machine.</h2>
-        <div class="proof-grid">
-          <div>
-            <div class="proof-value">12.0M</div>
-            <div class="proof-label">tokens kept off the main account</div>
-          </div>
-          <div>
-            <div class="proof-value">92.8%</div>
-            <div class="proof-label">prompt tokens served from cache</div>
-          </div>
-          <div>
-            <div class="proof-value">94.4%</div>
-            <div class="proof-label">gated jobs verified (51/54)</div>
-          </div>
-          <div>
-            <div class="proof-value">5m 19s</div>
-            <div class="proof-label">average job duration</div>
-          </div>
-        </div>
-        <p class="method-line">Measured 2026-11-30 on one Windows 11 machine · 87 jobs ·</p>
-        <details class="method-details">
-          <summary>Method</summary>
-          <div class="method-box">
-            <p class="small">Commands: <code>3harness stats --days 7 --pretty</code> and <code>node bin/3harness.mjs stats --days 7 --pretty</code>.</p>
-            <p class="small">Numbers are from real jobs in this repo's telemetry; they are not targets.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="roles-title">
-      <div class="container">
-        <p class="eyebrow">SPECIALISTS</p>
-        <h2 id="roles-title">Not one generic worker.</h2>
-        <p class="lead">A role changes the checklist, the turn budget and what counts as done. The reviewer is always a different account from the author.</p>
-        <div class="matrix" role="table" aria-label="Worker roles">
-          <div class="matrix-row matrix-head" role="row"><span role="columnheader">role</span><span role="columnheader">the worker does</span><span role="columnheader">proof it must leave</span></div>
-          <div class="matrix-row" role="row"><span role="cell"><code>researcher</code></span><span role="cell">Read-only survey of the codebase, dependencies and prior art, with file:line evidence.</span><span role="cell">Findings, no code claims</span></div>
-          <div class="matrix-row" role="row"><span role="cell"><code>builder</code></span><span role="cell">Minimal diff on the claimed files, commits on a branch, runs the repository command.</span><span role="cell"><code>verify_cmd</code> exit 0</span></div>
-          <div class="matrix-row" role="row"><span role="cell"><code>qa</code></span><span role="cell">Reproduces the bug, adds the edge-case test, proves the test fails before the fix.</span><span role="cell">The new test passes</span></div>
-          <div class="matrix-row" role="row"><span role="cell"><code>security</code></span><span role="cell">Audits secrets, authz, injection, unsafe defaults and file handling in the diff.</span><span role="cell">File:line findings</span></div>
-          <div class="matrix-row" role="row"><span role="cell"><code>reviewer</code></span><span role="cell">Adversarial review from another account against the spec and the verified diff.</span><span role="cell">APPROVE or REQUEST_CHANGES</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="ops-title">
-      <div class="container">
-        <p class="eyebrow">OPERATIONS</p>
-        <h2 id="ops-title">Built for a machine, not a demo.</h2>
-        <div class="ops-grid">
-          <article class="ops-card">
-            <p class="eyebrow">01</p>
-            <h3>Machine-wide capacity</h3>
-            <p>Account leases, quota cooldowns and a fair queue live outside any project, so two isolated homes can never double-book a worker.</p>
-            <div class="artifact-line">queue · priority → arrival → head-of-line</div>
-          </article>
-          <article class="ops-card">
-            <p class="eyebrow">02</p>
-            <h3>Per-project homes</h3>
-            <p>A repo can keep its own job history without polluting the global list. Capacity stays shared; <code>homes clean</code> refuses the global home and live jobs.</p>
-            <div class="artifact-line">3harness homes list · clean</div>
-          </article>
-          <article class="ops-card">
-            <p class="eyebrow">03</p>
-            <h3>Audit without payloads</h3>
-            <p>Every job carries a gate, a compact activity log and an independent verdict. Metrics survive pruning because they are written before metadata is removed.</p>
-            <div class="artifact-line">3harness log &lt;jobId&gt; · stats --pretty</div>
-          </article>
-          <article class="ops-card">
-            <p class="eyebrow">04</p>
-            <h3>One pool, any orchestrator</h3>
-            <p>Claude Code, Codex, OpenCode, Cursor, VS Code and Antigravity drive the same 17 MCP tools. The orchestrator seat is a setting, not an assumption.</p>
-            <div class="artifact-line">3harness adapter install &lt;host&gt;</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="setup-title">
-      <div class="container">
-        <p class="eyebrow">ONBOARDING</p>
-        <h2 id="setup-title">Six steps, about six minutes.</h2>
-        <div class="split-grid">
-          <div>
-            <ol class="steps-list">
-              <li><span class="step-num">01</span><span class="step-name">Check this machine</span></li>
-              <li><span class="step-num">02</span><span class="step-name">Create the worker accounts</span></li>
-              <li><span class="step-num">03</span><span class="step-name">Hide the workers from the sign-in screen</span></li>
-              <li><span class="step-num">04</span><span class="step-name">Connect a Google account to each worker</span></li>
-              <li><span class="step-num">05</span><span class="step-name">Read each worker's model list</span></li>
-              <li><span class="step-num">06</span><span class="step-name">Final health check</span></li>
-            </ol>
-            <p class="small">You approve one UAC prompt. Setup is idempotent; re-running it fixes what Windows updates break.</p>
+          <div class="rival-filter-bar" role="group" aria-label="Filter comparison by tool">
+            <button type="button" class="rival-filter-pill is-selected" data-rival-filter="all" aria-pressed="true">All tools</button>
+            <button type="button" class="rival-filter-pill" data-rival-filter="cursor" aria-pressed="false">vs Cursor Background Agents</button>
+            <button type="button" class="rival-filter-pill" data-rival-filter="squad" aria-pressed="false">vs Claude Squad</button>
+            <button type="button" class="rival-filter-pill" data-rival-filter="devin" aria-pressed="false">vs Devin</button>
           </div>
 
-          <div class="terminal setup-terminal" aria-label="Example 3harness setup output">
-            <div class="terminal-head">
-              <span class="terminal-title">PowerShell — 3harness setup</span>
+          <div class="scenario-verdict" data-verdict-tone="harness">
+            <span class="verdict-badge">BEST FIT · 3HARNESS</span>
+            <div class="verdict-copy">
+              <strong>One login → 6 parallel workers on your Windows host</strong>
+              <p>Local OS-user accounts (agy-a, agy-b, agy-d) + DPAPI credentials let one subscription drive parallel waves without cloud seat sprawl.</p>
             </div>
-            <div class="setup-output">
-              <div class="setup-row"><span>[1/6] Check this machine…</span><span class="t-ok">✓ Windows, Node found</span></div>
-              <div class="setup-row"><span>[2/6] Create the worker accounts…</span><span>· already exist</span></div>
-              <div class="setup-row"><span>[3/6] Hide the workers from the sign-in screen…</span><span class="t-ok">✓ 4 account(s) hidden</span></div>
-              <div class="setup-row"><span>[4/6] Connect a Google account…</span><span class="t-accent">→ waiting on one browser tab per worker</span></div>
-              <div class="setup-row"><span>[5/6] Read each worker's model list…</span><span>agy-a:27, agy-b:10, agy-c:10, agy-d:10</span></div>
-              <div class="setup-row"><span>[6/6] Final health check…</span><span class="t-ok">✓ checks green</span></div>
-            </div>
-            <p class="setup-caption">The wizard output, condensed. It stops with a paste-ready elevated command if Windows needs admin, and with the exact signin command if a worker is signed out.</p>
+            <span class="verdict-target">Focus: 3harness</span>
+          </div>
+
+          <div class="compare-pro-wrap">
+            <table class="compare-pro-table" data-focus-col="all">
+              <thead>
+                <tr>
+                  <th>Operating capability</th>
+                  <th class="col-harness" data-col="harness">3harness</th>
+                  <th data-col="cursor">Cursor Background Agents</th>
+                  <th data-col="squad">Claude Squad</th>
+                  <th data-col="devin">Devin</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">One login → N local workers</th>
+                  <td class="col-harness" data-col="harness"><span class="status-dot dot-full">Full · 6 OS users</span></td>
+                  <td data-col="cursor"><span class="status-dot dot-partial">Partial · Cloud seats</span></td>
+                  <td data-col="squad"><span class="status-dot dot-partial">Partial · Same user</span></td>
+                  <td data-col="devin"><span class="status-dot dot-none">None · Hosted ACUs</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">OS-user + DPAPI isolation</th>
+                  <td class="col-harness" data-col="harness"><span class="status-dot dot-full">Full · Hidden Windows users</span></td>
+                  <td data-col="cursor"><span class="status-dot dot-none">None · Remote VM</span></td>
+                  <td data-col="squad"><span class="status-dot dot-none">None · Git worktrees</span></td>
+                  <td data-col="devin"><span class="status-dot dot-none">None · Cloud sandbox</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Mixed providers (agy, Claude, Codex)</th>
+                  <td class="col-harness" data-col="harness"><span class="status-dot dot-full">Full · Any orchestrator</span></td>
+                  <td data-col="cursor"><span class="status-dot dot-partial">Partial · Cursor only</span></td>
+                  <td data-col="squad"><span class="status-dot dot-partial">Partial · Claude / tmux</span></td>
+                  <td data-col="devin"><span class="status-dot dot-none">None · Devin only</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">File-claim ledger + cross-review</th>
+                  <td class="col-harness" data-col="harness"><span class="status-dot dot-full">Full · Enforced gate</span></td>
+                  <td data-col="cursor"><span class="status-dot dot-partial">Partial · PR review</span></td>
+                  <td data-col="squad"><span class="status-dot dot-none">None · Manual merge</span></td>
+                  <td data-col="devin"><span class="status-dot dot-partial">Partial · PR review</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Cloud / mobile / macOS PR bots</th>
+                  <td class="col-harness" data-col="harness"><span class="status-dot dot-none">None · Windows local</span></td>
+                  <td data-col="cursor"><span class="status-dot dot-full">Full · Cloud + IDE</span></td>
+                  <td data-col="squad"><span class="status-dot dot-partial">Partial · macOS / Linux</span></td>
+                  <td data-col="devin"><span class="status-dot dot-full">Full · Turnkey cloud</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="orchestrators-title">
-      <div class="container" data-tabs>
-        <p class="eyebrow">MCP ADAPTERS</p>
-        <h2 id="orchestrators-title">Pick the agent you already use.</h2>
+    <section id="final-cta" class="closing section" aria-labelledby="final-cta-title">
+      <div class="container closing-inner">
+        <p class="eyebrow">YOUR MACHINE. YOUR WORKERS. YOUR GATES.</p>
+        <h2 id="final-cta-title">Start your local worker pool in 60 seconds.</h2>
+        <p>Select your host and starter pack to generate a ready-to-run setup command.</p>
 
-        <div class="tablist" role="tablist" aria-label="Orchestrator integrations" hidden>
-          <button type="button" class="tab-btn" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true" tabindex="0">Claude Code</button>
-          <button type="button" class="tab-btn" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1">Codex</button>
-          <button type="button" class="tab-btn" role="tab" id="tab-opencode" aria-controls="panel-opencode" aria-selected="false" tabindex="-1">OpenCode</button>
-          <button type="button" class="tab-btn" role="tab" id="tab-vscode" aria-controls="panel-vscode" aria-selected="false" tabindex="-1">Cursor / VS Code</button>
-          <button type="button" class="tab-btn" role="tab" id="tab-antigravity" aria-controls="panel-antigravity" aria-selected="false" tabindex="-1">Antigravity</button>
-        </div>
-
-        <div class="tab-panels">
-          <div class="tab-panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
-            <div class="tab-panel-head">
-              <span class="tab-panel-title">Claude Code</span>
-              <span class="tab-panel-target">Writes <code>.mcp.json</code></span>
+        <div class="cta-builder" data-spotlight data-reveal>
+          <div class="cta-builder-controls">
+            <div class="cta-group" role="group" aria-label="Select host">
+              <span class="cta-group-label">HOST</span>
+              <button type="button" class="cta-pill is-active" data-cta-host="antigravity" aria-pressed="true">Antigravity</button>
+              <button type="button" class="cta-pill" data-cta-host="claude" aria-pressed="false">Claude Code</button>
+              <button type="button" class="cta-pill" data-cta-host="codex" aria-pressed="false">Codex CLI</button>
+              <button type="button" class="cta-pill" data-cta-host="opencode" aria-pressed="false">OpenCode</button>
+              <button type="button" class="cta-pill" data-cta-host="vscode" aria-pressed="false">VS Code</button>
             </div>
-            <div class="code-block" data-copy-root>
-              <div class="code-head">
-                <span class="code-label">powershell</span>
-                <button type="button" class="copy-btn" data-copy="3harness adapter install claude" hidden>Copy</button>
-              </div>
-              <pre><code>3harness adapter install claude</code></pre>
+            <div class="cta-group" role="group" aria-label="Select starter pack">
+              <span class="cta-group-label">STARTER PACK</span>
+              <button type="button" class="cta-pill is-active" data-cta-pack="frontend-design" aria-pressed="true">frontend-design</button>
+              <button type="button" class="cta-pill" data-cta-pack="backend-api" aria-pressed="false">backend-api</button>
+              <button type="button" class="cta-pill" data-cta-pack="security-audit" aria-pressed="false">security-audit</button>
             </div>
           </div>
-
-          <div class="tab-panel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex">
-            <div class="tab-panel-head">
-              <span class="tab-panel-title">Codex</span>
-              <span class="tab-panel-target">Writes <code>.codex/config.toml</code></span>
-            </div>
-            <div class="code-block" data-copy-root>
-              <div class="code-head">
-                <span class="code-label">powershell</span>
-                <button type="button" class="copy-btn" data-copy="3harness adapter install codex" hidden>Copy</button>
-              </div>
-              <pre><code>3harness adapter install codex</code></pre>
-            </div>
-          </div>
-
-          <div class="tab-panel" role="tabpanel" id="panel-opencode" aria-labelledby="tab-opencode">
-            <div class="tab-panel-head">
-              <span class="tab-panel-title">OpenCode</span>
-              <span class="tab-panel-target">Writes <code>opencode.json</code></span>
-            </div>
-            <div class="code-block" data-copy-root>
-              <div class="code-head">
-                <span class="code-label">powershell</span>
-                <button type="button" class="copy-btn" data-copy="3harness adapter install opencode" hidden>Copy</button>
-              </div>
-              <pre><code>3harness adapter install opencode</code></pre>
-            </div>
-          </div>
-
-          <div class="tab-panel" role="tabpanel" id="panel-vscode" aria-labelledby="tab-vscode">
-            <div class="tab-panel-head">
-              <span class="tab-panel-title">Cursor / VS Code</span>
-              <span class="tab-panel-target">Writes <code>.vscode/mcp.json</code> (or <code>cursor</code> → <code>.cursor/mcp.json</code>)</span>
-            </div>
-            <div class="code-block" data-copy-root>
-              <div class="code-head">
-                <span class="code-label">powershell</span>
-                <button type="button" class="copy-btn" data-copy="3harness adapter install vscode" hidden>Copy</button>
-              </div>
-              <pre><code>3harness adapter install vscode</code></pre>
-            </div>
-          </div>
-
-          <div class="tab-panel" role="tabpanel" id="panel-antigravity" aria-labelledby="tab-antigravity">
-            <div class="tab-panel-head">
-              <span class="tab-panel-title">Antigravity</span>
-              <span class="tab-panel-target">Already shipped as the plugin bundle</span>
-            </div>
-            <div class="code-block" data-copy-root>
-              <div class="code-head">
-                <span class="code-label">powershell</span>
-                <button type="button" class="copy-btn" data-copy="3harness adapter install antigravity" hidden>Copy</button>
-              </div>
-              <pre><code>3harness adapter install antigravity</code></pre>
-            </div>
+          <div class="cta-cmd-box">
+            <pre class="cta-cmd-pre"><code id="cta-cmd-output">npm i -g 3harness
+3harness doctor &amp;&amp; 3harness connect antigravity
+3harness init --pack frontend-design</code></pre>
+            <button type="button" class="cta-copy-btn" data-cta-copy data-cursor="copy" data-magnetic>Copy</button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="security" class="section" aria-labelledby="security-title">
-      <div class="container">
-        <p class="eyebrow">SECURITY</p>
-        <h2 id="security-title">Your accounts, your machine, no middleman.</h2>
-        <div class="security-grid">
-          <figure class="diagram security-diagram">
-            <svg viewBox="0 0 520 320" role="img" aria-label="Trust boundary: the CLI, workers, clones and dashboard run on your machine; only the agent's own model traffic leaves it. There is no 3harness server.">
-              <rect x="8" y="16" width="330" height="288" rx="12" class="s-boundary"></rect>
-              <text x="24" y="42" class="s-eyebrow">YOUR WINDOWS MACHINE</text>
-              <rect x="24" y="64" width="298" height="40" rx="7" class="s-node"></rect>
-              <text x="40" y="89" class="s-text">3harness CLI · orchestrator</text>
-              <rect x="24" y="118" width="140" height="40" rx="7" class="s-node"></rect>
-              <text x="40" y="143" class="s-text">workers ×4</text>
-              <rect x="182" y="118" width="140" height="40" rx="7" class="s-node"></rect>
-              <text x="198" y="143" class="s-text">clones</text>
-              <rect x="24" y="172" width="298" height="40" rx="7" class="s-node"></rect>
-              <text x="40" y="197" class="s-text">dashboard · 127.0.0.1</text>
-              <rect x="24" y="226" width="298" height="40" rx="7" class="s-node"></rect>
-              <text x="40" y="251" class="s-text">DPAPI credential store</text>
-
-              <line x1="338" y1="138" x2="404" y2="138" class="s-line" marker-end="url(#s-arrow)"></line>
-              <defs><marker id="s-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--line)"></path></marker></defs>
-              <rect x="404" y="118" width="108" height="40" rx="7" class="s-node s-node-ext"></rect>
-              <text x="420" y="143" class="s-text">model API</text>
-
-              <g class="s-denied">
-                <rect x="404" y="214" width="108" height="44" rx="7" class="s-node s-node-denied"></rect>
-                <text x="414" y="232" class="s-text">no 3harness</text>
-                <text x="414" y="246" class="s-text">server</text>
-              </g>
-            </svg>
-          </figure>
-
-          <div class="security-copy">
-            <div class="security-item">
-              <h3>Local by architecture</h3>
-              <p>There is no hosted service and no account on this site. The dashboard binds to <code>127.0.0.1</code>; the pool is files and processes on your PC.</p>
-            </div>
-            <div class="security-item">
-              <h3>Credentials stay put</h3>
-              <p>Each worker signs in through its own browser OAuth flow. The Windows password is DPAPI-encrypted for your user; the agent token stays in the worker profile.</p>
-            </div>
-            <div class="security-item">
-              <h3>Standard users, hidden</h3>
-              <p>Workers are ordinary local users, not administrators. Setup hides them from the sign-in screen; deleting the user removes the worker.</p>
-            </div>
-            <div class="security-item">
-              <h3>Explicit by default</h3>
-              <p>Jobs run in isolated clones on an <code>agy/&lt;id&gt;</code> branch. Nothing reaches your working tree until you run <code>merge</code>, and the gate can refuse.</p>
-            </div>
-            <p class="security-note">Threat model: a local single-user tool, not a multi-tenant sandbox. Read the <a href="install.html#safety">safety and undo</a> details.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="faq-title">
-      <div class="container">
-        <p class="eyebrow">FAQ</p>
-        <h2 id="faq-title">Questions a senior engineer asks.</h2>
-        <div class="faq">
-          <details class="faq-item"><summary>Does 3harness need my Google password?</summary><p>No. Each worker completes the normal Google OAuth flow in its own browser session. 3harness never sees the password or the agent token.</p></details>
-          <details class="faq-item"><summary>Is this account sharing or quota bypassing?</summary><p>No. Use accounts you control, under their own plans. 3harness does not create accounts, move quota between them, or resell access.</p></details>
-          <details class="faq-item"><summary>Is it Windows only?</summary><p>The worker pool is Windows today: it needs local users, ConPTY and DPAPI. The orchestrator can be any MCP-capable agent on that machine.</p></details>
-          <details class="faq-item"><summary>Does my code leave the machine?</summary><p>Only through the agent's own model traffic, exactly as when you run it yourself. There is no 3harness server, telemetry upload or analytics on this site.</p></details>
-          <details class="faq-item"><summary>Will it touch my working tree?</summary><p>No. Each job clones the repository into <code>C:\agy-work</code>, works on its own branch, and is fetched back only when you merge. Dirty trees can be included explicitly.</p></details>
-          <details class="faq-item"><summary>What happens when my tests fail?</summary><p>The job ends <code>failed</code> and cannot merge. With <code>max_retries</code>, the worker gets the failing assertions and tries once more; otherwise you inspect the log and decide.</p></details>
-          <details class="faq-item"><summary>Can I use just one account?</summary><p>Yes. You get isolation and the gate, but not parallelism. The pool is most useful with two or three accounts you already have.</p></details>
-          <details class="faq-item"><summary>What if a worker gets logged out?</summary><p>Auto-pick skips accounts with no model list, and <code>setup</code> marks them as needing a sign-in with the exact command. Other workers keep running.</p></details>
-          <details class="faq-item"><summary>What does it cost?</summary><p>3harness is free and open source (MIT planned). You still pay your agent provider for the accounts you use.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="limits-title">
-      <div class="container">
-        <p class="eyebrow">BOUNDARIES</p>
-        <h2 id="limits-title">Limits and guarantees.</h2>
-        <div class="limits-box">
-          <p>Windows host. Accounts you own. No account creation, no quota transfer, no proxy. Workers are standard local users you can delete at any time. Merges are explicit.</p>
-          <a href="install.html#safety">Read safety and undo details →</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="final-cta-title">
-      <div class="container">
-        <div class="final-cta-panel">
-          <div class="final-cta-copy">
-            <p class="eyebrow">START</p>
-            <h2 id="final-cta-title">Your next refactor should not wait for a changelog.</h2>
-            <p class="lead">Six minutes, one UAC prompt, and a job that has to pass your tests before it can merge.</p>
-            <p class="small">Windows 10/11 host. Accounts you own. Nothing leaves the machine except your agent's own traffic.</p>
-          </div>
-          <div class="final-cta-actions">
-            <a class="btn btn-primary" href="install.html">Install on Windows</a>
-            <div class="code-block inline-cmd" data-copy-root>
-              <div class="code-head">
-                <span class="code-label">powershell</span>
-                <button type="button" class="copy-btn" data-copy="npm i -g 3harness" hidden>Copy</button>
-              </div>
-              <pre><code>npm i -g 3harness</code></pre>
-            </div>
-            <p class="small">Node 20+ · Windows 10/11 · one UAC prompt · accounts you own.</p>
-          </div>
+        <div class="closing-links">
+          <a href="install.html" data-cursor="go" data-magnetic>Install Guide</a>
+          <a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer" data-cursor="go">GitHub ↗</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h2>Product</h2>
-          <ul>
-            <li><a href="#how-it-works">How it works</a></li>
-            <li><a href="install.html">Install</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2>Guide</h2>
-          <ul>
-            <li><a href="install.html">Install on Windows</a></li>
-            <li><a href="install.html#troubleshooting">Troubleshooting</a></li>
-            <li><a href="install.html#safety">Safety and undo</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2>Project</h2>
-          <ul>
-            <li><a href="https://github.com/janmejai2002/3harness-site" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li>License: MIT planned</li>
-            <li><a href="https://github.com/janmejai2002/3harness-site/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h2>Trust</h2>
-          <ul>
-            <li>No analytics.</li>
-            <li>No cookies.</li>
-            <li>No hosted service.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-meta">3harness · Windows only for workers · no hosted service</div>
+    <div class="container footer-min">
+      <a class="brand" href="index.html" data-cursor="go">
+        <img src="assets/logo.svg" width="24" height="24" alt="3harness">
+        <span>3harness</span>
+      </a>
+      <span>Local-first agent orchestration · Windows 10/11</span>
+      <a href="llms.txt" data-cursor="go">Docs for agents</a>
+      <span>MIT License</span>
     </div>
   </footer>
 
+  <script type="module" src="assets/stage3d.js"></script>
   <script src="assets/site.js" defer></script>
+  <script src="assets/sections.js" defer></script>
+  <script src="assets/microcraft.js" defer></script>
 </body>
 </html>

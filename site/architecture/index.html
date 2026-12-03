@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3harness Architecture | Local-only orchestration</title>
+  <meta name="description" content="Inside the local-only 3harness v2.5 stack: isolated workers, atomic ownership, a loopback capability broker, and deterministic proof gates.">
+  <meta name="theme-color" content="#080a0e">
+  <meta property="og:title" content="3harness Architecture | Local-only orchestration">
+  <meta property="og:description" content="A clear map of the 3harness local trust boundary and verification stack.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../assets/img/og-card.svg">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-page="architecture">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><img src="../assets/logo.svg" width="28" height="28" alt="3harness"><span>3harness</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#architecture">Control room</a><a href="../index.html#proof">Proof</a><a href="../index.html#compare">Compare</a><a href="../install.html">Install</a><a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-actions"><button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Light studio</button><a class="btn btn-primary" href="../install.html">Get started</a></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-head" aria-labelledby="arch-title"><div class="container">
+      <p class="eyebrow">V2.5 SYSTEM MAP · LOCAL ONLY · VERIFIED 2026-12-03</p>
+      <h1 id="arch-title" class="h1-page">A local control plane with hard boundaries.</h1>
+      <p class="lead">3harness coordinates six desks across three providers plus local Ollama. Workers, credentials, job clones, telemetry, and verification stay on your machine.</p>
+      <div class="hero-meta"><span>411/411 tests</span> <span aria-hidden="true">·</span> <span>11/11 doctor checks</span> <span aria-hidden="true">·</span> <span>0 npm deps</span></div>
+    </div></section>
+    <section class="section" aria-labelledby="trust-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">TRUST BOUNDARIES</p><h2 id="trust-title">From local identity to verified merge</h2><p class="lead">Each layer limits what a worker can see, change, and claim as complete.</p></div>
+      <div class="card-grid-2">
+        <article class="card"><h3>Hidden OS users + DPAPI vault</h3><p>Windows worker accounts are standard users hidden from the sign-in screen. Their passwords and provider credentials are protected locally with DPAPI; the existing <code>agy-users.json</code> source is read-only.</p></article>
+        <article class="card"><h3>Atomic <code>O_EXCL</code> file-ownership ledger</h3><p>Dispatch takes an atomic lock, then records explicit file claims. Overlapping claims are rejected before workers start, so parallel jobs cannot silently own the same paths.</p></article>
+        <article class="card"><h3>Per-job isolated Git clones</h3><p>Each job gets its own clone and branch. Workers do not edit the host working tree; only reviewed, verified changes can be merged back.</p></article>
+        <article class="card"><h3>Loopback NLM capability broker</h3><p>The Network Local Manager binds to <code>127.0.0.1</code> and grants narrowly scoped capabilities with a K3 cap. It is a local boundary, not a hosted broker.</p></article>
+        <article class="card"><h3><code>fs.watch</code> + MCP resource updates</h3><p>Local state changes are observed with <code>fs.watch</code> and surfaced to connected clients through <code>notifications/resources/updated</code>, keeping the control room current.</p></article>
+        <article class="card"><h3>Verification and credential hard-denies</h3><p><code>verify_clean_tests</code> requires clean deterministic test evidence. Credential paths and secret material are hard-denied from worker access and unsafe output.</p></article>
+        <article class="card"><h3>Cross-platform adapters</h3><p>Windows uses OS users and DPAPI. macOS and Linux use platform adapters for local identity and secret custody while preserving the same isolated jobs, ownership ledger, and merge gates.</p></article>
+        <article class="card"><h3>Measured project snapshot</h3><p><strong>411/411 tests</strong>, <strong>11/11 doctor checks</strong>, <strong>0 npm dependencies</strong>, and <strong>6 desks across 3 providers + local Ollama</strong> (2026-12-03).</p></article>
+      </div>
+    </div></section>
+    <section class="section" aria-labelledby="gate-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">PROOF BEFORE LANDING</p><h2 id="gate-title">A branch earns its way into the host tree.</h2><p class="lead">Verification and independent review happen against the isolated job diff before merge.</p></div>
+      <div class="card-grid-3"><article class="card"><h3>1 · Verify</h3><p><code>verify_clean_tests</code> runs the configured checks from a clean clone. A passing exit status is recorded as job evidence.</p></article><article class="card"><h3>2 · Review</h3><p><code>pool_review</code> sends the diff to a different account from its author for an independent inspection.</p></article><article class="card"><h3>3 · Merge</h3><p>The merge gate refuses unverified work by default. The host keeps control of when a reviewed branch lands.</p></article></div>
+      <div class="cta-row mt-3"><a class="btn btn-primary" href="../install.html">Install 3harness</a><a class="btn btn-secondary" href="../self-driving/">Explore self-driving loops</a></div>
+    </div></section>
+    <section class="section" aria-labelledby="novelty-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">RESEARCH DEPTH</p><h2 id="novelty-title">Architectural Novelty — Why 3harness Is Not Another Wrapper</h2><p class="lead">Seven mechanisms, each verifiable in the source tree.</p></div>
+      <div class="card-grid-2">
+        <article class="card"><h3>1 · OS-user isolation without containers or VMs</h3><p>Hidden standard Windows accounts (<code>SpecialAccounts\UserList</code>), ConPTY via <code>ptyrun.exe</code>, and a DPAPI credential vault give process and auth isolation for N agents from one login. No Docker, no cloud custody.</p></article>
+        <article class="card"><h3>2 · Anti-reward-hacking clean-checkout gate</h3><p><code>verify_clean_tests</code> (<code>lib/workspace.mjs</code>, <code>lib/pool.mjs</code>) detects modified test files, applies only implementation changes onto a clean base-branch checkout, and verifies against the unedited tests.</p></article>
+        <article class="card"><h3>3 · Cross-account review separation</h3><p><code>pool_review</code> requires a different worker account or provider than the builder, returning a structured <code>APPROVE</code> or <code>REQUEST_CHANGES</code> verdict before merge.</p></article>
+        <article class="card"><h3>4 · Atomic file-ownership ledger</h3><p><code>lib/lock.mjs</code> and <code>lib/ledger.mjs</code> use <code>O_EXCL</code> locks, pre-dispatch overlap rejection, and stale-PID recovery across <code>agy</code>, <code>claude</code>, <code>codex</code>, and local Ollama desks.</p></article>
+        <article class="card"><h3>5 · Bounded repair loops and circuit-breakers</h3><p>Progress-aware turn budgets (<code>max_turns=auto</code>, hard cap 120), one-shot quota reroute, and bounded Reflexion retries in <code>lib/pool.mjs</code> replace runaway token burn.</p></article>
+        <article class="card"><h3>6 · Loopback capability broker</h3><p><code>lib/nlm/broker.mjs</code> is an optional <code>127.0.0.1</code> broker with timing-safe bearer tokens, K3 budgets (at most 2 notebooks, 3 queries), <code>canAdd()</code> class isolation, and <code>scanPublicSafety()</code>. Zero overhead when <code>nlm: false</code>.</p></article>
+        <article class="card"><h3>7 · Proof receipts, zero dependencies</h3><p><code>lib/export.mjs</code> writes secret-scrubbed HTML/JSON receipts with a SHA-256 digest via <code>3harness export</code>; <code>3harness bench</code> runs the local arena. 0 npm dependencies, 411/411 tests.</p></article>
+      </div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-min"><a class="brand" href="../index.html"><img src="../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a><span>Local-first agent orchestration · Windows 10/11</span><a href="../llms.txt">Docs for agents</a><span>MIT License</span></div></footer>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

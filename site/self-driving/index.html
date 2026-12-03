@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3harness Self-Driving | Autonomous local loops</title>
+  <meta name="description" content="How 3harness plans local waves, retries failed work, requires independent review, and records verifiable proof receipts.">
+  <meta name="theme-color" content="#080a0e">
+  <meta property="og:title" content="3harness Self-Driving | Autonomous local loops">
+  <meta property="og:description" content="Wave planning, reflexion retries, cross-account review, benchmark runs, and local telemetry.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../assets/img/og-card.svg">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-page="self-driving">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><img src="../assets/logo.svg" width="28" height="28" alt="3harness"><span>3harness</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#architecture">Control room</a><a href="../index.html#proof">Proof</a><a href="../index.html#compare">Compare</a><a href="../install.html">Install</a><a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-actions"><button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Light studio</button><a class="btn btn-primary" href="../install.html">Get started</a></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-head" aria-labelledby="sd-title"><div class="container">
+      <p class="eyebrow">AUTONOMOUS LOCAL LOOPS · VERIFIED 2026-12-03</p>
+      <h1 id="sd-title" class="h1-page">Let the wave run. Keep proof in the loop.</h1>
+      <p class="lead">Plan independent work across six desks and three providers plus local Ollama. Every change stays isolated until clean verification and a different account's review approve it.</p>
+      <div class="hero-meta"><span>411/411 tests</span><span>11/11 doctor checks</span><span>0 npm deps</span></div>
+    </div></section>
+    <section class="section" aria-labelledby="loop-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">OVERNIGHT EXECUTION LOOP</p><h2 id="loop-title">Plan, dispatch, recover, review, prove.</h2><p class="lead">The orchestrator can keep a long-running wave moving while each job remains inspectable and gated.</p></div>
+      <div class="card-grid-3">
+        <article class="card"><h3>1 · Wave Board</h3><p><code>.3harness/board.json</code> stores the project's wave plan. Use <code>pool_board</code> to inspect and update tasks, dependencies, and file ownership before dispatch.</p></article>
+        <article class="card"><h3>2 · Isolated dispatch</h3><p><code>pool_dispatch</code> and <code>pool_fanout</code> send independent slices to available desks with explicit file claims and per-job clones.</p></article>
+        <article class="card"><h3>3 · Reflexion auto-retries</h3><p>When verification finds a repairable failure, Reflexion feeds the evidence back to the worker and retries within the configured retry and turn limits.</p></article>
+        <article class="card"><h3>4 · Clean verification</h3><p>Configure <code>verify_cmd</code> and enable <code>verify_clean_tests</code> to check that test coverage has not been weakened while fixing the task.</p></article>
+        <article class="card"><h3>5 · Cross-account review</h3><p><code>pool_review</code> requires a reviewer distinct from the author. The separate account checks the resulting diff before merge approval.</p></article>
+        <article class="card"><h3>6 · SHA-256 Proof Receipt</h3><p><code>3harness export &lt;jobId&gt;</code> creates an inspectable job receipt with a SHA-256 digest tying the recorded proof to the exported result.</p></article>
+      </div>
+    </div></section>
+    <section class="section" aria-labelledby="arena-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">LOCAL BENCHMARK ARENA</p><h2 id="arena-title">Compare candidates against the same gate.</h2><p class="lead"><code>3harness bench</code> runs prompt candidates locally with a shared verification command, so results can be compared without sending project data to a hosted service.</p></div>
+      <div class="terminal" aria-label="Benchmark command example"><div class="terminal-head">Local benchmark command</div><pre><code>3harness bench "Implement the requested change" --verify-cmd "npm test"</code></pre></div>
+      <div class="cta-row mt-3"><a class="btn btn-primary" href="../architecture/">Read the architecture</a><a class="btn btn-secondary" href="../index.html#proof">See verified project snapshot</a></div>
+    </div></section>
+    <section class="section" aria-labelledby="telemetry-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">LOCAL TELEMETRY · JSONL</p><h2 id="telemetry-title">A real event shape, stored on your machine.</h2><p class="lead"><code>lib/telemetry.mjs</code> appends one JSON object per line to local telemetry. Every event starts with an ISO timestamp and type, followed by event-specific data.</p></div>
+      <div class="terminal" aria-label="Telemetry JSONL schema example"><div class="terminal-head">Emitter shape: <code>{ t, type, ...data }</code></div><pre><code>// emitted by lib/telemetry.mjs
+{
+  "t": "2026-12-03T10:15:30.000Z",
+  "type": "job_start",
+  "job": "j_example",
+  "provider": "agy",
+  "account": "agy-a",
+  "model": "example-model",
+  "tier": "standard",
+  "files": ["src/example.mjs"]
+}</code></pre></div>
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-val">411/411</span><span class="stat-label">Tests</span><span class="stat-sub">verified 2026-12-03</span></div>
+        <div class="stat-card"><span class="stat-val">11/11</span><span class="stat-label">Doctor checks</span><span class="stat-sub">verified 2026-12-03</span></div>
+        <div class="stat-card"><span class="stat-val">0</span><span class="stat-label">npm deps</span><span class="stat-sub">no external runtime packages</span></div>
+        <div class="stat-card"><span class="stat-val">6 · 3 + Ollama</span><span class="stat-label">Desks · providers</span><span class="stat-sub">local Ollama available</span></div>
+      </div>
+      <div class="boundaries-box"><h3>Local by design</h3><p>Telemetry and receipts remain in the local 3harness home. The schema example shows the actual <code>emit(type, data)</code> field shape; example event values are illustrative, not usage metrics.</p></div>
+    </div></section>
+    <section class="section" aria-labelledby="research-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">RESEARCH FOUNDATIONS</p><h2 id="research-title">Published ideas, mapped to real primitives.</h2><p class="lead">Each technique below corresponds to code you can read in this repository.</p></div>
+      <div class="card-grid-2">
+        <article class="card"><h3>RepairAgent → bounded retries</h3><p>Repair attempts are capped: <code>max_turns=auto</code> adapts to progress with a hard cap of 120, and stalls trip a circuit-breaker in <code>lib/pool.mjs</code>.</p></article>
+        <article class="card"><h3>Reflexion → verification loops</h3><p>A failed <code>verify_cmd</code> feeds back into <code>pool_continue</code> for a bounded number of retries, with each outcome recorded in the job log.</p></article>
+        <article class="card"><h3>Anti-reward-hacking → clean checkout</h3><p><code>verify_clean_tests</code> re-runs the gate against unedited base-branch tests, so weakening or deleting tests cannot produce a pass.</p></article>
+        <article class="card"><h3>Adversarial review → <code>pool_review</code></h3><p>A different account or provider audits the diff and returns <code>APPROVE</code> or <code>REQUEST_CHANGES</code> before merge.</p></article>
+      </div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-min"><a class="brand" href="../index.html"><img src="../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a><span>Local-first agent orchestration · Windows 10/11</span><a href="../llms.txt">Docs for agents</a><span>MIT License</span></div></footer>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

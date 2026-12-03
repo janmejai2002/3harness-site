@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3harness vs Cursor Background Agents — Local vs Cloud</title>
+  <meta name="description" content="Compare 3harness local Windows agent desks with Cursor Background Agents: DPAPI custody, mixed CLIs, Wave Board, verify_clean_tests, and SHA-256 receipts.">
+  <meta name="theme-color" content="#080a0e">
+  <meta property="og:title" content="3harness vs Cursor Background Agents — Local vs Cloud">
+  <meta property="og:description" content="Compare 3harness local Windows OS-user desks against Cursor-managed cloud VMs across custody, CLI mixing, Wave Board locks, and SHA-256 proof receipts.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../../assets/img/og-card.svg">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-page="vs-cursor">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <img src="../../assets/logo.svg" width="28" height="28" alt="3harness">
+        <span>3harness</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../index.html#architecture">Control room</a>
+        <a href="../../index.html#proof">Proof</a>
+        <a href="../../index.html#compare" aria-current="page">Compare</a>
+        <a href="../../install.html">Install</a>
+        <a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Light studio</button>
+        <a class="btn btn-primary" href="../../install.html">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-head" aria-labelledby="vs-cursor-title">
+      <div class="container">
+        <p class="eyebrow">COMPARISON · LOCAL CUSTODY VS CLOUD VMS</p>
+        <h1 id="vs-cursor-title" class="h1-page">3harness vs Cursor Background Agents</h1>
+        <p class="lead">Both run parallel coding tasks off your main working tree. 3harness executes on your local Windows 10/11 machine across 6 isolated desks (agy, Claude, Codex, plus local Ollama) and a loopback NLM broker; Cursor Background Agents run on Cursor-managed cloud VMs.</p>
+        <ul class="proof-strip mt-3" aria-label="Verified 2026-12-03 baseline">
+          <li><strong>411/411</strong><span>tests (2026-12-03)</span></li>
+          <li><strong>11/11</strong><span>doctor checks</span></li>
+          <li><strong>0</strong><span>npm deps</span></li>
+          <li><strong>6 · 3+1</strong><span>desks · CLIs + Ollama</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cursor-table-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">DECISION MATRIX</p>
+          <h2 id="cursor-table-title">Architecture and workflow comparison</h2>
+          <p class="lead">Choose based on where your code must stay, which CLIs you run, and how merges are gated.</p>
+        </div>
+
+        <div class="compare-summary">
+          <div>
+            <span class="micro-label">WHY TEAMS SWITCH TO 3HARNESS</span>
+            <p>You need 100% local Windows OS-user + DPAPI custody, mixed agy/Claude/Codex + local Ollama desks, pre-dispatch Wave Board file locks, and SHA-256 Proof Receipts before merge.</p>
+          </div>
+          <div>
+            <span class="micro-label">KEEP CURSOR BACKGROUND AGENTS WHEN</span>
+            <p>You want cloud VMs that keep running while your laptop is closed, Linux containers in the cloud, and zero local Windows setup.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th class="col-ours">3harness</th>
+                <th>Cursor Background Agents</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Execution &amp; Custody</th>
+                <td class="col-ours">100% local Windows 10/11 OS users (<code>SpecialAccounts\UserList</code>), DPAPI-encrypted desks, and a loopback NLM broker on <code>127.0.0.1</code>.</td>
+                <td>Cursor-managed Linux cloud VMs cloning your remote repository.</td>
+              </tr>
+              <tr>
+                <th scope="row">Supported CLIs</th>
+                <td class="col-ours">6 isolated desks across <code>agy</code>, Claude Code, Codex, and local Ollama, driven via CLI or stdio MCP (including from Cursor itself).</td>
+                <td>Cursor's built-in agent runtime and model routing inside Cursor cloud VMs.</td>
+              </tr>
+              <tr>
+                <th scope="row">Conflict Prevention</th>
+                <td class="col-ours">Wave Board + pre-dispatch <code>pool_ledger</code> rejects overlapping <code>files:</code> claims before two workers start.</td>
+                <td>Separate remote branches and PRs; conflicts surface at PR merge time.</td>
+              </tr>
+              <tr>
+                <th scope="row">Merge &amp; Test Gate</th>
+                <td class="col-ours"><code>verify_clean_tests</code> and <code>3harness merge</code> refuse <code>ungated</code> jobs with exit code <code>3</code> unless verification passed.</td>
+                <td>Depends on your repository's CI checks and PR review rules.</td>
+              </tr>
+              <tr>
+                <th scope="row">Proof &amp; Audit</th>
+                <td class="col-ours">Deterministic SHA-256 Proof Receipts recording diff hash, <code>verify_clean_tests</code> exit code, and <code>pool_review</code> verdict.</td>
+                <td>Cloud session logs and GitHub PR commit history.</td>
+              </tr>
+              <tr>
+                <th scope="row">Cross-Account Review</th>
+                <td class="col-ours">Built-in <code>pool_review</code> enforces <code>reviewer !== author</code> locally before merge.</td>
+                <td>Standard GitHub PR review by humans or configured bots.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cursor-wins-title">
+      <div class="container">
+        <div class="card-grid-2">
+          <article class="card">
+            <p class="eyebrow">HONEST TRADEOFFS</p>
+            <h2 id="cursor-wins-title">Where Cursor Background Agents Wins</h2>
+            <ul class="safety-list mt-3">
+              <li><strong>Runs while your laptop is closed or off.</strong> Cloud VMs keep executing after you shut your lid or switch devices.</li>
+              <li><strong>Zero local Windows setup.</strong> No local OS user creation, no UAC prompt, and no Windows 10/11 requirement.</li>
+              <li><strong>Linux cloud VMs.</strong> Workloads that depend on Linux-native toolchains or containers run natively in Cursor's cloud environment.</li>
+              <li><strong>Tight Cursor IDE integration.</strong> Triggered directly from the Cursor editor, web, or Slack without configuring a local MCP server.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="eyebrow">LOCAL CONTROL PLANE</p>
+            <h2>Why Teams Switch to 3harness</h2>
+            <ul class="safety-list mt-3">
+              <li><strong>Zero code or token egress.</strong> Source stays on disk; credentials stay DPAPI-sealed; the NLM broker binds to <code>127.0.0.1</code> only.</li>
+              <li><strong>Mix providers in one wave.</strong> Dispatch <code>agy</code>, Claude Code, Codex, and offline Ollama fallback across 6 isolated desks.</li>
+              <li><strong>Stop collisions before dispatch.</strong> The Wave Board and <code>pool_ledger</code> reject overlapping file claims up front.</li>
+              <li><strong>Cryptographic merge proof.</strong> Every landed branch carries <code>verify_clean_tests</code> and a SHA-256 Proof Receipt (<code>411/411 tests</code>, <code>11/11 doctor</code>, <code>0 npm deps</code>).</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cursor-faq-title">
+      <div class="container install-body">
+        <h2 id="cursor-faq-title">Frequently asked questions</h2>
+        <div class="trouble-list">
+          <details class="trouble-row">
+            <summary>Can Cursor itself orchestrate a local 3harness pool?</summary>
+            <p class="small mt-3">Yes. Run <code>3harness adapter install cursor</code> to register the stdio MCP server in <code>~/.cursor/mcp.json</code> so Cursor can dispatch local <code>agy</code>, Claude, Codex, and Ollama desks.</p>
+          </details>
+          <details class="trouble-row">
+            <summary>Does 3harness work with uncommitted local changes?</summary>
+            <p class="small mt-3">Yes. Passing <code>include_dirty</code> transfers uncommitted tracked and untracked files into the <code>C:\agy-work\3h-&lt;jobId&gt;</code> clone without pushing to a remote branch first.</p>
+          </details>
+          <details class="trouble-row">
+            <summary>Why choose local Windows custody over cloud VMs?</summary>
+            <p class="small mt-3">When your repo, local databases, Windows build tools, or security rules forbid uploading source code or tokens to third-party cloud VMs.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing section" aria-labelledby="cursor-cta-title">
+      <div class="container closing-inner">
+        <p class="eyebrow">YOUR MACHINE. YOUR WORKERS. YOUR GATES.</p>
+        <h2 id="cursor-cta-title">Run the local pool in 60 seconds.</h2>
+        <p>Zero npm dependencies. 11/11 doctor checks. Verified before merge.</p>
+        <div class="closing-command" data-copy-root>
+          <code>npx 3harness init</code>
+          <button type="button" class="copy-btn" data-copy="npx 3harness init" aria-label="Copy install command" hidden>Copy</button>
+        </div>
+        <div class="closing-links">
+          <a class="btn btn-primary" href="../../install.html">Read Install Guide</a>
+          <a class="btn btn-secondary" href="../../index.html#proof">Inspect 2026-12-03 Proof</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-min">
+      <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a>
+      <span>Local-first agent orchestration · Windows 10/11</span>
+      <a href="./">vs Cursor</a>
+      <a href="../claude-squad/">vs Claude Squad</a>
+      <a href="../devin/">vs Devin</a>
+      <a href="../../llms.txt">Docs for agents</a>
+      <span>MIT License</span>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

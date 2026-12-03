@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3harness vs Devin — Local BYO Desks vs Hosted Cloud Agent</title>
+  <meta name="description" content="Compare 3harness local BYO desks against Devin: zero hosted broker, zero ACU billing, 6 desks across agy/claude/codex + Ollama, and SHA-256 receipts.">
+  <meta name="theme-color" content="#080a0e">
+  <meta property="og:title" content="3harness vs Devin — Local BYO Desks vs Hosted Cloud Agent">
+  <meta property="og:description" content="Compare 3harness local BYO provider desks, loopback NLM broker, Wave Board, and SHA-256 proof receipts against Devin's hosted cloud environment.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../../assets/img/og-card.svg">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-page="vs-devin">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <img src="../../assets/logo.svg" width="28" height="28" alt="3harness">
+        <span>3harness</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../index.html#architecture">Control room</a>
+        <a href="../../index.html#proof">Proof</a>
+        <a href="../../index.html#compare" aria-current="page">Compare</a>
+        <a href="../../install.html">Install</a>
+        <a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Light studio</button>
+        <a class="btn btn-primary" href="../../install.html">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-head" aria-labelledby="vs-devin-title">
+      <div class="container">
+        <p class="eyebrow">COMPARISON · LOCAL BYO HARNESS VS HOSTED AGENT</p>
+        <h1 id="vs-devin-title" class="h1-page">3harness vs Devin</h1>
+        <p class="lead">Devin is a hosted autonomous software engineer billed by ACUs. 3harness is a MIT-licensed local control plane on Windows that dispatches 6 isolated desks across agy, Claude, Codex, and local Ollama through a loopback NLM broker with zero hosted service.</p>
+        <ul class="proof-strip mt-3" aria-label="Verified 2026-12-03 baseline">
+          <li><strong>411/411</strong><span>tests (2026-12-03)</span></li>
+          <li><strong>11/11</strong><span>doctor checks</span></li>
+          <li><strong>0</strong><span>npm deps</span></li>
+          <li><strong>6 · 3+1</strong><span>desks · CLIs + Ollama</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="devin-table-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">DECISION MATRIX</p>
+          <h2 id="devin-table-title">Custody, billing, and verification comparison</h2>
+          <p class="lead">Compare hosted ACU execution against bring-your-own local accounts, Wave Board orchestration, and SHA-256 Proof Receipts.</p>
+        </div>
+
+        <div class="compare-summary">
+          <div>
+            <span class="micro-label">WHY TEAMS SWITCH TO 3HARNESS</span>
+            <p>You want zero hosted broker, zero ACU consumption fees, 6 local OS-user desks across agy/Claude/Codex + Ollama, and deterministic <code>verify_clean_tests</code> + SHA-256 Proof Receipts.</p>
+          </div>
+          <div>
+            <span class="micro-label">KEEP DEVIN WHEN</span>
+            <p>You want a managed cloud engineer triggered from Slack, Linear, or GitHub issues that keeps running when developer laptops are offline.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th class="col-ours">3harness</th>
+                <th>Devin</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Runtime &amp; Broker</th>
+                <td class="col-ours">Zero hosted broker; runs locally on Windows 10/11 with DPAPI-encrypted desks and a loopback NLM broker on <code>127.0.0.1</code>.</td>
+                <td>Hosted cloud sandbox managed by Cognition.</td>
+              </tr>
+              <tr>
+                <th scope="row">Models &amp; CLIs</th>
+                <td class="col-ours">6 isolated desks across your own <code>agy</code>, Claude Code, Codex, and local Ollama accounts in one pool.</td>
+                <td>Devin's proprietary hosted agent loop and model stack.</td>
+              </tr>
+              <tr>
+                <th scope="row">Billing Model</th>
+                <td class="col-ours">MIT open-source harness (<code>0 npm deps</code>); zero ACU billing and zero platform seat fees beyond your own provider accounts.</td>
+                <td>Subscription + ACU (Agent Compute Unit) consumption billing.</td>
+              </tr>
+              <tr>
+                <th scope="row">Merge Gate &amp; Proof</th>
+                <td class="col-ours"><code>verify_clean_tests</code> gate (refuses ungated merge with exit code <code>3</code>), <code>pool_review</code>, and SHA-256 Proof Receipts.</td>
+                <td>Interactive session checkpoints and GitHub PR checks.</td>
+              </tr>
+              <tr>
+                <th scope="row">Orchestration &amp; Hosts</th>
+                <td class="col-ours">Wave Board + stdio MCP tools for Claude Code, Codex, OpenCode, Cursor, VS Code, and Antigravity.</td>
+                <td>Hosted Slack, Linear, and GitHub issue/PR triggers.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="devin-wins-title">
+      <div class="container">
+        <div class="card-grid-2">
+          <article class="card">
+            <p class="eyebrow">HONEST TRADEOFFS</p>
+            <h2 id="devin-wins-title">Where Devin Wins</h2>
+            <ul class="safety-list mt-3">
+              <li><strong>Hosted cloud persistence.</strong> Long-running tasks continue in Cognition's cloud even when your Windows machine is offline.</li>
+              <li><strong>Slack, GitHub, and Linear triggers.</strong> Non-terminal team workflows can tag Devin directly from issue trackers without a local host running.</li>
+              <li><strong>Zero local CLI maintenance.</strong> No local Node, Git, or worker CLI updates to manage on developer machines.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="eyebrow">LOCAL CONTROL PLANE</p>
+            <h2>Why Teams Switch to 3harness</h2>
+            <ul class="safety-list mt-3">
+              <li><strong>No ACU meter, no third-party broker.</strong> Dispatch your existing subscriptions and local Ollama models through a <code>127.0.0.1</code> loopback NLM broker.</li>
+              <li><strong>Full local custody.</strong> Repos stay in <code>C:\agy-work\3h-&lt;jobId&gt;</code>; credentials stay DPAPI-sealed on Windows.</li>
+              <li><strong>Wave Board &amp; conflict rejection.</strong> Parallel waves lock claimed file paths before execution starts.</li>
+              <li><strong>Verified before merge.</strong> Every landed change carries <code>verify_clean_tests</code> and a SHA-256 Proof Receipt (<code>411/411 tests</code>, <code>11/11 doctor</code>, <code>0 npm deps</code>).</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="devin-faq-title">
+      <div class="container install-body">
+        <h2 id="devin-faq-title">Frequently asked questions</h2>
+        <div class="trouble-list">
+          <details class="trouble-row">
+            <summary>Does 3harness charge per-task or per-token fees?</summary>
+            <p class="small mt-3">No. 3harness is MIT-licensed with <code>0 npm deps</code> and no hosted service. You only use the local provider accounts, CLIs, and Ollama models you already own.</p>
+          </details>
+          <details class="trouble-row">
+            <summary>How does 3harness prevent unverified code from landing on main?</summary>
+            <p class="small mt-3">Every job runs in an isolated <code>C:\agy-work\3h-&lt;jobId&gt;</code> clone, <code>verify_clean_tests</code> must pass, and <code>3harness merge</code> exits with code <code>3</code> if verification is missing, issuing a SHA-256 Proof Receipt on pass.</p>
+          </details>
+          <details class="trouble-row">
+            <summary>Can I switch which agent orchestrates the pool?</summary>
+            <p class="small mt-3">Yes. Install the stdio MCP adapter for Claude Code, Codex, OpenCode, Cursor, VS Code, or Antigravity and drive the same 6-desk local worker pool.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing section" aria-labelledby="devin-cta-title">
+      <div class="container closing-inner">
+        <p class="eyebrow">YOUR MACHINE. YOUR WORKERS. YOUR GATES.</p>
+        <h2 id="devin-cta-title">Run the local pool in 60 seconds.</h2>
+        <p>Zero npm dependencies. 11/11 doctor checks. Verified before merge.</p>
+        <div class="closing-command" data-copy-root>
+          <code>npx 3harness init</code>
+          <button type="button" class="copy-btn" data-copy="npx 3harness init" aria-label="Copy install command" hidden>Copy</button>
+        </div>
+        <div class="closing-links">
+          <a class="btn btn-primary" href="../../install.html">Read Install Guide</a>
+          <a class="btn btn-secondary" href="../../index.html#proof">Inspect 2026-12-03 Proof</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-min">
+      <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a>
+      <span>Local-first agent orchestration · Windows 10/11</span>
+      <a href="../cursor-background-agents/">vs Cursor</a>
+      <a href="../claude-squad/">vs Claude Squad</a>
+      <a href="./">vs Devin</a>
+      <a href="../../llms.txt">Docs for agents</a>
+      <span>MIT License</span>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

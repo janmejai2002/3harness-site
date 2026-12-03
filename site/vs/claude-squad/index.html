@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3harness vs Claude Squad — OS Desks vs tmux Worktrees</title>
+  <meta name="description" content="Compare 3harness Windows OS-user desks against Claude Squad tmux worktrees: DPAPI isolation, Wave Board, verify_clean_tests, and SHA-256 receipts.">
+  <meta name="theme-color" content="#080a0e">
+  <meta property="og:title" content="3harness vs Claude Squad — OS Desks vs tmux Worktrees">
+  <meta property="og:description" content="Compare 3harness Windows OS-user isolation, DPAPI credential custody, Wave Board locks, and verify_clean_tests gates against Claude Squad tmux worktrees.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../../assets/img/og-card.svg">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-page="vs-claude-squad">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <img src="../../assets/logo.svg" width="28" height="28" alt="3harness">
+        <span>3harness</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../index.html#architecture">Control room</a>
+        <a href="../../index.html#proof">Proof</a>
+        <a href="../../index.html#compare" aria-current="page">Compare</a>
+        <a href="../../install.html">Install</a>
+        <a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Light studio</button>
+        <a class="btn btn-primary" href="../../install.html">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-head" aria-labelledby="vs-squad-title">
+      <div class="container">
+        <p class="eyebrow">COMPARISON · OS DESKS VS TMUX WORKTREES</p>
+        <h1 id="vs-squad-title" class="h1-page">3harness vs Claude Squad</h1>
+        <p class="lead">Both run multiple local coding agents in parallel on your own machine. Claude Squad multiplexes git worktrees inside tmux; 3harness isolates 6 Windows OS-user desks across agy, Claude, Codex, and local Ollama with a loopback NLM broker and test-gated merges.</p>
+        <ul class="proof-strip mt-3" aria-label="Verified 2026-12-03 baseline">
+          <li><strong>411/411</strong><span>tests (2026-12-03)</span></li>
+          <li><strong>11/11</strong><span>doctor checks</span></li>
+          <li><strong>0</strong><span>npm deps</span></li>
+          <li><strong>6 · 3+1</strong><span>desks · CLIs + Ollama</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="squad-table-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">DECISION MATRIX</p>
+          <h2 id="squad-table-title">Isolation, verification, and orchestration comparison</h2>
+          <p class="lead">Compare shared-user tmux worktrees against OS-user isolation, Wave Board planning, and SHA-256 merge proof.</p>
+        </div>
+
+        <div class="compare-summary">
+          <div>
+            <span class="micro-label">WHY TEAMS SWITCH TO 3HARNESS</span>
+            <p>You want separate Windows OS accounts + DPAPI credentials per desk, mixed agy/Claude/Codex + local Ollama routing, Wave Board file locks, and mandatory <code>verify_clean_tests</code> gates.</p>
+          </div>
+          <div>
+            <span class="micro-label">KEEP CLAUDE SQUAD WHEN</span>
+            <p>You work on macOS or Linux, already live in tmux panes, and only need lightweight interactive Claude Code worktree multiplexing.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th class="col-ours">3harness</th>
+                <th>Claude Squad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Credential &amp; OS Isolation</th>
+                <td class="col-ours">6 hidden standard Windows users (<code>SpecialAccounts\UserList</code>), DPAPI-encrypted <code>~/.3harness/desks.json</code>, and a loopback NLM broker on <code>127.0.0.1</code>.</td>
+                <td>Runs sessions under your current OS user and shared shell profile.</td>
+              </tr>
+              <tr>
+                <th scope="row">Providers &amp; Fallback</th>
+                <td class="col-ours">Mix <code>agy</code>, Claude Code, Codex, and local Ollama fallback across 6 desks in one pool.</td>
+                <td>Claude Code and compatible terminal agent sessions.</td>
+              </tr>
+              <tr>
+                <th scope="row">Workspace &amp; Wave Locks</th>
+                <td class="col-ours">Separate <code>git clone --no-hardlinks</code> in <code>C:\agy-work\3h-&lt;jobId&gt;</code> with Wave Board + <code>pool_ledger</code> pre-dispatch file locks.</td>
+                <td>Git worktrees managed inside tmux panes sharing the same local git object store.</td>
+              </tr>
+              <tr>
+                <th scope="row">Merge &amp; Test Gate</th>
+                <td class="col-ours"><code>verify_clean_tests</code> and <code>3harness merge</code> refuse <code>ungated</code> jobs with exit code <code>3</code>, backed by SHA-256 Proof Receipts.</td>
+                <td>Interactive checkout/apply workflow; test verification is manual per session.</td>
+              </tr>
+              <tr>
+                <th scope="row">Cross-Account Review</th>
+                <td class="col-ours"><code>pool_review</code> enforces <code>reviewer !== author</code> across distinct desks or providers.</td>
+                <td>Human reviews diffs directly in the terminal UI.</td>
+              </tr>
+              <tr>
+                <th scope="row">Programmatic Control</th>
+                <td class="col-ours">Stdio MCP server (<code>pool_dispatch</code>, <code>pool_fanout</code>, <code>pool_ledger</code>, <code>pool_merge</code>, Wave Board) + CLI.</td>
+                <td>Interactive terminal multiplexer (tmux TUI).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="squad-wins-title">
+      <div class="container">
+        <div class="card-grid-2">
+          <article class="card">
+            <p class="eyebrow">HONEST TRADEOFFS</p>
+            <h2 id="squad-wins-title">Where Claude Squad Wins</h2>
+            <ul class="safety-list mt-3">
+              <li><strong>Works on macOS and Linux today.</strong> Native POSIX and tmux support without needing Windows 10/11.</li>
+              <li><strong>Lightweight tmux workflow.</strong> Familiar terminal-pane switching for developers who already live in tmux.</li>
+              <li><strong>Minimal setup for quick interactive sessions.</strong> No local user provisioning or UAC prompt required to start multiplexing worktrees.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="eyebrow">LOCAL CONTROL PLANE</p>
+            <h2>Why Teams Switch to 3harness</h2>
+            <ul class="safety-list mt-3">
+              <li><strong>Isolated logins and rate-limit buckets.</strong> Separate Windows users + DPAPI desks prevent sessions from clobbering one shared profile.</li>
+              <li><strong>Multi-provider + offline Ollama.</strong> Route across 6 desks (<code>agy</code>, Claude, Codex, plus local Ollama) with per-account cooldown tracking.</li>
+              <li><strong>Wave Board &amp; file-claim locks.</strong> Overlapping <code>files:</code> claims are rejected before workers launch.</li>
+              <li><strong>Deterministic proof on every merge.</strong> <code>verify_clean_tests</code> + SHA-256 Proof Receipts backed by <code>411/411 tests</code>, <code>11/11 doctor</code>, and <code>0 npm deps</code>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="squad-faq-title">
+      <div class="container install-body">
+        <h2 id="squad-faq-title">Frequently asked questions</h2>
+        <div class="trouble-list">
+          <details class="trouble-row">
+            <summary>Why use OS-user isolation instead of worktrees under one user?</summary>
+            <p class="small mt-3">Sharing one OS profile means every agent shares the same login session, rate-limit bucket, and local config files. Separate Windows users and DPAPI desks keep credentials and quotas isolated.</p>
+          </details>
+          <details class="trouble-row">
+            <summary>Can 3harness run without interactive tmux panes?</summary>
+            <p class="small mt-3">Yes. Workers execute headlessly via <code>ptyrun.exe</code> (ConPTY) and report structured status to the CLI, loopback NLM broker, and local MCP App Wave Board.</p>
+          </details>
+          <details class="trouble-row">
+            <summary>Does 3harness support Claude Code alongside Antigravity, Codex, and Ollama?</summary>
+            <p class="small mt-3">Yes. You can register Claude Code and Codex desks via <code>--token-stdin</code> alongside <code>agy</code> worker accounts and local Ollama fallback in the same 6-desk pool.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing section" aria-labelledby="squad-cta-title">
+      <div class="container closing-inner">
+        <p class="eyebrow">YOUR MACHINE. YOUR WORKERS. YOUR GATES.</p>
+        <h2 id="squad-cta-title">Run the local pool in 60 seconds.</h2>
+        <p>Zero npm dependencies. 11/11 doctor checks. Verified before merge.</p>
+        <div class="closing-command" data-copy-root>
+          <code>npx 3harness init</code>
+          <button type="button" class="copy-btn" data-copy="npx 3harness init" aria-label="Copy install command" hidden>Copy</button>
+        </div>
+        <div class="closing-links">
+          <a class="btn btn-primary" href="../../install.html">Read Install Guide</a>
+          <a class="btn btn-secondary" href="../../index.html#proof">Inspect 2026-12-03 Proof</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-min">
+      <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a>
+      <span>Local-first agent orchestration · Windows 10/11</span>
+      <a href="../cursor-background-agents/">vs Cursor</a>
+      <a href="./">vs Claude Squad</a>
+      <a href="../devin/">vs Devin</a>
+      <a href="../../llms.txt">Docs for agents</a>
+      <span>MIT License</span>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

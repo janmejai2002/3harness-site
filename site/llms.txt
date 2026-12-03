@@ -1,0 +1,67 @@
+# 3harness
+
+> Local-only, zero-dependency parallel agent harness for Windows 10/11. Dispatch agy, Claude Code, and Codex across isolated local Windows user desks, gated by your test suite and cross-account diff review.
+
+_Updated 2026-12-03: 411/411 tests, 11/11 doctor checks, 0 npm dependencies, v2.5 Wave Board, Proof Receipts (`3harness export`), Bench Arena (`3harness bench`), NLM Layer, cross-platform orchestrator adapters._
+
+## Requirements
+- Windows 10 or Windows 11 host (for OS worker desk isolation)
+- Node.js 20+ and Git
+- At least one supported worker CLI: Antigravity (`agy`), Claude Code (`claude`), or Codex (`codex`)
+
+## Install & Setup
+- Global install: `npm i -g 3harness`
+- From source: `git clone https://github.com/janmejai2002/3harness.git && npm link`
+- Guided setup (creates hidden `SpecialAccounts\UserList` local users, DPAPI-encrypted credentials): `3harness setup`
+- Health check: `3harness doctor`
+- Add Claude/Codex desk (stdin-only token, DPAPI-encrypted in `~/.3harness/desks.json`): `3harness accounts add <provider> --name <desk> --tier <standard|premium> --token-stdin`
+
+## Architecture
+- Control plane: `O_EXCL` atomic dispatch lock, `pool_ledger` file-ownership claims, `verify_cmd` test gate, cross-account review (`reviewer !== builder`), and hard merge refusal on ungated jobs (exit code `3`).
+- Workspace isolation: `git clone --no-hardlinks` in `C:\agy-work\3h-<jobId>` on branch `agy/<jobId>`, keeping `main` untouched until `pool_merge`.
+- Zero external npm dependencies (Node 20+ ESM built-ins only).
+
+## MCP Tools (17)
+- `pool_accounts`: List configured worker desks and model availability.
+- `pool_dispatch`: Dispatch a coding, research, or QA job to an isolated desk.
+- `pool_status`: Check active and recent job states.
+- `pool_wait`: Wait for one or more jobs to finish.
+- `pool_diff`: Inspect the git diff produced by a job.
+- `pool_merge`: Merge a verified job branch back into the target repo (refuses ungated jobs with exit code 3 unless forced).
+- `pool_continue`: Send a follow-up prompt to an existing job clone.
+- `pool_cancel`: Cancel a running job.
+- `pool_prune`: Clean up old job clones and metadata.
+- `pool_job_log`: Read streaming or final logs for a job.
+- `pool_job_detail`: Inspect full metadata, gate status, and claims for a job.
+- `pool_doctor`: Run local environment and desk health checks.
+- `pool_ledger`: View or manage active file-ownership claims across waves.
+- `pool_fanout`: Fan out independent subtasks across multiple desks in parallel.
+- `pool_review`: Run a cross-account diff review on a completed job.
+- `pool_stats`: Summarize token, cache, duration, and gate telemetry.
+- `pool_journal`: Record or query local engineering learnings.
+
+## Documentation & Comparison Routes
+- `/`: Product overview, interactive 3-desk pool simulator, architecture, 2026-12-03 telemetry snapshot (411/411 tests, 11/11 doctor, 0 npm deps), and quickstart.
+- `/install.html`: Guided Windows 10/11 installation, prerequisites, setup, and troubleshooting.
+- `/architecture/`: Security model, `SpecialAccounts\UserList` OS isolation, DPAPI custody, ConPTY (`ptyrun.exe`), `O_EXCL` locks, `pool_ledger`, exit code `3` merge gate, and all 17 MCP tools.
+- `/self-driving/`: Wave-based dispatch (`pool_dispatch`, `pool_fanout`), deterministic `verify_cmd` gating, cross-account `pool_review`, `pool_journal`, reward-hacking mitigations, and local `telemetry.jsonl` schema.
+- `/vs/cursor-background-agents/`: Factual comparison of 3harness local Windows custody vs Cursor-managed cloud VMs.
+- `/vs/claude-squad/`: Factual comparison of 3harness OS-user/DPAPI isolation and merge gates vs Claude Squad tmux git worktrees.
+- `/vs/devin/`: Factual comparison of 3harness local BYO provider desks vs Devin hosted cloud engineering.
+
+## Orchestrator Adapters
+- `3harness adapter install claude` (`~/.claude.json`)
+- `3harness adapter install codex` (`~/.codex/config.toml`)
+- `3harness adapter install opencode` (`~/.config/opencode/opencode.json`)
+- `3harness adapter install cursor` (`~/.cursor/mcp.json`)
+- `3harness adapter install vscode` (`.vscode/mcp.json`)
+- `3harness adapter install antigravity` (`~/.gemini/antigravity/mcp_config.json`)
+
+## Novel Engineering Pillars
+1. OS-user isolation without containers/VMs: hidden `SpecialAccounts\UserList` accounts + ConPTY (`ptyrun.exe`) + DPAPI vault.
+2. Anti-reward-hacking clean-checkout gate (`verify_clean_tests`): verifies implementation changes against unedited base-branch tests.
+3. Mandatory cross-account review (`pool_review`): `APPROVE` / `REQUEST_CHANGES` from a different account before merge.
+4. Atomic `O_EXCL` file-ownership ledger (`lib/lock.mjs`, `lib/ledger.mjs`) with overlap rejection and stale-PID recovery.
+5. Bounded RepairAgent/Reflexion loops: `max_turns=auto` (hard cap 120), quota reroute, stall circuit-breakers.
+6. Loopback NLM broker (`lib/nlm/broker.mjs`): `127.0.0.1`, timing-safe bearer token, K3 budgets, `canAdd()`, `scanPublicSafety()`; zero overhead when `nlm: false`.
+7. SHA-256 proof receipts (`lib/export.mjs`) and local Bench Arena on 0 external npm dependencies.
