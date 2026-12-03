@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3harness CLI &amp; MCP Reference | Commands and tools</title>
+  <meta name="description" content="Complete reference for the 3harness CLI commands and 20 MCP tools, including isolated dispatch, verification, review, and merge workflows.">
+  <meta name="theme-color" content="#080a0e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'">
+  <meta property="og:title" content="3harness CLI &amp; MCP Reference">
+  <meta property="og:description" content="Query-aligned command and MCP reference for the local 3harness control plane.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../assets/img/og-card.svg">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/sections.css">
+  <link rel="stylesheet" href="../assets/microcraft.css">
+</head>
+<body data-page="cli">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><img src="../assets/logo.svg" width="28" height="28" alt="3harness"><span>3harness</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#architecture">Control room</a><a href="../index.html#proof">Proof</a><a href="../index.html#compare">Compare</a><a href="../install.html">Install</a><a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-actions"><button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Light studio</button><a class="btn btn-primary" href="../install.html">Get started</a></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-head" aria-labelledby="cli-title"><div class="container">
+      <p class="eyebrow">V2.5 REFERENCE · CLI + MCP · UPDATED 2026-12-03</p>
+      <h1 id="cli-title" class="h1-page">A practical reference for every control.</h1>
+      <p class="lead">Use the CLI for local setup, dispatch, review, and inspection. Use MCP to expose the same pool operations to a coding agent. Commands below reflect <code>bin/3harness.mjs</code>; MCP tools reflect <code>mcp/server.mjs</code>.</p>
+      <div class="hero-meta"><span>30 public CLI commands</span><span>20 registered MCP tools</span><span>Local stdio server</span></div>
+    </div></section>
+    <section class="section" aria-labelledby="start-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">FIRST RUN</p><h2 id="start-title">Install, configure, check.</h2><p class="lead">These commands are the short path from an installed package to a healthy local pool.</p></div>
+      <div class="card-grid-2">
+        <article class="card"><h3>Install and scaffold</h3><p><code>setup</code> guides local worker setup; <code>init</code> writes project configuration or a supported pack.</p><div class="code-block" data-copy-root><div class="code-head"><span class="code-label">powershell</span><button type="button" class="copy-btn" data-copy="npm i -g 3harness&#10;3harness setup&#10;3harness init&#10;3harness doctor" aria-label="Copy install and setup commands" hidden>Copy</button></div><pre><code>npm i -g 3harness
+3harness setup
+3harness init
+3harness doctor</code></pre></div></article>
+        <article class="card"><h3>Expose MCP tools</h3><p>Install an adapter configuration for the orchestrator you use. The MCP server runs over stdio; the adapter does not start a hosted service.</p><div class="code-block" data-copy-root><div class="code-head"><span class="code-label">powershell</span><button type="button" class="copy-btn" data-copy="3harness adapter install claude&#10;3harness adapter install codex" aria-label="Copy adapter commands" hidden>Copy</button></div><pre><code>3harness adapter install claude
+3harness adapter install codex</code></pre></div></article>
+      </div>
+    </div></section>
+    <section class="section" aria-labelledby="cli-commands-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">CLI COMMAND MAP</p><h2 id="cli-commands-title">What each command does</h2><p class="lead">Command names and behavior are taken from the CLI dispatcher. Flags shown here are representative; run <code>3harness --help</code> for the dispatcher summary.</p></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th scope="col">Command</th><th scope="col">Purpose</th><th scope="col">Example</th></tr></thead><tbody>
+        <tr><th scope="row"><code>setup</code></th><td>Guided preflight and local worker provisioning; supports dry-run and JSON output.</td><td><code>3harness setup</code></td></tr>
+        <tr><th scope="row"><code>accounts</code></th><td>List, add, configure, remove, or clear cooldowns for desks. Tokens are accepted through stdin, never argv.</td><td><code>3harness accounts list</code></td></tr>
+        <tr><th scope="row"><code>doctor</code></th><td>Check host/worker readiness, or inspect a project with <code>--repo</code>.</td><td><code>3harness doctor</code></td></tr>
+        <tr><th scope="row"><code>signin</code></th><td>Sign a worker into its provider account.</td><td><code>3harness signin &lt;user&gt; &lt;email&gt;</code></td></tr>
+        <tr><th scope="row"><code>dispatch</code></th><td>Start one isolated job with optional files, provider, role, verification, and retry controls.</td><td><code>3harness dispatch --repo . --prompt "Fix parser" --verify-cmd "npm test"</code></td></tr>
+        <tr><th scope="row"><code>fanout</code></th><td>Run a prompt across candidate workers and optionally wait for ranked results.</td><td><code>3harness fanout --repo . --prompt "Compare approaches" --verify-cmd "npm test"</code></td></tr>
+        <tr><th scope="row"><code>review</code></th><td>Request an independent cross-account review of a completed job.</td><td><code>3harness review &lt;jobId&gt; --wait</code></td></tr>
+        <tr><th scope="row"><code>stats</code></th><td>Summarize telemetry and job metrics; filter by days or repository.</td><td><code>3harness stats --days 30 --pretty</code></td></tr>
+        <tr><th scope="row"><code>ledger</code></th><td>Read active file-ownership claims, optionally for one repository.</td><td><code>3harness ledger --repo .</code></td></tr>
+        <tr><th scope="row"><code>learn</code></th><td>Record a private-by-default project learning or list learnings.</td><td><code>3harness learn --title "Parser edge case" --summary "..."</code></td></tr>
+        <tr><th scope="row"><code>init</code></th><td>Initialize project files, initialize a named pack, or list packs.</td><td><code>3harness init --list-packs</code></td></tr>
+        <tr><th scope="row"><code>export</code></th><td>Write or print a secret-scrubbed HTML/JSON proof receipt for a job.</td><td><code>3harness export &lt;jobId&gt; --format html</code></td></tr>
+        <tr><th scope="row"><code>bench</code></th><td>Compare candidate workers against a prompt and required verification command.</td><td><code>3harness bench "Fix parser" --verify-cmd "npm test"</code></td></tr>
+        <tr><th scope="row"><code>status</code></th><td>Show the pool or a specific job's current state.</td><td><code>3harness status &lt;jobId&gt;</code></td></tr>
+        <tr><th scope="row"><code>wait</code></th><td>Wait for one or more jobs, or <code>all</code>, with a configurable timeout.</td><td><code>3harness wait &lt;jobId&gt; --timeout-sec 900</code></td></tr>
+        <tr><th scope="row"><code>log</code></th><td>Read a job's activity log with an optional line limit.</td><td><code>3harness log &lt;jobId&gt; --limit 100</code></td></tr>
+        <tr><th scope="row"><code>diff</code></th><td>Inspect a job diff; supports a stat summary and byte cap.</td><td><code>3harness diff &lt;jobId&gt; --stat</code></td></tr>
+        <tr><th scope="row"><code>merge</code></th><td>Merge a job using fast-forward, merge, or cherry-pick; dry-run checks first.</td><td><code>3harness merge &lt;jobId&gt; --dry-run</code></td></tr>
+        <tr><th scope="row"><code>continue</code></th><td>Send a follow-up prompt into an existing job workspace.</td><td><code>3harness continue &lt;jobId&gt; --prompt "Address review notes"</code></td></tr>
+        <tr><th scope="row"><code>cancel</code></th><td>Stop a running job.</td><td><code>3harness cancel &lt;jobId&gt;</code></td></tr>
+        <tr><th scope="row"><code>prune</code></th><td>Clean old job workspaces and metadata; defaults to three days and supports dry-run.</td><td><code>3harness prune --days 3 --dry-run</code></td></tr>
+        <tr><th scope="row"><code>homes</code></th><td>List worker homes or clean aged/empty homes.</td><td><code>3harness homes list</code></td></tr>
+        <tr><th scope="row"><code>adapter</code></th><td>List/show adapter contracts or install an orchestrator config.</td><td><code>3harness adapter install claude</code></td></tr>
+        <tr><th scope="row"><code>orchestrator</code></th><td>Show/detect, set, or clear the selected orchestrator.</td><td><code>3harness orchestrator show</code></td></tr>
+        <tr><th scope="row"><code>telemetry</code></th><td>Show local telemetry paths/archives or rotate archived data.</td><td><code>3harness telemetry path</code></td></tr>
+        <tr><th scope="row"><code>dashboard</code></th><td>Start the local dashboard; <code>--demo</code> uses illustrative data.</td><td><code>3harness dashboard --demo</code></td></tr>
+        <tr><th scope="row"><code>board</code></th><td>Read and manage the repo wave board: waves, cards, decisions, overlap validation, and PLAN export.</td><td><code>3harness board show --repo .</code></td></tr>
+        <tr><th scope="row"><code>hot</code></th><td>Register a repo, index files, query its local index, or run the post-commit hook.</td><td><code>3harness hot query "dispatch lock" --repo .</code></td></tr>
+        <tr><th scope="row"><code>nlm</code></th><td>Inspect and use optional NotebookLM capabilities, registry, broker, and triage workflows.</td><td><code>3harness nlm status</code></td></tr>
+        <tr><th scope="row"><code>version</code></th><td>Print the installed version. A bare <code>--version</code> is also accepted.</td><td><code>3harness version</code></td></tr>
+      </tbody></table></div></div>
+      <div class="card mt-3"><h3>Dispatch with explicit ownership and proof</h3><p>Use <code>--files</code> to declare a job's intended paths and <code>--verify-cmd</code> for deterministic checks. The MCP <code>pool_dispatch</code> tool also accepts <code>verify_clean_tests</code> to check worker-edited tests against their original baseline.</p><div class="code-block" data-copy-root><div class="code-head"><span class="code-label">powershell</span><button type="button" class="copy-btn" data-copy="3harness dispatch --repo . --prompt &quot;Implement the requested change&quot; --files &quot;src/a.mjs,test/a.test.mjs&quot; --verify-cmd &quot;node --test&quot;" aria-label="Copy dispatch command" hidden>Copy</button></div><pre><code>3harness dispatch --repo . --prompt &quot;Implement the requested change&quot; --files &quot;src/a.mjs,test/a.test.mjs&quot; --verify-cmd &quot;node --test&quot;</code></pre></div></div>
+    </div></section>
+    <section class="section" aria-labelledby="mcp-tools-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">MCP TOOL CONTRACT</p><h2 id="mcp-tools-title">20 tools for agent orchestration</h2><p class="lead">The standard tools are registered in <code>TOOL_DEFINITIONS</code>. The two NotebookLM tools are exposed when that optional capability is configured or active.</p></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Use it to</th><th scope="col">Key inputs</th></tr></thead><tbody>
+        <tr><th scope="row"><code>pool_accounts</code></th><td>List desks, auth state, models, or clear quota cooldown.</td><td><code>refresh</code>, <code>includeMain</code>, <code>action</code>, <code>desk</code>, <code>all</code></td></tr>
+        <tr><th scope="row"><code>pool_dispatch</code></th><td>Start an isolated worker task with optional file claims and verification.</td><td><code>prompt</code>, <code>repo</code>, <code>account</code>, <code>provider</code>, <code>files</code>, <code>verify_cmd</code>, <code>role</code></td></tr>
+        <tr><th scope="row"><code>pool_status</code></th><td>Inspect the pool or one job.</td><td><code>jobId</code> (or <code>job</code>)</td></tr>
+        <tr><th scope="row"><code>pool_wait</code></th><td>Wait for jobs to finish or time out.</td><td><code>jobIds</code>/<code>jobs</code>, timeout</td></tr>
+        <tr><th scope="row"><code>pool_diff</code></th><td>Inspect a worker diff and secret/environment warnings.</td><td><code>jobId</code>, diff limits</td></tr>
+        <tr><th scope="row"><code>pool_merge</code></th><td>Merge a job into its source repo or check a dry run.</td><td><code>jobId</code>, <code>strategy</code>, <code>dry_run</code>, <code>force</code></td></tr>
+        <tr><th scope="row"><code>pool_continue</code></th><td>Send a follow-up task to an existing job.</td><td><code>jobId</code>, <code>prompt</code>, verification/retry options</td></tr>
+        <tr><th scope="row"><code>pool_cancel</code></th><td>Cancel a running job and its process tree.</td><td><code>jobId</code></td></tr>
+        <tr><th scope="row"><code>pool_prune</code></th><td>Remove eligible old job workspaces and metadata.</td><td>age threshold, <code>dry_run</code>, orphan handling</td></tr>
+        <tr><th scope="row"><code>pool_job_log</code></th><td>Read compact activity beats, verification, review, and claims.</td><td><code>jobId</code>, <code>limit</code>, <code>full</code></td></tr>
+        <tr><th scope="row"><code>pool_job_detail</code></th><td>Inspect full prompt, verification output, review, usage, commits, and changed files.</td><td><code>jobId</code>, <code>logLimit</code></td></tr>
+        <tr><th scope="row"><code>pool_doctor</code></th><td>Check local environment and worker readiness.</td><td>optional doctor options</td></tr>
+        <tr><th scope="row"><code>pool_ledger</code></th><td>Inspect active file-ownership claims.</td><td><code>repo</code></td></tr>
+        <tr><th scope="row"><code>pool_fanout</code></th><td>Dispatch a prompt across workers or rank completed candidates.</td><td><code>prompt</code> or <code>rank_job_ids</code>, <code>repo</code>, <code>wait</code></td></tr>
+        <tr><th scope="row"><code>pool_review</code></th><td>Request a different worker's structured diff review.</td><td><code>jobId</code>, reviewer routing options</td></tr>
+        <tr><th scope="row"><code>pool_stats</code></th><td>Summarize local job and telemetry metrics.</td><td><code>days</code>, <code>repo</code></td></tr>
+        <tr><th scope="row"><code>pool_journal</code></th><td>List or record structured project learnings.</td><td><code>action</code>, <code>project</code>, <code>title</code>, <code>summary</code>, visibility</td></tr>
+        <tr><th scope="row"><code>pool_board</code></th><td>Read or mutate wave plans, cards, decisions, overlap checks, and PLAN export.</td><td><code>action</code>, <code>repo</code>, board/card/wave fields, <code>expected_revision</code></td></tr>
+        <tr><th scope="row"><code>pool_nlm_ask</code></th><td>Ask a question through configured NotebookLM access.</td><td><code>question</code>, optional <code>sets</code></td></tr>
+        <tr><th scope="row"><code>pool_nlm_status</code></th><td>Show optional NotebookLM broker status.</td><td>none</td></tr>
+      </tbody></table></div></div>
+      <p class="small mt-3">MCP is JSON-RPC over stdio. The server also exposes local dashboard/status resources; the NotebookLM tools are conditional, so an unconfigured instance may list 18 tools.</p>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-min"><a class="brand" href="../index.html"><img src="../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a><span>Local-first agent orchestration · Windows 10/11</span><a href="../llms.txt">Docs for agents</a><span>MIT License</span></div></footer>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

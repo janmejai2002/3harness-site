@@ -13,6 +13,7 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/nav-drawer.css">
 </head>
 <body data-page="architecture">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,7 +44,7 @@
         <article class="card"><h3><code>fs.watch</code> + MCP resource updates</h3><p>Local state changes are observed with <code>fs.watch</code> and surfaced to connected clients through <code>notifications/resources/updated</code>, keeping the control room current.</p></article>
         <article class="card"><h3>Verification and credential hard-denies</h3><p><code>verify_clean_tests</code> requires clean deterministic test evidence. Credential paths and secret material are hard-denied from worker access and unsafe output.</p></article>
         <article class="card"><h3>Cross-platform adapters</h3><p>Windows uses OS users and DPAPI. macOS and Linux use platform adapters for local identity and secret custody while preserving the same isolated jobs, ownership ledger, and merge gates.</p></article>
-        <article class="card"><h3>Measured project snapshot</h3><p><strong>411/411 tests</strong>, <strong>11/11 doctor checks</strong>, <strong>0 npm dependencies</strong>, and <strong>N desks across 3 providers + local Ollama</strong> (2026-12-03).</p></article>
+        <article class="card"><h3>Measured project snapshot</h3><p><strong>411/411 tests</strong>, <strong>11/11 doctor checks</strong>, <strong>0 npm dependencies</strong>, and <strong>Multiple desks across 3 providers + local Ollama</strong> (2026-12-03).</p></article>
       </div>
     </div></section>
     <section class="section" aria-labelledby="gate-title"><div class="container">
@@ -54,7 +55,7 @@
     <section class="section" aria-labelledby="novelty-title"><div class="container">
       <div class="section-head"><p class="eyebrow">RESEARCH DEPTH</p><h2 id="novelty-title">Architectural Novelty — Why 3harness Is Not Another Wrapper</h2><p class="lead">Seven mechanisms, each verifiable in the source tree.</p></div>
       <div class="card-grid-2">
-        <article class="card"><h3>1 · OS-user isolation without containers or VMs</h3><p>Hidden standard Windows accounts (<code>SpecialAccounts\UserList</code>), ConPTY via <code>ptyrun.exe</code>, and a DPAPI credential vault give process and auth isolation for N agents from one login. No Docker, no cloud custody.</p></article>
+        <article class="card"><h3>1 · OS-user isolation without containers or VMs</h3><p>Hidden standard Windows accounts (<code>SpecialAccounts\UserList</code>), ConPTY via <code>ptyrun.exe</code>, and a DPAPI credential vault give process and auth isolation for multiple agents from one login. No Docker, no cloud custody.</p></article>
         <article class="card"><h3>2 · Anti-reward-hacking clean-checkout gate</h3><p><code>verify_clean_tests</code> (<code>lib/workspace.mjs</code>, <code>lib/pool.mjs</code>) detects modified test files, applies only implementation changes onto a clean base-branch checkout, and verifies against the unedited tests.</p></article>
         <article class="card"><h3>3 · Cross-account review separation</h3><p><code>pool_review</code> requires a different worker account or provider than the builder, returning a structured <code>APPROVE</code> or <code>REQUEST_CHANGES</code> verdict before merge.</p></article>
         <article class="card"><h3>4 · Atomic file-ownership ledger</h3><p><code>lib/lock.mjs</code> and <code>lib/ledger.mjs</code> use <code>O_EXCL</code> locks, pre-dispatch overlap rejection, and stale-PID recovery across <code>agy</code>, <code>claude</code>, <code>codex</code>, and local Ollama desks.</p></article>
@@ -64,7 +65,7 @@
       </div>
     </div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-min"><a class="brand" href="../index.html"><img src="../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a><span>Local-first agent orchestration · Windows 10/11</span><a href="../llms.txt">Docs for agents</a><span>MIT License</span></div></footer>
+  <footer class="site-footer"><div class="container footer-min"><a class="brand" href="../index.html"><img src="../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a><span>Local-first agent orchestration · Windows 10/11</span><nav class="footer-links" aria-label="Site pages"><a href="../install.html">Install</a><a href="../architecture/">Architecture</a><a href="../self-driving/">Self-Driving</a><a href="../vs/cursor-background-agents/">vs Cursor</a><a href="../vs/claude-squad/">vs Claude Squad</a><a href="../vs/devin/">vs Devin</a></nav><a href="../llms.txt">Docs for agents</a><span>MIT License</span></div></footer>
   <script src="../assets/site.js" defer></script>
 </body>
 </html>

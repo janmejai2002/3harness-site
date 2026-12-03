@@ -367,7 +367,7 @@
     parallel: {
       tone: "harness",
       badge: "BEST FIT · 3HARNESS",
-      title: "One login → N parallel workers on your Windows host",
+      title: "One login → multiple parallel workers on your Windows host",
       body: "Local OS-user accounts (desk-1, desk-2, claude-1) + DPAPI credentials let one subscription drive parallel waves without cloud seat sprawl.",
       target: "Focus: 3harness",
       focusCol: "harness",
@@ -533,7 +533,7 @@
       const pack = PACK_FLAGS[state.pack] || "frontend-design";
       return [
         "npm i -g 3harness",
-        `3harness doctor && 3harness connect ${host}`,
+        `3harness doctor && 3harness adapter install ${host}`,
         `3harness init --pack ${pack}`,
       ].join("\n");
     };

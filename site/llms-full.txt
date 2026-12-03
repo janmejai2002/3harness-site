@@ -1,0 +1,116 @@
+# 3harness: complete agent reference
+
+Updated 2026-12-03 · Version 2.5.0 · Local-first, zero-dependency orchestration for coding, research, and QA agents.
+
+## Purpose and operating model
+
+3harness uses one local control plane to coordinate multiple worker identities and provider CLIs. On Windows, workers are standard local OS users, hidden from the sign-in screen, with credentials protected by DPAPI. Each job uses an isolated Git clone and branch. The local ownership ledger rejects overlapping declared file claims before dispatch. Deterministic verification and independent review can gate merges.
+
+There is no 3harness-hosted service. Orchestration state and Git clones stay on the user's machine. Model calls go directly from configured worker backends to their providers, which receive prompts and context needed for inference. Optional NotebookLM access uses a loopback broker. `~/.geminibridge/agy-users.json` is read-only.
+
+Windows 10/11 is the production worker-isolation target. macOS `dscl`/`HiddenUsersList`/Keychain and Linux `useradd`/AccountsService/systemd support are adapter plans/scaffolding, not a claim of production parity.
+
+## Install and first run
+
+```powershell
+npm i -g 3harness
+3harness setup
+3harness doctor
+3harness accounts list
+```
+
+Project initialization: `3harness init`; see `3harness init --list-packs`. Add a provider desk using stdin for tokens: `Get-Content token.txt -Raw | 3harness accounts add <provider> --name <desk> --token-stdin`. Never put tokens in command arguments. Install an orchestrator adapter with `3harness adapter install <provider>`. The local demo dashboard is `3harness dashboard --demo`.
+
+## Core job lifecycle
+
+```powershell
+3harness dispatch --repo . --prompt "Implement the feature" --files "src/a.mjs,test/a.test.mjs" --verify-cmd "node --test"
+3harness status <jobId>
+3harness diff <jobId>
+3harness review <jobId> --wait
+3harness merge <jobId> --dry-run
+3harness merge <jobId>
+```
+
+`dispatch` supports provider/account/model routing, tier, role/preset, explicit `--files`, `--verify-cmd`, retries, bounded turns, dependencies, and `--include-dirty`. The MCP `pool_dispatch` tool additionally accepts `verify_clean_tests`. `fanout` dispatches comparable candidates and can wait/rank. `wait`, `log`, `continue`, and `cancel` inspect or control a job. `merge` supports `ff`, `merge`, and `cherry-pick`; use `--dry-run` to check first. Verification and cross-account review provide evidence, not a formal correctness proof.
+
+## Public CLI commands
+
+| Command | Purpose |
+|---|---|
+| `setup` | Guided preflight and worker setup. |
+| `accounts` | List/add/set/remove desks and clear cooldowns. |
+| `doctor` | Check environment or a repository (`--repo`). |
+| `signin` | Sign a worker into a provider account. |
+| `dispatch` | Start an isolated job. |
+| `fanout` | Dispatch candidates to multiple workers and rank. |
+| `review` | Request an independent job diff review. |
+| `stats` | Summarize job and telemetry metrics. |
+| `ledger` | Read active ownership claims. |
+| `learn` | Record or list local project learnings. |
+| `init` | Initialize project config or a pack; list packs. |
+| `export` | Produce a secret-scrubbed HTML/JSON proof receipt. |
+| `bench` | Compare candidate workers with a required verify command. |
+| `status` | Show pool or job status. |
+| `wait` | Wait for one or more jobs. |
+| `log` | Read job activity. |
+| `diff` | Inspect a job diff. |
+| `merge` | Merge a job branch with gate and strategy options. |
+| `continue` | Send a follow-up prompt to a job. |
+| `cancel` | Stop a job. |
+| `prune` | Clean aged job clones/metadata; default age is three days. |
+| `homes` | List or clean worker homes. |
+| `adapter` | List/show/install orchestrator adapters. |
+| `orchestrator` | Show, set, detect, or clear orchestrator selection. |
+| `telemetry` | Show telemetry path or rotate archives. |
+| `dashboard` | Start local dashboard; `--demo` uses illustrative data. |
+| `board` | Manage wave plans, cards, decisions, overlaps, and PLAN export. |
+| `hot` | Register/index/query a local repo index or run its hook. |
+| `nlm` | Inspect/use optional NotebookLM integration and registry. |
+| `version` | Print installed version. |
+
+## MCP tools
+
+MCP uses JSON-RPC over stdio. The two NLM tools are conditional and appear when the optional NLM capability is configured or active.
+
+| Tool | Purpose |
+|---|---|
+| `pool_accounts` | List desks, auth/models/availability; optionally clear cooldowns. |
+| `pool_dispatch` | Dispatch task into an isolated clone with optional ownership and verification settings. |
+| `pool_status` | Inspect pool or one job. |
+| `pool_wait` | Wait for job completion or timeout. |
+| `pool_diff` | Inspect job diff and secret/environment warnings. |
+| `pool_merge` | Merge a completed job; supports dry-run conflict check. |
+| `pool_continue` | Send a follow-up prompt to a job. |
+| `pool_cancel` | Cancel a running job/process tree. |
+| `pool_prune` | Clean eligible workspaces and metadata. |
+| `pool_job_log` | Read compacted job activity, verification, review, and claims. |
+| `pool_job_detail` | Inspect prompt, verification output, review, usage, commits, and changed files. |
+| `pool_doctor` | Check local environment and worker readiness. |
+| `pool_ledger` | Inspect active file-ownership claims. |
+| `pool_fanout` | Dispatch a parallel set of candidates or rank completed candidates. |
+| `pool_review` | Run a cross-account review returning a structured verdict. |
+| `pool_stats` | Aggregate local telemetry and job metrics. |
+| `pool_journal` | Record/list structured project learnings. |
+| `pool_board` | Read/manage waves, cards, decisions, overlap validation, and PLAN export. |
+| `pool_nlm_ask` | Ask a question through configured NotebookLM capability. |
+| `pool_nlm_status` | Read optional NotebookLM broker status. |
+
+## Security and verification boundaries
+
+- Windows worker users are standard/non-admin and hidden with `SpecialAccounts\UserList`; DPAPI custody is local to the Windows user context.
+- macOS and Linux identity/secret adapters are scaffolding. Avoid promising production hardening on those platforms.
+- Credential-path hard-denies cover `.env`, `*.pem`, `*.key`, and related paths for claims/transfers. They cannot detect every secret embedded in arbitrary text.
+- `verify_clean_tests` reruns configured verification against baseline tests when worker-edited tests need integrity checking. `analyzeTestIntegrity` detects suspicious reductions in test assertions/structure. These checks reduce reward hacking; they do not prove correctness.
+- `pool_review` uses a different worker from the builder. Inspect its verdict and the diff before merge.
+- Source remains local for orchestration and cloning, but configured providers receive prompts/context for model calls. No 3harness-hosted model or orchestration service exists.
+
+## Official site routes
+
+- Overview: https://3harness.janmejai.in/
+- Install: https://3harness.janmejai.in/install.html
+- Architecture: https://3harness.janmejai.in/architecture/
+- CLI and MCP reference: https://3harness.janmejai.in/cli/
+- Security and privacy: https://3harness.janmejai.in/security/
+- Agent index: https://3harness.janmejai.in/llms.txt
+- Repository: https://github.com/janmejai2002/3harness

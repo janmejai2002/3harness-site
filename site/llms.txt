@@ -15,13 +15,21 @@ _Updated 2026-12-03: 411/411 tests, 11/11 doctor checks, 0 npm dependencies, v2.
 - Guided setup (creates hidden `SpecialAccounts\UserList` local users, DPAPI-encrypted credentials): `3harness setup`
 - Health check: `3harness doctor`
 - Add Claude/Codex desk (stdin-only token, DPAPI-encrypted in `~/.3harness/desks.json`): `3harness accounts add <provider> --name <desk> --tier <standard|premium> --token-stdin`
+- Demo dashboard: `3harness dashboard --demo`
+- Install an orchestrator adapter: `3harness adapter install <provider>` (for example `claude`, `codex`, `opencode`, `cursor`, `vscode`, `antigravity`)
+- Project setup: `3harness init`
+
+## Command & Security References
+- `/cli/`: Complete reference for all public CLI commands and MCP tools.
+- `/security/`: OS-user boundaries, local credential custody, file hard-denies, verification limits, and provider data flow.
+- `/llms-full.txt`: Single-file reference for coding agents that need commands, MCP tools, setup, and trust boundaries together.
 
 ## Architecture
 - Control plane: `O_EXCL` atomic dispatch lock, `pool_ledger` file-ownership claims, `verify_cmd` test gate, cross-account review (`reviewer !== builder`), and hard merge refusal on ungated jobs (exit code `3`).
 - Workspace isolation: `git clone --no-hardlinks` in `C:\agy-work\3h-<jobId>` on branch `agy/<jobId>`, keeping `main` untouched until `pool_merge`.
 - Zero external npm dependencies (Node 20+ ESM built-ins only).
 
-## MCP Tools (17)
+## MCP Tools (20)
 - `pool_accounts`: List configured worker desks and model availability.
 - `pool_dispatch`: Dispatch a coding, research, or QA job to an isolated desk.
 - `pool_status`: Check active and recent job states.
@@ -39,11 +47,16 @@ _Updated 2026-12-03: 411/411 tests, 11/11 doctor checks, 0 npm dependencies, v2.
 - `pool_review`: Run a cross-account diff review on a completed job.
 - `pool_stats`: Summarize token, cache, duration, and gate telemetry.
 - `pool_journal`: Record or query local engineering learnings.
+- `pool_board`: Read and manage wave boards, cards, decisions, overlap checks, and PLAN export.
+- `pool_nlm_ask`: Ask through the optional configured NotebookLM capability.
+- `pool_nlm_status`: Inspect optional NotebookLM broker status.
 
 ## Documentation & Comparison Routes
 - `/`: Product overview, interactive 3-desk pool simulator, architecture, 2026-12-03 telemetry snapshot (411/411 tests, 11/11 doctor, 0 npm deps), and quickstart.
 - `/install.html`: Guided Windows 10/11 installation, prerequisites, setup, and troubleshooting.
-- `/architecture/`: Security model, `SpecialAccounts\UserList` OS isolation, DPAPI custody, ConPTY (`ptyrun.exe`), `O_EXCL` locks, `pool_ledger`, exit code `3` merge gate, and all 20 MCP tools.
+- `/architecture/`: System map, `SpecialAccounts\UserList` OS isolation, DPAPI custody, ConPTY (`ptyrun.exe`), `O_EXCL` locks, `pool_ledger`, and merge gate.
+- `/cli/`: Every public CLI command and the MCP tool contract.
+- `/security/`: Local trust boundaries, credential path denials, test-integrity gates, and data flow.
 - `/self-driving/`: Wave-based dispatch (`pool_dispatch`, `pool_fanout`), deterministic `verify_cmd` gating, cross-account `pool_review`, `pool_journal`, reward-hacking mitigations, and local `telemetry.jsonl` schema.
 - `/vs/cursor-background-agents/`: Factual comparison of 3harness local Windows custody vs Cursor-managed cloud VMs.
 - `/vs/claude-squad/`: Factual comparison of 3harness OS-user/DPAPI isolation and merge gates vs Claude Squad tmux git worktrees.

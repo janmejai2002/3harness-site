@@ -312,6 +312,12 @@
       return Math.min(1, Math.max(0, window.scrollY / max));
     };
 
+    // Hide the fixed 3D stage + dock once the chapter band has scrolled away.
+    const syncStage = () => { const past = chapters.getBoundingClientRect().bottom <= window.innerHeight; document.documentElement.classList.toggle("stage-off", past); };
+    window.addEventListener("scroll", syncStage, { passive: true });
+    window.addEventListener("resize", syncStage);
+    syncStage();
+
     // Act sync: HUD pills follow stage3d:act; without WebGL, chapters drive data-act themselves.
     const hudActs = $(".hud-act");
     const setHud = (act) => {
@@ -410,11 +416,12 @@
 
   // Flagship host selector, preflight handshake, proof switcher and inspector.
   const hostConfigs = {
-    antigravity: ["Antigravity · mcp_config.json", '{\n  "mcpServers": {\n    "3harness": { "command": "3harness", "args": ["mcp"] }\n  }\n}'],
-    claude: ["Claude Code · .mcp.json", '{\n  "mcpServers": {\n    "3harness": { "command": "3harness", "args": ["mcp"] }\n  }\n}'],
-    codex: ["Codex CLI · config.toml", '[mcp_servers.3harness]\ncommand = "3harness"\nargs = ["mcp"]'],
-    opencode: ["OpenCode · opencode.json", '{\n  "mcp": {\n    "3harness": { "type": "local", "command": ["3harness", "mcp"] }\n  }\n}'],
-    vscode: ["VS Code · .vscode/mcp.json", '{\n  "servers": {\n    "3harness": { "type": "stdio", "command": "3harness", "args": ["mcp"] }\n  }\n}'],
+    antigravity: ["Antigravity · adapter", "3harness adapter install antigravity"],
+    claude: ["Claude Code · adapter", "3harness adapter install claude"],
+    codex: ["Codex CLI · adapter", "3harness adapter install codex"],
+    opencode: ["OpenCode · adapter", "3harness adapter install opencode"],
+    vscode: ["VS Code · adapter", "3harness adapter install vscode"],
+    cursor: ["Cursor · adapter", "3harness adapter install cursor"],
     terminal: ["Terminal CLI · any shell", '3harness dispatch --repo . --prompt "fix parser" --verify-cmd "npm test"'],
   };
   const pinPositions = {
@@ -447,7 +454,17 @@
       const [label, snippet] = hostConfigs[tab.dataset.host] || hostConfigs.antigravity;
       if (configLabel) configLabel.textContent = label;
       if (configCode) configCode.textContent = snippet;
+      const hostCopy = document.getElementById("host-copy");
+      if (hostCopy) hostCopy.setAttribute("data-copy", snippet);
       announce(`${label} configuration selected.`);
+    });
+  }
+
+  // Install page OS switcher
+  for (const btn of document.querySelectorAll("[data-os]")) {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-os]").forEach((b) => { const on = b === btn; b.classList.toggle("is-current", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+      document.querySelectorAll("[data-os-pane]").forEach((p) => { p.hidden = p.dataset.osPane !== btn.dataset.os; });
     });
   }
 
@@ -481,8 +498,8 @@
   }
 
   const proofData = {
-    verify: ["verification · 2026-12-03", "› npm run verify\n✓ 411 tests passed\n✓ 11 doctor checks passed\n✓ 0 external npm dependencies\n✓ N isolated desks · 3 providers\ncompleted in 18.42s"],
-    doctor: ["3harness doctor · 2026-12-03", "✓ node v24 · supported\n✓ N local worker accounts\n✓ DPAPI vault unlocked\n✓ 3 provider families ready\n✓ no stale jobs or slots\n11/11 checks passed"],
+    verify: ["verification · 2026-12-03", "› npm run verify\n✓ 411 tests passed\n✓ 11 doctor checks passed\n✓ 0 external npm dependencies\n✓ multiple isolated desks · 3 providers\ncompleted in 18.42s"],
+    doctor: ["3harness doctor · 2026-12-03", "✓ node v24 · supported\n✓ multiple local worker accounts\n✓ DPAPI vault unlocked\n✓ 3 provider families ready\n✓ no stale jobs or slots\n11/11 checks passed"],
     sha: ["proof-receipt.json · SHA-256", '{\n  "snapshot": "2026-12-03",\n  "tests": "411/411",\n  "doctor": "11/11",\n  "receipt_sha256": "9c72c7e104ad5d1c…3fd0b822"\n}'],
   };
   const artifactTitle = document.getElementById("artifact-title");
@@ -563,4 +580,38 @@
     });
     document.head.appendChild(ld);
   }
+  if (["cli", "security"].includes(document.body.dataset.page)) {
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: document.title,
+      description: (document.querySelector('meta[name="description"]') || {}).content || "",
+      about: { "@type": "SoftwareApplication", name: "3harness", applicationCategory: "DeveloperApplication", license: "https://opensource.org/license/mit" },
+      author: { "@type": "Organization", name: "3harness" },
+    });
+    document.head.appendChild(ld);
+  }
+  // Mobile/tablet drawer: built here so every page shares one accessible implementation.
+  (() => {
+    const header = document.querySelector(".site-header .header-inner");
+    const me = document.querySelector('script[src$="assets/site.js"]');
+    if (!header || !me || document.getElementById("nav-toggle")) return;
+    const root = me.getAttribute("src").replace(/assets\/site\.js$/, "");
+    const items = [["Install", "install.html"], ["Architecture", "architecture/"], ["Self-Driving", "self-driving/"], ["vs Cursor", "vs/cursor-background-agents/"], ["vs Claude Squad", "vs/claude-squad/"], ["vs Devin", "vs/devin/"]];
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.id = "nav-toggle"; btn.className = "nav-toggle";
+    btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "nav-drawer"); btn.textContent = "Menu";
+    const drawer = document.createElement("nav");
+    drawer.id = "nav-drawer"; drawer.className = "nav-drawer"; drawer.hidden = true; drawer.setAttribute("aria-label", "Site pages");
+    for (const [label, href] of items) { const a = document.createElement("a"); a.href = root + href; a.textContent = label; drawer.appendChild(a); }
+    const set = (open) => { drawer.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Close" : "Menu"; };
+    btn.addEventListener("click", () => set(drawer.hidden));
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !drawer.hidden) { set(false); btn.focus(); } });
+    drawer.addEventListener("click", (ev) => { if (ev.target.closest("a")) set(false); });
+    const actions = header.querySelector(".header-actions");
+    header.insertBefore(btn, actions);
+    header.after(drawer);
+  })();
 })();

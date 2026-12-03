@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3harness Security &amp; Privacy | Local trust boundaries</title>
+  <meta name="description" content="How 3harness isolates local worker identities, protects credentials, limits file access, and routes model traffic directly to configured providers.">
+  <meta name="theme-color" content="#080a0e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'">
+  <meta property="og:title" content="3harness Security &amp; Privacy">
+  <meta property="og:description" content="Local OS-user boundaries, credential custody, verification gates, and honest data flow.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../assets/img/og-card.svg">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/sections.css">
+  <link rel="stylesheet" href="../assets/microcraft.css">
+</head>
+<body data-page="security">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><img src="../assets/logo.svg" width="28" height="28" alt="3harness"><span>3harness</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#architecture">Control room</a><a href="../index.html#proof">Proof</a><a href="../index.html#compare">Compare</a><a href="../install.html">Install</a><a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-actions"><button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Light studio</button><a class="btn btn-primary" href="../install.html">Get started</a></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-head" aria-labelledby="security-title"><div class="container">
+      <p class="eyebrow">LOCAL TRUST BOUNDARIES · V2.5 · UPDATED 2026-12-03</p>
+      <h1 id="security-title" class="h1-page">Your machine keeps the control plane.</h1>
+      <p class="lead">3harness coordinates local worker identities and isolated Git clones. It has no 3harness-hosted service; orchestration and git clones stay local, while model calls go directly to your configured providers.</p>
+      <div class="hero-meta"><span>Local credentials</span><span>Explicit file claims</span><span>Verify before merge</span></div>
+    </div></section>
+    <section class="section" aria-labelledby="identity-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">IDENTITY AND SECRET CUSTODY</p><h2 id="identity-title">Workers run under local OS identities.</h2><p class="lead">The production setup target is Windows 10/11. macOS and Linux adapters currently describe provisioning plans and readiness checks; treat them as scaffolding rather than production parity.</p></div>
+      <div class="card-grid-3">
+        <article class="card"><h3>Windows · production target</h3><p>Worker accounts are standard, non-admin local users hidden from the sign-in screen with <code>SpecialAccounts\UserList</code>. Passwords are stored with Windows DPAPI, bound to the local user's Windows context. Existing <code>agy-users.json</code> is read-only.</p></article>
+        <article class="card"><h3>macOS · adapter plan</h3><p>The adapter plans local account creation with <code>dscl</code>, sign-in hiding through <code>HiddenUsersList</code>, and Keychain-backed secret custody. This is adapter scaffolding, not a claim of production-ready cross-platform worker isolation.</p></article>
+        <article class="card"><h3>Linux · adapter plan</h3><p>The adapter plans account setup with <code>useradd</code>, AccountsService <code>SystemAccount=true</code>, and systemd user-slice execution. Secret custody and identity behavior still depend on platform integration and are not Windows DPAPI.</p></article>
+      </div>
+    </div></section>
+    <section class="section" aria-labelledby="dataflow-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">DATA FLOW</p><h2 id="dataflow-title">Local coordination, provider traffic.</h2><p class="lead">The control plane coordinates work; each configured agent backend handles its own model request.</p></div>
+      <div class="card-grid-2">
+        <article class="card"><h3>What stays on the machine</h3><ul><li>Orchestration, dispatch locks, and file-ownership claims.</li><li>Per-job Git clones and branches until you merge.</li><li>Job records, local telemetry, and proof receipts.</li><li>Worker sign-in state and locally protected credentials.</li><li>Optional NLM broker traffic bound to loopback.</li></ul></article>
+        <article class="card"><h3>Where model calls go</h3><p>There is no 3harness-hosted service or broker for model traffic. Model requests go directly from the configured worker backend to the provider you selected. That provider receives the prompt and context required to answer it under its own account, terms, and privacy policy.</p><p>Local storage does not mean provider traffic is local. Choose prompts and providers with that data flow in mind.</p></article>
+      </div>
+    </div></section>
+    <section class="section" aria-labelledby="files-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">FILE ACCESS AND VERIFICATION</p><h2 id="files-title">Claims and gates reduce accidental exposure.</h2><p class="lead">The worker receives a separate job workspace, and the dispatcher applies path rules before it accepts file claims.</p></div>
+      <div class="card-grid-2">
+        <article class="card"><h3>Credential-path hard-denies</h3><p>Credential paths are denied from claims and unsafe transfer, including <code>.env</code>, <code>*.pem</code>, <code>*.key</code>, and related secret-bearing files. A hard deny is a path guard, not a general secret scanner or a guarantee that arbitrary text cannot contain a secret.</p></article>
+        <article class="card"><h3>Isolated clones and ownership claims</h3><p>Jobs operate in separate clones and branches. Explicit file claims are checked against the local ledger before parallel work starts; overlaps are rejected unless explicitly overridden. The main working tree changes only through an intentional merge.</p></article>
+        <article class="card"><h3><code>verify_clean_tests</code></h3><p>When enabled alongside a verification command, the gate re-runs checks against baseline test files if a worker edits tests. This helps detect a pass achieved by weakening tests; it supplements review and does not prove that tests cover every behavior.</p></article>
+        <article class="card"><h3><code>analyzeTestIntegrity</code></h3><p>Diff analysis detects suspicious reductions in test assertions and test structure. It informs integrity checks and merge protection. It is a heuristic signal, not a proof of correctness or an exhaustive review of test intent.</p></article>
+      </div>
+      <div class="card mt-3"><h3>Proof is reviewable</h3><p>Configure <code>verify_cmd</code>, inspect the worker diff, and ask another account to review before merging. The merge gate can refuse jobs without verification evidence; explicit override flags remain a local operator decision.</p><div class="code-block" data-copy-root><div class="code-head"><span class="code-label">powershell</span><button type="button" class="copy-btn" data-copy="3harness dispatch --repo . --prompt &quot;Implement the change&quot; --files &quot;src/feature.mjs&quot; --verify-cmd &quot;node --test&quot;&#10;3harness diff &lt;jobId&gt;&#10;3harness review &lt;jobId&gt; --wait&#10;3harness merge &lt;jobId&gt; --dry-run" aria-label="Copy verification and review workflow" hidden>Copy</button></div><pre><code>3harness dispatch --repo . --prompt &quot;Implement the change&quot; --files &quot;src/feature.mjs&quot; --verify-cmd &quot;node --test&quot;
+3harness diff &lt;jobId&gt;
+3harness review &lt;jobId&gt; --wait
+3harness merge &lt;jobId&gt; --dry-run</code></pre></div></div>
+    </div></section>
+    <section class="section" aria-labelledby="limits-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">BOUNDARY SUMMARY</p><h2 id="limits-title">A clear model of what the controls mean.</h2></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th scope="col">Control</th><th scope="col">Provides</th><th scope="col">Does not claim</th></tr></thead><tbody>
+        <tr><th scope="row">Local OS users + credential store</th><td>Separate user identities and locally protected credentials.</td><td>Protection from a machine administrator or malware running with the user's rights.</td></tr>
+        <tr><th scope="row">Local clones and ledger</th><td>Workspace separation and early detection of overlapping declared files.</td><td>Perfect isolation between jobs or detection of undeclared filesystem side effects.</td></tr>
+        <tr><th scope="row">Verification and test-integrity checks</th><td>Recorded command results and checks for likely test weakening.</td><td>Formal correctness or security proof for the produced code.</td></tr>
+        <tr><th scope="row">No hosted 3harness control plane</th><td>Orchestration state and clones remain on the user's machine.</td><td>That configured model providers never receive prompts or context.</td></tr>
+      </tbody></table></div></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-min"><a class="brand" href="../index.html"><img src="../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a><span>Local-first agent orchestration · Windows 10/11</span><a href="../llms.txt">Docs for agents</a><span>MIT License</span></div></footer>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

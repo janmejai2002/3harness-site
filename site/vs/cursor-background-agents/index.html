@@ -13,6 +13,7 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/fonts.css">
   <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/nav-drawer.css">
 </head>
 <body data-page="vs-cursor">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,12 +44,12 @@
       <div class="container">
         <p class="eyebrow">COMPARISON · LOCAL CUSTODY VS CLOUD VMS</p>
         <h1 id="vs-cursor-title" class="h1-page">3harness vs Cursor Background Agents</h1>
-        <p class="lead">Both run parallel coding tasks off your main working tree. 3harness executes on your local Windows 10/11 machine across N isolated desks (agy, Claude, Codex, plus local Ollama) and a loopback NLM broker; Cursor Background Agents run on Cursor-managed cloud VMs.</p>
+        <p class="lead">Both run parallel coding tasks off your main working tree. 3harness executes on your local Windows 10/11 machine across multiple isolated desks (agy, Claude, Codex, plus local Ollama) and a loopback NLM broker; Cursor Background Agents run on Cursor-managed cloud VMs.</p>
         <ul class="proof-strip mt-3" aria-label="Verified 2026-12-03 baseline">
           <li><strong>411/411</strong><span>tests (2026-12-03)</span></li>
           <li><strong>11/11</strong><span>doctor checks</span></li>
           <li><strong>0</strong><span>npm deps</span></li>
-          <li><strong>N · 4</strong><span>desks · CLIs + Ollama</span></li>
+          <li><strong>Multi · 4</strong><span>desks · CLIs + Ollama</span></li>
         </ul>
       </div>
     </section>
@@ -89,7 +90,7 @@
               </tr>
               <tr>
                 <th scope="row">Supported CLIs</th>
-                <td class="col-ours">N isolated desks across <code>agy</code>, Claude Code, Codex, and local Ollama, driven via CLI or stdio MCP (including from Cursor itself).</td>
+                <td class="col-ours">Multiple isolated desks across <code>agy</code>, Claude Code, Codex, and local Ollama, driven via CLI or stdio MCP (including from Cursor itself).</td>
                 <td>Cursor's built-in agent runtime and model routing inside Cursor cloud VMs.</td>
               </tr>
               <tr>
@@ -137,7 +138,7 @@
             <h2>Why Teams Switch to 3harness</h2>
             <ul class="safety-list mt-3">
               <li><strong>Zero code or token egress.</strong> Source stays on disk; credentials stay DPAPI-sealed; the NLM broker binds to <code>127.0.0.1</code> only.</li>
-              <li><strong>Mix providers in one wave.</strong> Dispatch <code>agy</code>, Claude Code, Codex, and offline Ollama fallback across N isolated desks.</li>
+              <li><strong>Mix providers in one wave.</strong> Dispatch <code>agy</code>, Claude Code, Codex, and offline Ollama fallback across multiple isolated desks.</li>
               <li><strong>Stop collisions before dispatch.</strong> The Wave Board and <code>pool_ledger</code> reject overlapping file claims up front.</li>
               <li><strong>Cryptographic merge proof.</strong> Every landed branch carries <code>verify_clean_tests</code> and a SHA-256 Proof Receipt (<code>411/411 tests</code>, <code>11/11 doctor</code>, <code>0 npm deps</code>).</li>
             </ul>
@@ -183,17 +184,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-min">
-      <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a>
-      <span>Local-first agent orchestration · Windows 10/11</span>
-      <a href="./">vs Cursor</a>
-      <a href="../claude-squad/">vs Claude Squad</a>
-      <a href="../devin/">vs Devin</a>
-      <a href="../../llms.txt">Docs for agents</a>
-      <span>MIT License</span>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="container footer-min"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a><span>Local-first agent orchestration · Windows 10/11</span><nav class="footer-links" aria-label="Site pages"><a href="../../install.html">Install</a><a href="../../architecture/">Architecture</a><a href="../../self-driving/">Self-Driving</a><a href="../../vs/cursor-background-agents/">vs Cursor</a><a href="../../vs/claude-squad/">vs Claude Squad</a><a href="../../vs/devin/">vs Devin</a></nav><a href="../../llms.txt">Docs for agents</a><span>MIT License</span></div></footer>
 
   <script src="../../assets/site.js" defer></script>
 </body>

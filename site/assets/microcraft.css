@@ -105,7 +105,7 @@
   -webkit-backdrop-filter: blur(6px);
   color: var(--ink-1, #f2f4f8);
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1;
@@ -325,3 +325,33 @@ html.mc-reveal-ready [data-reveal].is-revealed {
     box-shadow: none;
   }
 }
+
+/* Install page: calm single-column timeline */
+.ix { padding-bottom: 4rem; }
+.ix-hero, .ix-steps { max-width: 68ch; margin-inline: auto; padding-inline: 1.25rem; }
+.ix-hero { padding-top: 3rem; }
+.ix-hero h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.03em; margin: 0.5rem 0 1rem; }
+.ix-hero-cmd { margin: 1.5rem 0 1rem; }
+.ix-hero-cmd .ix-cmd { padding-block: 1rem; border-color: var(--accent); font-size: 1.05rem; }
+.ix-trust { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; list-style: none; padding: 0; margin: 0; color: var(--ink-3); font-size: 0.8rem; }
+.ix-trust li::before { content: "● "; color: var(--status-verified); font-size: 0.75rem; }
+.ix-steps { list-style: none; margin-block: 2.5rem 0; padding-left: 3.25rem; position: relative; }
+.ix-steps::before { content: ""; position: absolute; left: 1.5rem; top: 0.5rem; bottom: 0.5rem; width: 1px; background: var(--line-default); }
+.ix-step { position: relative; margin-bottom: 2.75rem; }
+.ix-step h2 { font-size: var(--h2-size); margin: 0 0 1rem; }
+.ix-node { position: absolute; left: -2.65rem; top: 0.2rem; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--bg-floor); color: var(--ink-1); font: 600 0.8rem var(--font-mono); }
+.ix-cmd { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0 0 0.6rem; padding: 0.7rem 0.8rem 0.7rem 1rem; border: 1px solid var(--line-default); border-radius: var(--radius-md); background: var(--surface-1); }
+.ix-cmd code { font: 0.875rem var(--font-mono); color: var(--ink-1); overflow-x: auto; white-space: nowrap; }
+.ix-switch { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.9rem; }
+.ix-os, .ix-switch .host-tab { padding: 0.4rem 0.8rem; border: 1px solid var(--line-default); border-radius: 999px; background: transparent; color: var(--ink-2); font-size: 0.8125rem; cursor: pointer; }
+.ix-os.is-current, .ix-switch .host-tab.is-current { border-color: var(--accent); color: var(--ink-1); background: var(--accent-tint); }
+.ix-term { border: 1px solid var(--line-default); border-radius: var(--radius-md); background: var(--surface-1); overflow: hidden; }
+.ix-term-head { padding: 0.5rem 1rem; border-bottom: 1px solid var(--line-subtle); color: var(--status-verified); font: 0.75rem var(--font-mono); }
+.ix-term pre { margin: 0; padding: 0.9rem 1rem; overflow-x: auto; font: 0.8125rem/1.6 var(--font-mono); color: var(--ink-2); }
+.ix-term .t-ok { color: var(--status-verified); }
+.ix-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+.ix-card { padding: 1rem; border: 1px solid var(--line-default); border-radius: var(--radius-md); background: var(--surface-1); }
+.ix-card h3, .ix-h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.ix-h3 { margin-top: 1.75rem; }
+.ix-next { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+@media (max-width: 420px) { .ix-steps { padding-left: 2.6rem; } .ix-node { left: -2.2rem; } .ix-steps::before { left: 1.3rem; } }

@@ -13,6 +13,7 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/fonts.css">
   <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/nav-drawer.css">
 </head>
 <body data-page="vs-claude-squad">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,7 +49,7 @@
           <li><strong>411/411</strong><span>tests (2026-12-03)</span></li>
           <li><strong>11/11</strong><span>doctor checks</span></li>
           <li><strong>0</strong><span>npm deps</span></li>
-          <li><strong>N · 4</strong><span>desks · CLIs + Ollama</span></li>
+          <li><strong>Multi · 4</strong><span>desks · CLIs + Ollama</span></li>
         </ul>
       </div>
     </section>
@@ -84,12 +85,12 @@
             <tbody>
               <tr>
                 <th scope="row">Credential &amp; OS Isolation</th>
-                <td class="col-ours">N hidden standard Windows users (<code>SpecialAccounts\UserList</code>), DPAPI-encrypted <code>~/.3harness/desks.json</code>, and a loopback NLM broker on <code>127.0.0.1</code>.</td>
+                <td class="col-ours">Multiple hidden standard Windows users (<code>SpecialAccounts\UserList</code>), DPAPI-encrypted <code>~/.3harness/desks.json</code>, and a loopback NLM broker on <code>127.0.0.1</code>.</td>
                 <td>Runs sessions under your current OS user and shared shell profile.</td>
               </tr>
               <tr>
                 <th scope="row">Providers &amp; Fallback</th>
-                <td class="col-ours">Mix <code>agy</code>, Claude Code, Codex, and local Ollama fallback across N desks in one pool.</td>
+                <td class="col-ours">Mix <code>agy</code>, Claude Code, Codex, and local Ollama fallback across multiple desks in one pool.</td>
                 <td>Claude Code and compatible terminal agent sessions.</td>
               </tr>
               <tr>
@@ -136,7 +137,7 @@
             <h2>Why Teams Switch to 3harness</h2>
             <ul class="safety-list mt-3">
               <li><strong>Isolated logins and rate-limit buckets.</strong> Separate Windows users + DPAPI desks prevent sessions from clobbering one shared profile.</li>
-              <li><strong>Multi-provider + offline Ollama.</strong> Route across N desks (<code>agy</code>, Claude, Codex, plus local Ollama) with per-account cooldown tracking.</li>
+              <li><strong>Multi-provider + offline Ollama.</strong> Route across multiple desks (<code>agy</code>, Claude, Codex, plus local Ollama) with per-account cooldown tracking.</li>
               <li><strong>Wave Board &amp; file-claim locks.</strong> Overlapping <code>files:</code> claims are rejected before workers launch.</li>
               <li><strong>Deterministic proof on every merge.</strong> <code>verify_clean_tests</code> + SHA-256 Proof Receipts backed by <code>411/411 tests</code>, <code>11/11 doctor</code>, and <code>0 npm deps</code>.</li>
             </ul>
@@ -159,7 +160,7 @@
           </details>
           <details class="trouble-row">
             <summary>Does 3harness support Claude Code alongside Antigravity, Codex, and Ollama?</summary>
-            <p class="small mt-3">Yes. You can register Claude Code and Codex desks via <code>--token-stdin</code> alongside <code>agy</code> worker accounts and local Ollama fallback in the same N-desk pool.</p>
+            <p class="small mt-3">Yes. You can register Claude Code and Codex desks via <code>--token-stdin</code> alongside <code>agy</code> worker accounts and local Ollama fallback in the same multi-desk pool.</p>
           </details>
         </div>
       </div>
@@ -182,17 +183,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-min">
-      <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a>
-      <span>Local-first agent orchestration · Windows 10/11</span>
-      <a href="../cursor-background-agents/">vs Cursor</a>
-      <a href="./">vs Claude Squad</a>
-      <a href="../devin/">vs Devin</a>
-      <a href="../../llms.txt">Docs for agents</a>
-      <span>MIT License</span>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="container footer-min"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg" width="24" height="24" alt="3harness"><span>3harness</span></a><span>Local-first agent orchestration · Windows 10/11</span><nav class="footer-links" aria-label="Site pages"><a href="../../install.html">Install</a><a href="../../architecture/">Architecture</a><a href="../../self-driving/">Self-Driving</a><a href="../../vs/cursor-background-agents/">vs Cursor</a><a href="../../vs/claude-squad/">vs Claude Squad</a><a href="../../vs/devin/">vs Devin</a></nav><a href="../../llms.txt">Docs for agents</a><span>MIT License</span></div></footer>
 
   <script src="../../assets/site.js" defer></script>
 </body>
