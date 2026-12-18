@@ -4,12 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3harness Architecture | Local-only orchestration</title>
-  <meta name="description" content="Inside the local-only 3harness v2.5 stack: isolated workers, atomic ownership, a loopback capability broker, and deterministic proof gates.">
+  <meta name="description" content="Inside the local-only 3harness stack: isolated Windows workers, atomic file ownership, a loopback capability broker, and deterministic proof gates.">
   <meta name="theme-color" content="#080a0e">
+  <link rel="canonical" href="https://3harness.janmejai.in/architecture/">
   <meta property="og:title" content="3harness Architecture | Local-only orchestration">
   <meta property="og:description" content="A clear map of the 3harness local trust boundary and verification stack.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="../assets/img/og-card.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://3harness.janmejai.in/architecture/">
+  <meta property="og:image" content="https://3harness.janmejai.in/assets/img/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3harness Architecture | Local-only orchestration">
+  <meta name="twitter:description" content="A clear map of the 3harness local trust boundary and verification stack.">
+  <meta name="twitter:image" content="https://3harness.janmejai.in/assets/img/og-card.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "3harness Architecture | Local-only orchestration",
+    "description": "Inside the local-only 3harness stack: isolated Windows workers, atomic file ownership, a loopback capability broker, and deterministic proof gates.",
+    "url": "https://3harness.janmejai.in/architecture/",
+    "dateModified": "2026-12-18",
+    "author": { "@type": "Organization", "name": "3harness" },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "3harness",
+      "applicationCategory": "DeveloperApplication",
+      "license": "https://opensource.org/license/mit"
+    }
+  }
+  </script>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="stylesheet" href="../assets/site.css">
@@ -55,7 +78,7 @@
     <section class="section" aria-labelledby="novelty-title"><div class="container">
       <div class="section-head"><p class="eyebrow">RESEARCH DEPTH</p><h2 id="novelty-title">Architectural Novelty — Why 3harness Is Not Another Wrapper</h2><p class="lead">Seven mechanisms, each verifiable in the source tree.</p></div>
       <div class="card-grid-2">
-        <article class="card"><h3>1 · OS-user isolation without containers or VMs</h3><p>Hidden standard Windows accounts (<code>SpecialAccounts\UserList</code>), ConPTY via <code>ptyrun.exe</code>, and a DPAPI credential vault give process and auth isolation for multiple agents from one login. No Docker, no cloud custody.</p></article>
+        <article class="card"><h3>1 · OS-user isolation without containers or VMs</h3><p>Hidden standard Windows accounts (<code>SpecialAccounts\UserList</code>), ConPTY via <code>ptyrun.exe</code>, and a DPAPI credential vault isolate the provider accounts and keys you already have across parallel worker desks. No Docker, no cloud custody.</p></article>
         <article class="card"><h3>2 · Anti-reward-hacking clean-checkout gate</h3><p><code>verify_clean_tests</code> (<code>lib/workspace.mjs</code>, <code>lib/pool.mjs</code>) detects modified test files, applies only implementation changes onto a clean base-branch checkout, and verifies against the unedited tests.</p></article>
         <article class="card"><h3>3 · Cross-account review separation</h3><p><code>pool_review</code> requires a different worker account or provider than the builder, returning a structured <code>APPROVE</code> or <code>REQUEST_CHANGES</code> verdict before merge.</p></article>
         <article class="card"><h3>4 · Atomic file-ownership ledger</h3><p><code>lib/lock.mjs</code> and <code>lib/ledger.mjs</code> use <code>O_EXCL</code> locks, pre-dispatch overlap rejection, and stale-PID recovery across <code>agy</code>, <code>claude</code>, <code>codex</code>, and local Ollama desks.</p></article>

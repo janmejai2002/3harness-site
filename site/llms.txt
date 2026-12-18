@@ -1,8 +1,8 @@
 # 3harness
 
-> Local-only, zero-dependency parallel agent harness for Windows 10/11. Dispatch agy, Claude Code, and Codex across isolated local Windows user desks, gated by your test suite and cross-account diff review.
+> Local-only, zero-dependency parallel agent harness for Windows 10/11. Orchestrate the accounts and keys you already have across agy, Claude Code, Codex, and local Ollama in isolated local Windows user desks, with every result proven by your test suite and cross-account diff review before merge.
 
-_Updated 2026-12-03: 411/411 tests, 11/11 doctor checks, 0 npm dependencies, v2.5 Wave Board, Proof Receipts (`3harness export`), Bench Arena (`3harness bench`), NLM Layer, cross-platform orchestrator adapters._
+_Updated 2026-12-18: Wave Board, Proof Receipts (`3harness export`), Bench Arena (`3harness bench`), NLM Layer, cross-platform orchestrator adapters, 0 external npm dependencies._
 
 ## Requirements
 - Windows 10 or Windows 11 host (for OS worker desk isolation)
@@ -10,7 +10,8 @@ _Updated 2026-12-03: 411/411 tests, 11/11 doctor checks, 0 npm dependencies, v2.
 - At least one supported worker CLI: Antigravity (`agy`), Claude Code (`claude`), or Codex (`codex`)
 
 ## Install & Setup
-- Global install: `npm i -g 3harness`
+- Quick setup: `npx 3harness setup`
+- Global install: `npm i -g 3harness && 3harness setup`
 - From source: `git clone https://github.com/janmejai2002/3harness.git && npm link`
 - Guided setup (creates hidden `SpecialAccounts\UserList` local users, DPAPI-encrypted credentials): `3harness setup`
 - Health check: `3harness doctor`
@@ -52,7 +53,7 @@ _Updated 2026-12-03: 411/411 tests, 11/11 doctor checks, 0 npm dependencies, v2.
 - `pool_nlm_status`: Inspect optional NotebookLM broker status.
 
 ## Documentation & Comparison Routes
-- `/`: Product overview, interactive 3-desk pool simulator, architecture, 2026-12-03 telemetry snapshot (411/411 tests, 11/11 doctor, 0 npm deps), and quickstart.
+- `/`: Product overview ("Run 6 coding agents in parallel on your own PC. Every result proven before merge."), interactive 3-desk pool simulator, architecture, proof snapshot, FAQ, and quickstart.
 - `/install.html`: Guided Windows 10/11 installation, prerequisites, setup, and troubleshooting.
 - `/architecture/`: System map, `SpecialAccounts\UserList` OS isolation, DPAPI custody, ConPTY (`ptyrun.exe`), `O_EXCL` locks, `pool_ledger`, and merge gate.
 - `/cli/`: Every public CLI command and the MCP tool contract.

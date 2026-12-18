@@ -6,10 +6,60 @@
   <title>3harness vs Devin — Local BYO Desks vs Hosted Cloud Agent</title>
   <meta name="description" content="Compare 3harness local BYO desks against Devin: zero hosted broker, zero ACU billing, multiple desks across agy/claude/codex + Ollama, and SHA-256 receipts.">
   <meta name="theme-color" content="#080a0e">
+  <link rel="canonical" href="https://3harness.janmejai.in/vs/devin/">
   <meta property="og:title" content="3harness vs Devin — Local BYO Desks vs Hosted Cloud Agent">
   <meta property="og:description" content="Compare 3harness local BYO provider desks, loopback NLM broker, Wave Board, and SHA-256 proof receipts against Devin's hosted cloud environment.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="../../assets/img/og-card.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://3harness.janmejai.in/vs/devin/">
+  <meta property="og:image" content="https://3harness.janmejai.in/assets/img/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3harness vs Devin — Local BYO Desks vs Hosted Cloud Agent">
+  <meta name="twitter:description" content="Compare 3harness local BYO provider desks, loopback NLM broker, Wave Board, and SHA-256 proof receipts against Devin's hosted cloud environment.">
+  <meta name="twitter:image" content="https://3harness.janmejai.in/assets/img/og-card.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "3harness vs Devin — Local BYO Desks vs Hosted Cloud Agent",
+        "description": "Compare 3harness local BYO desks against Devin: zero hosted broker, zero ACU billing, multiple desks across agy/claude/codex + Ollama, and SHA-256 receipts.",
+        "url": "https://3harness.janmejai.in/vs/devin/",
+        "dateModified": "2026-12-18",
+        "author": { "@type": "Organization", "name": "3harness" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does 3harness charge per-task or per-token fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. 3harness is MIT-licensed with 0 npm deps and no hosted service. You only use the local provider accounts, CLIs, and Ollama models you already own."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does 3harness prevent unverified code from landing on main?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every job runs in an isolated C:\\agy-work\\3h-<jobId> clone, verify_clean_tests must pass, and 3harness merge exits with code 3 if verification is missing, issuing a SHA-256 Proof Receipt on pass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I switch which agent orchestrates the pool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Install the stdio MCP adapter for Claude Code, Codex, OpenCode, Cursor, VS Code, or Antigravity and drive the same multi-desk local worker pool."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/fonts.css">
   <link rel="stylesheet" href="../../assets/site.css">
@@ -131,7 +181,7 @@
             <p class="eyebrow">LOCAL CONTROL PLANE</p>
             <h2>Why Teams Switch to 3harness</h2>
             <ul class="safety-list mt-3">
-              <li><strong>No ACU meter, no third-party broker.</strong> Dispatch your existing subscriptions and local Ollama models through a <code>127.0.0.1</code> loopback NLM broker.</li>
+              <li><strong>No ACU meter, no third-party broker.</strong> Orchestrate the accounts, keys, and local Ollama models you already have through a <code>127.0.0.1</code> loopback NLM broker.</li>
               <li><strong>Full local custody.</strong> Repos stay in <code>C:\agy-work\3h-&lt;jobId&gt;</code>; credentials stay DPAPI-sealed on Windows.</li>
               <li><strong>Wave Board &amp; conflict rejection.</strong> Parallel waves lock claimed file paths before execution starts.</li>
               <li><strong>Verified before merge.</strong> Every landed change carries <code>verify_clean_tests</code> and a SHA-256 Proof Receipt (<code>411/411 tests</code>, <code>11/11 doctor</code>, <code>0 npm deps</code>).</li>

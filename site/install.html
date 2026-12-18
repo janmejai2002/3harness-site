@@ -2,15 +2,53 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install 3harness on Windows — 60-Second Local Setup</title>
-<meta name="description" content="Install 3harness on Windows 10/11 in about a minute. Prerequisites, doctor, host connection, the daily workflow, and troubleshooting.">
-<meta name="theme-color" content="#080a0e"><meta property="og:title" content="Install 3harness — 60-second local setup"><meta property="og:description" content="Install, verify with doctor, connect your host and dispatch a test-gated job."><meta property="og:type" content="website"><meta property="og:image" content="assets/img/og-card.svg">
+<meta name="description" content="Install 3harness on Windows 10/11 with npx 3harness setup. Prerequisites, doctor, host connection, test-gated dispatch, and troubleshooting.">
+<meta name="theme-color" content="#080a0e">
+<link rel="canonical" href="https://3harness.janmejai.in/install.html">
+<meta property="og:title" content="Install 3harness — 60-second local setup"><meta property="og:description" content="Install, verify with doctor, connect your host and dispatch a test-gated job."><meta property="og:type" content="website"><meta property="og:url" content="https://3harness.janmejai.in/install.html"><meta property="og:image" content="https://3harness.janmejai.in/assets/img/og-card.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Install 3harness — 60-second local setup"><meta name="twitter:description" content="Install, verify with doctor, connect your host and dispatch a test-gated job."><meta name="twitter:image" content="https://3harness.janmejai.in/assets/img/og-card.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Install 3harness on Windows and run your first verified dispatch",
+  "description": "Set up isolated local worker desks on Windows 10/11, run 3harness doctor, connect an MCP host, and dispatch a test-gated job.",
+  "totalTime": "PT2M",
+  "tool": [
+    { "@type": "HowToTool", "name": "Node.js 20+" },
+    { "@type": "HowToTool", "name": "Git" }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Install and setup",
+      "text": "Run npx 3harness setup (or npm i -g 3harness && 3harness setup) to provision hidden local Windows worker users and DPAPI credential custody."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Verify readiness",
+      "text": "Run 3harness doctor to verify Node, Git, ConPTY, hidden worker accounts, and desk authentication."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Connect your host",
+      "text": "Run 3harness adapter install for Antigravity, Claude Code, OpenCode, Cursor, Codex, or VS Code."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "First verified dispatch",
+      "text": "Run 3harness dispatch --repo . --prompt \"add tests for the parser\" --verify-cmd \"npm test\" so nothing merges until checks pass."
+    }
+  ]
+}
+</script>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/microcraft.css"><link rel="stylesheet" href="assets/nav-drawer.css">
 </head><body data-page="install"><a class="skip-link" href="#main">Skip to content</a><div id="live-region" class="sr-only" aria-live="polite"></div>
 <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><img src="assets/logo.svg" width="28" height="28" alt="3harness"><span>3harness</span></a><nav class="site-nav" aria-label="Primary"><a href="index.html#architecture">Control room</a><a href="index.html#proof">Proof</a><a href="index.html#compare">Compare</a><a href="install.html" aria-current="page">Install</a><a href="https://github.com/janmejai2002/3harness" target="_blank" rel="noopener noreferrer">GitHub</a></nav><div class="header-actions"><button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Light studio</button><a class="btn btn-primary" href="index.html#connect">Get started</a></div></div></header>
 <main id="main" tabindex="-1" class="ix">
-<section class="ix-hero container"><p class="eyebrow">LOCAL SETUP · ABOUT A MINUTE</p><h1 id="install-title" class="h1-page">One login in. Parallel, verified agents out.</h1>
-<p class="lead">Install, check readiness, connect your host, dispatch one test-gated job. Requires Node 20+; setup shows one UAC prompt to create hidden local worker users. No 3harness-hosted service.</p>
-<div class="ix-hero-cmd"><div class="ix-cmd" data-copy-root><code>npm i -g 3harness</code><button type="button" class="copy-btn" data-copy="npm i -g 3harness" aria-label="Copy command" hidden>Copy</button></div></div>
+<section class="ix-hero container"><p class="eyebrow">LOCAL SETUP · ABOUT A MINUTE</p><h1 id="install-title" class="h1-page">Your accounts in. Parallel, verified agents out.</h1>
+<p class="lead">Orchestrate the accounts and keys you already have, in parallel and with proof. Install, check readiness, connect your host, dispatch one test-gated job. Requires Node 20+; setup shows one UAC prompt to create hidden local worker users. No 3harness-hosted service.</p>
+<div class="ix-hero-cmd"><div class="ix-cmd" data-copy-root><code>npx 3harness setup</code><button type="button" class="copy-btn" data-copy="npx 3harness setup" aria-label="Copy command" hidden>Copy</button></div></div>
 <ul class="ix-trust"><li>Zero npm deps</li><li>Cross-platform adapters</li><li>MIT</li></ul></section>
 <ol class="ix-steps container">
 <li class="ix-step" aria-labelledby="s1-title"><span class="ix-node" aria-hidden="true">1</span><h2 id="s1-title">Install &amp; setup</h2>

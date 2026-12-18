@@ -3,13 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3harness — Local Agent Orchestration for Windows</title>
-  <meta name="description" content="Run parallel AI coding agents from one login. Isolated local Windows users, git clones, and test gates before anything merges.">
+  <title>3harness — Run 6 Coding Agents in Parallel on Windows</title>
+  <meta name="description" content="Orchestrate the accounts and keys you already have, in parallel and with proof. Isolated local Windows users, git clones, and verify gates before merge.">
   <meta name="theme-color" content="#080a0e">
-  <meta property="og:title" content="3harness — Run parallel AI coding agents from one login.">
-  <meta property="og:description" content="A local control plane for parallel coding agents, isolated Windows desks, and test-gated merges.">
+  <link rel="canonical" href="https://3harness.janmejai.in/">
+  <meta property="og:title" content="3harness — Run 6 Coding Agents in Parallel on Your Own PC">
+  <meta property="og:description" content="Orchestrate the accounts and keys you already have, in parallel and with proof. Every result proven before merge.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/og-card.svg">
+  <meta property="og:url" content="https://3harness.janmejai.in/">
+  <meta property="og:image" content="https://3harness.janmejai.in/assets/img/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3harness — Run 6 Coding Agents in Parallel on Your Own PC">
+  <meta name="twitter:description" content="Orchestrate the accounts and keys you already have, in parallel and with proof. Every result proven before merge.">
+  <meta name="twitter:image" content="https://3harness.janmejai.in/assets/img/og-card.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "3harness",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "2.5.0",
+        "description": "Orchestrate the accounts and keys you already have, in parallel and with proof across isolated local Windows worker desks, git clones, and deterministic verify gates.",
+        "url": "https://3harness.janmejai.in/",
+        "license": "https://opensource.org/license/mit",
+        "sameAs": "https://github.com/janmejai2002/3harness",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I run multiple coding agents in parallel on Windows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run npx 3harness setup to provision isolated local Windows worker accounts and per-job git clone --no-hardlinks workspaces, then dispatch parallel tasks with pool_dispatch or pool_fanout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does 3harness handle my existing accounts and API keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "3harness orchestrates the provider accounts and API keys you already have on your own PC. Credentials are sealed locally with Windows DPAPI and traffic goes directly from your worker CLIs to your configured providers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does 3harness prove AI-generated code before merging to main?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each job runs your verify_cmd inside its isolated clone and requires an independent pool_review from a different account before pool_merge allows changes into main, refusing ungated merges with exit code 3."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use separate OS users instead of just Git worktrees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Git worktrees share user-level credentials, environment variables, and global caches. Pairing git clone --no-hardlinks with non-admin local Windows users hidden via SpecialAccounts\\UserList isolates tokens and state per worker."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/site.css">
@@ -36,7 +102,7 @@
   <canvas id="stage3d-canvas" class="stage3d-canvas" role="img" data-cursor="inspect" aria-label="Three dimensional view of the 3harness control plane and isolated worker desks"></canvas>
 
   <div id="stage3d-pins" class="stage3d-pins" aria-hidden="true">
-    <span id="pin-core" class="stage3d-pin" data-visible="false">01 · ONE LOCAL LOGIN</span>
+    <span id="pin-core" class="stage3d-pin" data-visible="false">01 · LOCAL CONTROL PLANE</span>
     <span id="pin-agy" class="stage3d-pin" data-visible="false">desk-1 · GEMINI</span>
     <span id="pin-claude" class="stage3d-pin" data-visible="false">claude-1 · SONNET</span>
     <span id="pin-codex" class="stage3d-pin" data-visible="false">codex-1 · GPT-5</span>
@@ -70,23 +136,19 @@
       <section id="act-0" class="chapter chapter-0" data-act="0" aria-labelledby="hero-title">
         <div class="chapter-card card-hero">
           <p class="eyebrow">LOCAL MULTI-AGENT CODING POOL · FREE &amp; OPEN SOURCE</p>
-          <h1 id="hero-title" class="hero-h1">Run parallel AI coding agents from one login.</h1>
-          <p class="hero-kicker">3harness turns one Claude, Gemini, or Codex login into an isolated local engineering team on your PC — each agent gets its own hidden OS user, git clone, and test gate before anything merges.</p>
+          <h1 id="hero-title" class="hero-h1">Run 6 coding agents in parallel on your own PC. Every result proven before merge.</h1>
+          <p class="hero-kicker">Orchestrate the accounts and keys you already have, in parallel and with proof. Each worker runs under an isolated local Windows user with its own git clone, verify_cmd test gate, and cross-account review before anything merges.</p>
           <div class="hero-meta">
-            <span>1 Login → multiple Worker Desks</span>
+            <span>Your accounts &amp; keys, in parallel</span>
             <span>No 3harness-hosted service</span>
             <span>Verify-gated merges</span>
           </div>
           <ul class="provider-strip" aria-label="Supported agent backends"><li><svg class="pv-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#pv-antigravity"/></svg><span>Antigravity / Gemini</span></li><li><svg class="pv-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#pv-claude"/></svg><span>Claude</span></li><li><svg class="pv-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#pv-codex"/></svg><span>Codex</span></li><li><svg class="pv-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#pv-ollama"/></svg><span>Ollama / Local</span></li><li><svg class="pv-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#pv-opencode"/></svg><span>OpenCode</span></li><li><svg class="pv-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#pv-cursor"/></svg><span>Cursor</span></li></ul>
           <div class="install-pill" data-copy-root>
-            <code>npm i -g 3harness &amp;&amp; 3harness setup</code>
-            <button type="button" class="copy-btn" data-copy="npm i -g 3harness &amp;&amp; 3harness setup" data-cursor="copy" data-magnetic aria-label="Copy install command" hidden>Copy</button>
+            <code>npx 3harness setup</code>
+            <button type="button" class="copy-btn" data-copy="npx 3harness setup" data-cursor="copy" data-magnetic aria-label="Copy setup command" hidden>Copy</button>
           </div>
-          <p class="hero-trust">Verified 2026-12-03 · MIT · zero dependencies · local-first · <a href="security/">Security model</a> · <a href="cli/">CLI reference</a> · or try <code>npx 3harness</code></p>
-          <p class="cta-row">
-            <a class="link-arrow" href="#architecture" data-cursor="go" data-magnetic>See Live Control Room ↓</a>
-            <a class="text-link" href="install.html" data-cursor="go">60-Second Install Guide →</a>
-          </p>
+          <p class="hero-trust">Verified 2026-12-03 · MIT · zero dependencies · local-first · <a href="security/">Security model</a> · <a href="cli/">CLI reference</a> · <a href="install.html">Install guide</a></p>
         </div>
       </section>
 
@@ -414,8 +476,8 @@
           <div class="scenario-grid" role="group" aria-label="Choose a workload scenario">
             <button type="button" class="scenario-card is-active" data-scenario="parallel" data-spotlight data-reveal aria-pressed="true">
               <span class="scenario-kicker">SCENARIO 01</span>
-              <strong class="scenario-title">One login → multiple parallel workers</strong>
-              <span class="scenario-meta">Scale one subscription across isolated Windows desks without seat sprawl.</span>
+              <strong class="scenario-title">Your accounts &amp; keys → parallel workers</strong>
+              <span class="scenario-meta">Orchestrate the accounts and keys you already have across isolated Windows desks, with proof.</span>
             </button>
             <button type="button" class="scenario-card" data-scenario="custody" data-spotlight data-reveal data-reveal-delay="1" aria-pressed="false">
               <span class="scenario-kicker">SCENARIO 02</span>
@@ -440,8 +502,8 @@
           <div class="scenario-verdict" data-verdict-tone="harness">
             <span class="verdict-badge">BEST FIT · 3HARNESS</span>
             <div class="verdict-copy">
-              <strong>One login → multiple parallel workers on your Windows host</strong>
-              <p>Local OS-user accounts (desk-1, desk-2, claude-1) + DPAPI credentials let one subscription drive parallel waves without cloud seat sprawl.</p>
+              <strong>Orchestrate the accounts and keys you already have on Windows</strong>
+              <p>Local OS-user accounts (desk-1, desk-2, claude-1) + DPAPI credentials run your configured provider accounts and API keys in parallel, with proof before merge.</p>
             </div>
             <span class="verdict-target">Focus: 3harness</span>
           </div>
@@ -459,7 +521,7 @@
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">One login → multiple local workers</th>
+                  <th scope="row">Existing accounts → parallel local desks</th>
                   <td class="col-harness" data-col="harness"><span class="status-dot dot-full">Full · multiple OS users</span></td>
                   <td data-col="cursor"><span class="status-dot dot-partial">Partial · Cloud seats</span></td>
                   <td data-col="squad"><span class="status-dot dot-partial">Partial · Same user</span></td>
@@ -496,6 +558,33 @@
               </tbody>
             </table>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container install-body">
+        <div class="section-head">
+          <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+          <h2 id="faq-title">Parallel execution, key custody, and merge gates.</h2>
+        </div>
+        <div class="trouble-list">
+          <details class="trouble-row">
+            <summary>How do I run multiple coding agents in parallel on Windows?</summary>
+            <p class="small">Run <code>npx 3harness setup</code> to provision isolated local Windows worker accounts and per-job <code>git clone --no-hardlinks</code> workspaces, then dispatch parallel tasks with <code>pool_dispatch</code> or <code>pool_fanout</code>.</p>
+          </details>
+          <details class="trouble-row">
+            <summary>How does 3harness handle my existing accounts and API keys?</summary>
+            <p class="small">3harness orchestrates the provider accounts and API keys you already have on your own PC. Credentials are sealed locally with Windows DPAPI and traffic goes directly from your worker CLIs to your configured providers.</p>
+          </details>
+          <details class="trouble-row">
+            <summary>How does 3harness prove AI-generated code before merging to main?</summary>
+            <p class="small">Each job runs your <code>verify_cmd</code> inside its isolated clone and requires an independent <code>pool_review</code> from a different account before <code>pool_merge</code> allows changes into <code>main</code>, refusing ungated merges with exit code <code>3</code>.</p>
+          </details>
+          <details class="trouble-row">
+            <summary>Why use separate OS users instead of just Git worktrees?</summary>
+            <p class="small">Git worktrees share user-level credentials, environment variables, and global caches. Pairing <code>git clone --no-hardlinks</code> with non-admin local Windows users hidden via <code>SpecialAccounts\UserList</code> isolates tokens and state per worker.</p>
+          </details>
         </div>
       </div>
     </section>

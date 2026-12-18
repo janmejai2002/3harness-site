@@ -6,10 +6,60 @@
   <title>3harness vs Claude Squad — OS Desks vs tmux Worktrees</title>
   <meta name="description" content="Compare 3harness Windows OS-user desks against Claude Squad tmux worktrees: DPAPI isolation, Wave Board, verify_clean_tests, and SHA-256 receipts.">
   <meta name="theme-color" content="#080a0e">
+  <link rel="canonical" href="https://3harness.janmejai.in/vs/claude-squad/">
   <meta property="og:title" content="3harness vs Claude Squad — OS Desks vs tmux Worktrees">
   <meta property="og:description" content="Compare 3harness Windows OS-user isolation, DPAPI credential custody, Wave Board locks, and verify_clean_tests gates against Claude Squad tmux worktrees.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="../../assets/img/og-card.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://3harness.janmejai.in/vs/claude-squad/">
+  <meta property="og:image" content="https://3harness.janmejai.in/assets/img/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3harness vs Claude Squad — OS Desks vs tmux Worktrees">
+  <meta name="twitter:description" content="Compare 3harness Windows OS-user isolation, DPAPI credential custody, Wave Board locks, and verify_clean_tests gates against Claude Squad tmux worktrees.">
+  <meta name="twitter:image" content="https://3harness.janmejai.in/assets/img/og-card.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "3harness vs Claude Squad — OS Desks vs tmux Worktrees",
+        "description": "Compare 3harness Windows OS-user desks against Claude Squad tmux worktrees: DPAPI isolation, Wave Board, verify_clean_tests, and SHA-256 receipts.",
+        "url": "https://3harness.janmejai.in/vs/claude-squad/",
+        "dateModified": "2026-12-18",
+        "author": { "@type": "Organization", "name": "3harness" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why use OS-user isolation instead of worktrees under one user?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sharing one OS profile means every agent shares the same login session, rate-limit bucket, and local config files. Separate Windows users and DPAPI desks keep credentials and quotas isolated."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can 3harness run without interactive tmux panes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Workers execute headlessly via ptyrun.exe (ConPTY) and report structured status to the CLI, loopback NLM broker, and local MCP App Wave Board."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does 3harness support Claude Code alongside Antigravity, Codex, and Ollama?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can register Claude Code and Codex desks via --token-stdin alongside agy worker accounts and local Ollama fallback in the same multi-desk pool."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/fonts.css">
   <link rel="stylesheet" href="../../assets/site.css">
@@ -136,7 +186,7 @@
             <p class="eyebrow">LOCAL CONTROL PLANE</p>
             <h2>Why Teams Switch to 3harness</h2>
             <ul class="safety-list mt-3">
-              <li><strong>Isolated logins and rate-limit buckets.</strong> Separate Windows users + DPAPI desks prevent sessions from clobbering one shared profile.</li>
+              <li><strong>Isolated accounts and rate-limit buckets.</strong> Separate Windows users + DPAPI desks keep the accounts and keys you already have isolated without clobbering one shared profile.</li>
               <li><strong>Multi-provider + offline Ollama.</strong> Route across multiple desks (<code>agy</code>, Claude, Codex, plus local Ollama) with per-account cooldown tracking.</li>
               <li><strong>Wave Board &amp; file-claim locks.</strong> Overlapping <code>files:</code> claims are rejected before workers launch.</li>
               <li><strong>Deterministic proof on every merge.</strong> <code>verify_clean_tests</code> + SHA-256 Proof Receipts backed by <code>411/411 tests</code>, <code>11/11 doctor</code>, and <code>0 npm deps</code>.</li>
